@@ -1,0 +1,33 @@
+digraph Conceptual {
+graph [rankdir=LR, bgcolor="white", pad="0.3", nodesep="0.65", ranksep="0.8", splines=polyline];
+node [shape=box, style="rounded,filled", fillcolor="#F4F8F5", color="#145C37", fontname="DejaVu Sans", fontsize=15, margin="0.22,0.18"];
+edge [fontname="DejaVu Sans", fontsize=11, color="#64766B", arrowsize=0.6];
+Staff [label="Internal staff
+Operator / Marketing / Admin"];
+Tour [label="Tour template
+Stable identity"];
+Revision [label="Tour revision
+Draft / review / public snapshot"];
+Itinerary [label="Itinerary
+Days / activities"];
+Journey [label="Completed journey
+Real facts / consent"];
+Post [label="Blog post
+Editorial revisions"];
+AI [label="AI generation
+Prompt / attempts / usage"];
+Lead [label="Consultation lead
+Contact / history / consent"];
+Media [label="Shared media
+Rights / captions"];
+Staff -> Tour [label="creates"];
+Tour -> Revision [label="1 : 0..*"];
+Revision -> Itinerary [label="1 : 0..*"];
+Tour -> Journey [label="0..1 : 0..* source"];
+Tour -> Lead [label="0..1 : 0..* source"];
+Staff -> AI [label="1 : 0..*"];
+AI -> Revision [label="accepted suggestion",style=dashed];
+Staff -> Post [label="authors"];
+Media -> Revision [label="reused by"];
+Media -> Journey [label="rights required"];
+}

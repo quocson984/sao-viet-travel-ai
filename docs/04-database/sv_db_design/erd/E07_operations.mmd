@@ -1,0 +1,45 @@
+erDiagram
+  site_settings {
+    integer id PK
+    uuid logo_media_id FK
+    boolean real_leads_enabled
+    integer row_version
+  }
+  media {
+    uuid id PK
+    text storage_key
+    media_rights_status rights_status
+    uuid consent_id FK
+    timestamptz deleted_at
+  }
+  users {
+    uuid id PK
+    varchar email
+    user_status status
+    integer auth_version
+  }
+  audit_logs {
+    uuid id PK
+    uuid actor_id FK
+    varchar action
+    varchar entity_type
+    uuid entity_id
+    uuid request_id
+  }
+  idempotency_records {
+    uuid id PK
+    varchar scope
+    varchar actor_scope
+    char key_hash
+    char request_hash
+    idempotency_status status
+  }
+  outbox_events {
+    uuid id PK
+    varchar event_key
+    uuid aggregate_id
+    outbox_status status
+    timestamptz available_at
+  }
+  users |o--o{ audit_logs : "actor_id"
+  media |o--o{ site_settings : "logo_media_id"

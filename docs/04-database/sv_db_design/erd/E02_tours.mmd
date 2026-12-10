@@ -1,0 +1,80 @@
+erDiagram
+  tours {
+    uuid id PK
+    uuid published_revision_id FK
+    uuid origin_generation_id FK
+    integer row_version
+    timestamptz deleted_at
+  }
+  tour_revisions {
+    uuid id PK
+    uuid tour_id FK
+    integer revision_no
+    integer edit_version
+    content_status status
+    uuid slug_id FK
+    uuid category_id FK
+    bigint target_budget_vnd
+    bigint reference_price_vnd
+  }
+  tour_categories {
+    uuid id PK
+    varchar name
+    varchar slug
+    boolean is_active
+  }
+  slug_registry {
+    uuid id PK
+    content_kind kind
+    varchar slug
+    uuid tour_id FK
+    uuid journey_id FK
+    uuid post_id FK
+  }
+  tour_itinerary_days {
+    uuid id PK
+    uuid revision_id FK
+    smallint day_no
+    text_array meals
+  }
+  tour_activities {
+    uuid id PK
+    uuid day_id FK
+    integer position
+    smallint start_minute
+    smallint end_minute
+  }
+  tour_destinations {
+    uuid revision_id PK
+    uuid destination_id PK
+    integer position
+  }
+  destinations {
+    uuid id PK
+    varchar name
+    varchar slug
+    boolean is_active
+  }
+  tour_media {
+    uuid id PK
+    uuid revision_id FK
+    uuid media_id FK
+    integer position
+    text alt_text
+  }
+  media {
+    uuid id PK
+    text storage_key
+    media_rights_status rights_status
+    uuid consent_id FK
+    timestamptz deleted_at
+  }
+  tour_itinerary_days ||--o{ tour_activities : "day_id"
+  destinations ||--o{ tour_destinations : "destination_id"
+  tour_revisions ||--o{ tour_destinations : "revision_id"
+  tour_revisions ||--o{ tour_itinerary_days : "revision_id"
+  media ||--o{ tour_media : "media_id"
+  tour_revisions ||--o{ tour_media : "revision_id"
+  slug_registry |o--o{ tour_revisions : "slug_id,tour_id"
+  tour_categories |o--o{ tour_revisions : "category_id"
+  tours ||--o{ tour_revisions : "tour_id"

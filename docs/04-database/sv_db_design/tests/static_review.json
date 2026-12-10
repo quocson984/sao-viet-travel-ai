@@ -1,0 +1,8 @@
+{
+  "tables": 40,
+  "columns": 480,
+  "foreign_keys": 105,
+  "enums": 17,
+  "static_errors": [],
+  "runtime_validation": "NOT RUN: PostgreSQL and Prisma CLI not available in authoring environment."
+}

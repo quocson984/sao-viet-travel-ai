@@ -1,0 +1,57 @@
+erDiagram
+  posts {
+    uuid id PK
+    uuid published_revision_id FK
+    integer row_version
+    timestamptz deleted_at
+  }
+  post_revisions {
+    uuid id PK
+    uuid post_id FK
+    integer revision_no
+    content_status status
+    uuid category_id FK
+    uuid source_marketing_asset_id FK
+  }
+  post_categories {
+    uuid id PK
+    varchar name
+    varchar slug
+    boolean is_active
+  }
+  post_media {
+    uuid id PK
+    uuid revision_id FK
+    uuid media_id FK
+    integer position
+    text alt_text
+  }
+  media {
+    uuid id PK
+    text storage_key
+    media_rights_status rights_status
+    uuid consent_id FK
+    timestamptz deleted_at
+  }
+  slug_registry {
+    uuid id PK
+    content_kind kind
+    varchar slug
+    uuid tour_id FK
+    uuid journey_id FK
+    uuid post_id FK
+  }
+  marketing_assets {
+    uuid id PK
+    uuid source_tour_revision_id FK
+    uuid generation_id FK
+    marketing_channel channel
+    jsonb content
+    integer row_version
+  }
+  media ||--o{ post_media : "media_id"
+  post_revisions ||--o{ post_media : "revision_id"
+  marketing_assets |o--o{ post_revisions : "source_marketing_asset_id"
+  post_categories |o--o{ post_revisions : "category_id"
+  posts ||--o{ post_revisions : "post_id"
+  slug_registry |o--o{ post_revisions : "slug_id,post_id"

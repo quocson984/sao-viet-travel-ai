@@ -1,0 +1,11 @@
+flowchart LR
+  Staff[Internal staff] -->|creates| Tour[Tour template]
+  Tour -->|1 to many| Revision[Tour revision]
+  Revision -->|owns| Itinerary[Days and activities]
+  Tour -->|optional source| Journey[Completed journey]
+  Tour -->|optional source| Lead[Consultation lead]
+  Staff -->|requests| AI[AI generation and attempts]
+  AI -. accepted suggestion .-> Revision
+  Staff -->|authors| Post[Blog post]
+  Media[Shared media and rights] --> Revision
+  Media --> Journey

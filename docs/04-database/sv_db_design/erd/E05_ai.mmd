@@ -1,0 +1,60 @@
+erDiagram
+  ai_prompt_templates {
+    uuid id PK
+    ai_kind kind
+    integer version
+    varchar schema_version
+    boolean is_active
+  }
+  ai_generations {
+    uuid id PK
+    ai_kind kind
+    ai_status status
+    uuid prompt_template_id FK
+    integer source_edit_version
+    jsonb input_snapshot
+    jsonb output_snapshot
+  }
+  ai_attempts {
+    uuid id PK
+    uuid generation_id FK
+    smallint attempt_no
+    uuid quota_bucket_id FK
+    ai_attempt_status status
+    bigint input_tokens
+  }
+  ai_quota_buckets {
+    uuid id PK
+    varchar scope_key
+    timestamptz window_start
+    integer limit_count
+    integer used_count
+  }
+  ai_applications {
+    uuid id PK
+    uuid generation_id FK
+    uuid tour_revision_id FK
+    uuid journey_revision_id FK
+    uuid post_revision_id FK
+    integer applied_version
+  }
+  marketing_assets {
+    uuid id PK
+    uuid source_tour_revision_id FK
+    uuid generation_id FK
+    marketing_channel channel
+    jsonb content
+    integer row_version
+  }
+  ai_settings {
+    integer id PK
+    boolean enabled
+    varchar provider
+    varchar model_id
+    integer request_limit_per_window
+  }
+  ai_generations ||--o{ ai_applications : "generation_id"
+  ai_generations ||--o{ ai_attempts : "generation_id"
+  ai_quota_buckets |o--o{ ai_attempts : "quota_bucket_id"
+  ai_prompt_templates ||--o{ ai_generations : "prompt_template_id"
+  ai_generations |o--o{ marketing_assets : "generation_id"

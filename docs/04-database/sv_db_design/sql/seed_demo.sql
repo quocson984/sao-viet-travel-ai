@@ -1,0 +1,50 @@
+-- DEVELOPMENT / TEST ONLY. No real customer data or valid passwords.
+BEGIN;
+DO $$ BEGIN
+IF current_database() !~ '(_dev|_test|_staging)$'
+   OR current_setting('svta.allow_demo_seed',true) IS DISTINCT FROM 'yes' THEN
+ RAISE EXCEPTION 'Set svta.allow_demo_seed=yes and use a *_dev/*_test/*_staging database';
+END IF; END $$;
+INSERT INTO users(id,email,username,display_name,password_hash) VALUES ('00000000-0000-4000-8000-000000000001','admin.demo@example.invalid','admin_demo','DEMO ADMIN','DISABLED_NO_LOGIN_HASH') ON CONFLICT(id) DO NOTHING;
+INSERT INTO user_roles(user_id,role_id) SELECT '00000000-0000-4000-8000-000000000001',id FROM roles WHERE code='ADMIN' ON CONFLICT DO NOTHING;
+INSERT INTO users(id,email,username,display_name,password_hash) VALUES ('00000000-0000-4000-8000-000000000002','operator.demo@example.invalid','operator_demo','DEMO OPERATOR','DISABLED_NO_LOGIN_HASH') ON CONFLICT(id) DO NOTHING;
+INSERT INTO user_roles(user_id,role_id) SELECT '00000000-0000-4000-8000-000000000002',id FROM roles WHERE code='OPERATOR' ON CONFLICT DO NOTHING;
+INSERT INTO users(id,email,username,display_name,password_hash) VALUES ('00000000-0000-4000-8000-000000000003','marketing.demo@example.invalid','marketing_demo','DEMO MARKETING','DISABLED_NO_LOGIN_HASH') ON CONFLICT(id) DO NOTHING;
+INSERT INTO user_roles(user_id,role_id) SELECT '00000000-0000-4000-8000-000000000003',id FROM roles WHERE code='MARKETING' ON CONFLICT DO NOTHING;
+INSERT INTO tour_categories(id,name,slug) VALUES ('00000000-0000-4000-8000-000000000010','DEMO Corporate','demo-corporate') ON CONFLICT(id) DO NOTHING;
+INSERT INTO destinations(id,name,slug) VALUES ('00000000-0000-4000-8000-000000000011','Đà Lạt','da-lat') ON CONFLICT(id) DO NOTHING;
+INSERT INTO post_categories(id,name,slug) VALUES ('00000000-0000-4000-8000-000000000012','DEMO Travel tips','demo-travel-tips') ON CONFLICT(id) DO NOTHING;
+INSERT INTO tours(id,created_by,is_demo) VALUES ('00000000-0000-4000-8000-000000000101','00000000-0000-4000-8000-000000000002',true) ON CONFLICT(id) DO NOTHING;
+INSERT INTO slug_registry(id,kind,slug,tour_id) VALUES ('00000000-0000-4000-8000-000000000121','TOUR','demo-tour-1','00000000-0000-4000-8000-000000000101') ON CONFLICT(id) DO NOTHING;
+INSERT INTO tour_revisions(id,tour_id,revision_no,slug_id,title,created_by,days,nights,group_size,target_budget_vnd,departure,category_id,team_building,gala_dinner) VALUES ('00000000-0000-4000-8000-000000000111','00000000-0000-4000-8000-000000000101',1,'00000000-0000-4000-8000-000000000121','DEMO tour 1','00000000-0000-4000-8000-000000000002',3,2,40,3000000,'TP. Hồ Chí Minh','00000000-0000-4000-8000-000000000010','{"theme": "DEMO Together We Grow", "durationMinutes": 120, "activities": [], "fallback": "Indoor"}'::jsonb,'{"theme": "DEMO Shine Together", "durationMinutes": 180, "activities": []}'::jsonb) ON CONFLICT(id) DO NOTHING;
+INSERT INTO tour_destinations(revision_id,destination_id,position) VALUES ('00000000-0000-4000-8000-000000000111','00000000-0000-4000-8000-000000000011',1) ON CONFLICT DO NOTHING;
+INSERT INTO tour_itinerary_days(id,revision_id,day_no,title) VALUES ('00000000-0000-4000-8000-000000001011','00000000-0000-4000-8000-000000000111',1,'DEMO day 1') ON CONFLICT(id) DO NOTHING;
+INSERT INTO tour_itinerary_days(id,revision_id,day_no,title) VALUES ('00000000-0000-4000-8000-000000001012','00000000-0000-4000-8000-000000000111',2,'DEMO day 2') ON CONFLICT(id) DO NOTHING;
+INSERT INTO tour_itinerary_days(id,revision_id,day_no,title) VALUES ('00000000-0000-4000-8000-000000001013','00000000-0000-4000-8000-000000000111',3,'DEMO day 3') ON CONFLICT(id) DO NOTHING;
+INSERT INTO tours(id,created_by,is_demo) VALUES ('00000000-0000-4000-8000-000000000102','00000000-0000-4000-8000-000000000002',true) ON CONFLICT(id) DO NOTHING;
+INSERT INTO slug_registry(id,kind,slug,tour_id) VALUES ('00000000-0000-4000-8000-000000000122','TOUR','demo-tour-2','00000000-0000-4000-8000-000000000102') ON CONFLICT(id) DO NOTHING;
+INSERT INTO tour_revisions(id,tour_id,revision_no,slug_id,title,created_by,days,nights,group_size,target_budget_vnd,departure,category_id,team_building,gala_dinner) VALUES ('00000000-0000-4000-8000-000000000112','00000000-0000-4000-8000-000000000102',1,'00000000-0000-4000-8000-000000000122','DEMO tour 2','00000000-0000-4000-8000-000000000002',3,2,40,3000000,'TP. Hồ Chí Minh','00000000-0000-4000-8000-000000000010','{"theme": "DEMO Together We Grow", "durationMinutes": 120, "activities": [], "fallback": "Indoor"}'::jsonb,'{"theme": "DEMO Shine Together", "durationMinutes": 180, "activities": []}'::jsonb) ON CONFLICT(id) DO NOTHING;
+INSERT INTO tour_destinations(revision_id,destination_id,position) VALUES ('00000000-0000-4000-8000-000000000112','00000000-0000-4000-8000-000000000011',1) ON CONFLICT DO NOTHING;
+INSERT INTO tour_itinerary_days(id,revision_id,day_no,title) VALUES ('00000000-0000-4000-8000-000000001021','00000000-0000-4000-8000-000000000112',1,'DEMO day 1') ON CONFLICT(id) DO NOTHING;
+INSERT INTO tour_itinerary_days(id,revision_id,day_no,title) VALUES ('00000000-0000-4000-8000-000000001022','00000000-0000-4000-8000-000000000112',2,'DEMO day 2') ON CONFLICT(id) DO NOTHING;
+INSERT INTO tour_itinerary_days(id,revision_id,day_no,title) VALUES ('00000000-0000-4000-8000-000000001023','00000000-0000-4000-8000-000000000112',3,'DEMO day 3') ON CONFLICT(id) DO NOTHING;
+INSERT INTO tours(id,created_by,is_demo) VALUES ('00000000-0000-4000-8000-000000000103','00000000-0000-4000-8000-000000000002',true) ON CONFLICT(id) DO NOTHING;
+INSERT INTO slug_registry(id,kind,slug,tour_id) VALUES ('00000000-0000-4000-8000-000000000123','TOUR','demo-tour-3','00000000-0000-4000-8000-000000000103') ON CONFLICT(id) DO NOTHING;
+INSERT INTO tour_revisions(id,tour_id,revision_no,slug_id,title,created_by,days,nights,group_size,target_budget_vnd,departure,category_id,team_building,gala_dinner) VALUES ('00000000-0000-4000-8000-000000000113','00000000-0000-4000-8000-000000000103',1,'00000000-0000-4000-8000-000000000123','DEMO tour 3','00000000-0000-4000-8000-000000000002',3,2,40,3000000,'TP. Hồ Chí Minh','00000000-0000-4000-8000-000000000010','{"theme": "DEMO Together We Grow", "durationMinutes": 120, "activities": [], "fallback": "Indoor"}'::jsonb,'{"theme": "DEMO Shine Together", "durationMinutes": 180, "activities": []}'::jsonb) ON CONFLICT(id) DO NOTHING;
+INSERT INTO tour_destinations(revision_id,destination_id,position) VALUES ('00000000-0000-4000-8000-000000000113','00000000-0000-4000-8000-000000000011',1) ON CONFLICT DO NOTHING;
+INSERT INTO tour_itinerary_days(id,revision_id,day_no,title) VALUES ('00000000-0000-4000-8000-000000001031','00000000-0000-4000-8000-000000000113',1,'DEMO day 1') ON CONFLICT(id) DO NOTHING;
+INSERT INTO tour_itinerary_days(id,revision_id,day_no,title) VALUES ('00000000-0000-4000-8000-000000001032','00000000-0000-4000-8000-000000000113',2,'DEMO day 2') ON CONFLICT(id) DO NOTHING;
+INSERT INTO tour_itinerary_days(id,revision_id,day_no,title) VALUES ('00000000-0000-4000-8000-000000001033','00000000-0000-4000-8000-000000000113',3,'DEMO day 3') ON CONFLICT(id) DO NOTHING;
+INSERT INTO journeys(id,created_by,is_demo) VALUES ('00000000-0000-4000-8000-000000000201','00000000-0000-4000-8000-000000000003',true) ON CONFLICT(id) DO NOTHING;
+INSERT INTO slug_registry(id,kind,slug,journey_id) VALUES ('00000000-0000-4000-8000-000000000221','JOURNEY','demo-journey-1','00000000-0000-4000-8000-000000000201') ON CONFLICT(id) DO NOTHING;
+INSERT INTO journey_revisions(id,journey_id,revision_no,slug_id,title,created_by,start_date,end_date,activity_facts) VALUES ('00000000-0000-4000-8000-000000000211','00000000-0000-4000-8000-000000000201',1,'00000000-0000-4000-8000-000000000221','DEMO journey 1','00000000-0000-4000-8000-000000000003','2026-11-01','2026-11-03','[{"label":"DEMO, not a real completed trip"}]'::jsonb) ON CONFLICT(id) DO NOTHING;
+INSERT INTO journeys(id,created_by,is_demo) VALUES ('00000000-0000-4000-8000-000000000202','00000000-0000-4000-8000-000000000003',true) ON CONFLICT(id) DO NOTHING;
+INSERT INTO slug_registry(id,kind,slug,journey_id) VALUES ('00000000-0000-4000-8000-000000000222','JOURNEY','demo-journey-2','00000000-0000-4000-8000-000000000202') ON CONFLICT(id) DO NOTHING;
+INSERT INTO journey_revisions(id,journey_id,revision_no,slug_id,title,created_by,start_date,end_date,activity_facts) VALUES ('00000000-0000-4000-8000-000000000212','00000000-0000-4000-8000-000000000202',1,'00000000-0000-4000-8000-000000000222','DEMO journey 2','00000000-0000-4000-8000-000000000003','2026-11-01','2026-11-03','[{"label":"DEMO, not a real completed trip"}]'::jsonb) ON CONFLICT(id) DO NOTHING;
+INSERT INTO posts(id,created_by,is_demo) VALUES ('00000000-0000-4000-8000-000000000301','00000000-0000-4000-8000-000000000003',true) ON CONFLICT(id) DO NOTHING;
+INSERT INTO slug_registry(id,kind,slug,post_id) VALUES ('00000000-0000-4000-8000-000000000321','POST','demo-post-1','00000000-0000-4000-8000-000000000301') ON CONFLICT(id) DO NOTHING;
+INSERT INTO post_revisions(id,post_id,revision_no,slug_id,title,created_by,category_id,body_html) VALUES ('00000000-0000-4000-8000-000000000311','00000000-0000-4000-8000-000000000301',1,'00000000-0000-4000-8000-000000000321','DEMO post 1','00000000-0000-4000-8000-000000000003','00000000-0000-4000-8000-000000000012','<p>DEMO content only.</p>') ON CONFLICT(id) DO NOTHING;
+INSERT INTO posts(id,created_by,is_demo) VALUES ('00000000-0000-4000-8000-000000000302','00000000-0000-4000-8000-000000000003',true) ON CONFLICT(id) DO NOTHING;
+INSERT INTO slug_registry(id,kind,slug,post_id) VALUES ('00000000-0000-4000-8000-000000000322','POST','demo-post-2','00000000-0000-4000-8000-000000000302') ON CONFLICT(id) DO NOTHING;
+INSERT INTO post_revisions(id,post_id,revision_no,slug_id,title,created_by,category_id,body_html) VALUES ('00000000-0000-4000-8000-000000000312','00000000-0000-4000-8000-000000000302',1,'00000000-0000-4000-8000-000000000322','DEMO post 2','00000000-0000-4000-8000-000000000003','00000000-0000-4000-8000-000000000012','<p>DEMO content only.</p>') ON CONFLICT(id) DO NOTHING;
+COMMIT;

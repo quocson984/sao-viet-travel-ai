@@ -1,0 +1,52 @@
+# PROGRESS — Trạng thái Phase 1
+
+**Ảnh chụp kế hoạch ngày 10/12/2026.** Chủ dự án đã duyệt kế hoạch ngày 10/12/2026. Trong repo khảo sát, apps/ và packages/ trống. Source Prisma/SQL và AI fixture nằm trong bộ tài liệu thiết kế. Repo đã được tổ chức theo tám nhóm tài liệu. Lần cập nhật hiện tại đồng bộ kế hoạch với quy trình bắt buộc trong AGENTS.md.
+
+## Trạng thái sản phẩm và căn cứ hiện có
+
+- Backlog tham chiếu có **32 item To do**, 111 SP dự kiến trong 6 Sprint. **0/32 item được ghi nhận Done.** Các tài liệu thiết kế có sẵn có thể dùng làm đầu vào của EN-01/03. Việc có tệp chưa đủ để đánh dấu xong enabler.
+- Workbook **Execution** có 285/285 dòng NOT_RUN. Theo Test Plan, 271 MUST và 14 QUALITY. Workbook **Release** có 8/8 cổng PENDING. Chưa có kết quả kiểm thử phần mềm hoặc quyết định phát hành để ghi vào đây. [TP v1.0](../07-testing/Sao_Viet_Travel_AI_Test_Plan_Test_Cases_v1.0.docx) · [Workbook kiểm thử](../07-testing/Sao_Viet_Travel_AI_Test_Case_Management_v1.0.xlsx)
+- Đã đối chiếu tĩnh tập 128 operationId của YAML với CSV và bản bung DB với ZIP nguồn. Các kết quả này chỉ xác nhận tính nhất quán của tệp ở phạm vi đã đối chiếu.
+- Đã ghi nhận phê duyệt kế hoạch tổng thể trong sổ quyết định. Quy trình mentor tám bước đã có hiệu lực theo AGENTS.md. EN-01 là ứng viên đầu tiên. Việc tiếp nhận lead thật, LIVE AI, chọn dịch vụ có phí, commit/push và triển khai production có điều kiện duyệt riêng.
+
+## Cập nhật hồ sơ ngày 10/12/2026
+
+Đã tổ chức docs theo nhóm và sửa sáu tài liệu kế hoạch theo [AGENTS.md](../../AGENTS.md) hiện hành. Đã bỏ mô tả cũ coi mentor tám bước là đề xuất, bổ sung DoD, mã subtask, bài tập viết mã và cách theo dõi điểm chờ. Các số liệu test phía trên được ghi nhận từ lần kiểm kê tài liệu trước, vẫn chờ bằng chứng chạy phần mềm. Việc sửa tài liệu lần này chưa đóng EN/US hoặc ghi nhận một learning checkpoint của chủ dự án.
+
+## Phiếu theo dõi task hiện tại
+
+Task phát triển được chọn · chưa có xác nhận bắt đầu. Ứng viên đầu tiên · EN-01. Các ô dưới đây chỉ điền khi bước tương ứng thực sự diễn ra.
+
+- Mã task/subtask và trạng thái công việc · …
+- Bước hiện tại trong Analyze / Teach / Propose / Implement / Explain / Verify / Learning Checkpoint / Document · …
+- Phạm vi và tệp đã đề xuất · …
+- Chủ dự án duyệt sửa code · bằng chứng, ngày, phạm vi …
+- Bước triển khai đã thực hiện và điểm dừng để chủ dự án xem xét · …
+- Trách nhiệm tệp, cú pháp mới và luồng đã giải thích · …
+- Lệnh kiểm tra, môi trường, kết quả thực tế, lỗi/giới hạn, cách tự kiểm tra · …
+- Ba đến năm câu hỏi, bài tập, review và phần cần sửa · …
+- Xác nhận hiểu của chủ dự án và liên kết Learning Log · …
+- AC, review, test, hồ sơ và phê duyệt hoàn thành · …
+- Commit message đề xuất bằng tiếng Anh và phép commit/push nếu có · …
+- Quyết định của chủ dự án về bước hoặc task tiếp theo · …
+
+Task có kết quả kỹ thuật đạt vẫn cần checkpoint, hồ sơ và phê duyệt hoàn thành. Nếu đang chờ hiểu bài hoặc quyết định, ghi rõ điểm chờ, phần cần giải thích lại và phạm vi có thể tiếp tục trong task hiện tại. Giữ trạng thái công việc theo PB và ghi riêng bước của quy trình mentor.
+
+## Mốc cần theo dõi
+
+1. **S1 | 0/3 item Done.** Chốt baseline/UX, giờ/tuần, ngân sách, spike và fixture. Bằng chứng đầu tiên RD-EN-01…03.
+2. **S2 | 0/5 item Done.** Checkout sạch chạy lại được, phiên bị thu hồi đúng lúc, quyền/ngăn mất Admin cuối, upload xác minh được. Đánh giá lại năng lực.
+3. **S3 | 0/6 item Done.** Demo xuyên luồng tour thủ công → duyệt → public → lead giả. Kiểm tra rollback và gửi lặp.
+4. **S4 | 0/6 item Done.** Đà Lạt → sửa ngày 2 → một nháp có nguồn gốc → kiểm duyệt. Chạy A01–A16 và đánh giá lại năng lực.
+5. **S5 | 0/8 item Done.** Kiểm portfolio, blog, AI nội dung, custom lead, dashboard và web hoàn chỉnh. Chạy A17–A20.
+6. **S6 | 0/4 item Done.** Đủ bằng chứng test, NFR/restore, 6 UAT và quyết định của chủ dự án trên cùng build.
+
+## Mẫu ghi sau từng bước đã duyệt
+
+- Ngày, Sprint, task/subtask, trạng thái trước/sau và mục tiêu.
+- Scope/tệp đã được duyệt, người thực hiện, thay đổi thực tế, build/commit nếu có.
+- AC nào đã chứng minh, case ID, môi trường/fixture, kết quả thực tế và đường dẫn evidence đã lọc. Phần chưa chạy giữ NOT_RUN, bị cản trở ghi BLOCKED kèm lý do và người cần quyết định.
+- Lỗi phát hiện, severity, fix/retest, phụ thuộc và rủi ro còn mở. Lỗi P0/P1 cần xử lý trước release.
+- Chủ dự án giải thích luồng và làm bài tập, Agent review, bản ghi Learning Log, xác nhận hiểu, cập nhật TASKS/PROGRESS và quyết định Done. Ghi rõ nếu còn chờ phê duyệt Git. Đề xuất commit message tiếng Anh theo phạm vi thực tế.
+
+Trạng thái công việc đề xuất theo PB là To do → Ready → In progress → Review/Test → Done. Có thể dùng Blocked kèm nguyên nhân. Workbook tiếp tục quản lý từng run/test, còn sổ này ghi tiến độ và liên kết bằng chứng theo task.

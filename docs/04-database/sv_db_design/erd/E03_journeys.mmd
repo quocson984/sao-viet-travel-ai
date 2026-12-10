@@ -1,0 +1,73 @@
+erDiagram
+  journeys {
+    uuid id PK
+    uuid published_revision_id FK
+    integer row_version
+    timestamptz deleted_at
+  }
+  journey_revisions {
+    uuid id PK
+    uuid journey_id FK
+    integer revision_no
+    content_status status
+    uuid source_tour_id FK
+    uuid group_consent_id FK
+    boolean show_group_name
+  }
+  journey_destinations {
+    uuid revision_id PK
+    uuid destination_id PK
+    integer position
+  }
+  destinations {
+    uuid id PK
+    varchar name
+    varchar slug
+    boolean is_active
+  }
+  journey_media {
+    uuid id PK
+    uuid revision_id FK
+    uuid media_id FK
+    integer position
+    text alt_text
+  }
+  media {
+    uuid id PK
+    text storage_key
+    media_rights_status rights_status
+    uuid consent_id FK
+    timestamptz deleted_at
+  }
+  journey_testimonials {
+    uuid id PK
+    uuid revision_id FK
+    uuid consent_id FK
+    text quote_text
+    boolean show_public
+  }
+  consent_records {
+    uuid id PK
+    consent_purpose purpose
+    consent_status status
+    text evidence_ref
+    timestamptz expires_at
+    timestamptz revoked_at
+  }
+  tours {
+    uuid id PK
+    uuid published_revision_id FK
+    uuid origin_generation_id FK
+    integer row_version
+    timestamptz deleted_at
+  }
+  destinations ||--o{ journey_destinations : "destination_id"
+  journey_revisions ||--o{ journey_destinations : "revision_id"
+  journey_revisions ||--o{ journey_media : "revision_id"
+  media ||--o{ journey_media : "media_id"
+  consent_records |o--o{ journey_revisions : "group_consent_id"
+  journeys ||--o{ journey_revisions : "journey_id"
+  tours |o--o{ journey_revisions : "source_tour_id"
+  consent_records |o--o{ journey_testimonials : "consent_id"
+  journey_revisions ||--o{ journey_testimonials : "revision_id"
+  consent_records |o--o{ media : "consent_id"

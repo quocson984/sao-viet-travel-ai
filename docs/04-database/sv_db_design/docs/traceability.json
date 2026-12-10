@@ -1,0 +1,92 @@
+[
+  {
+    "workflow": "AD-01",
+    "use_cases": "UC-08/09/10",
+    "backlog": "US-03/09/24",
+    "data_objects": "public views; roots/revisions; site_settings"
+  },
+  {
+    "workflow": "AD-02",
+    "use_cases": "UC-07",
+    "backlog": "US-01/25",
+    "data_objects": "users; user_roles; refresh_tokens; password_reset_tokens"
+  },
+  {
+    "workflow": "AD-03",
+    "use_cases": "UC-06",
+    "backlog": "US-02",
+    "data_objects": "users; roles; user_roles; audit_logs"
+  },
+  {
+    "workflow": "AD-04",
+    "use_cases": "UC-11",
+    "backlog": "US-05",
+    "data_objects": "tour_categories; destinations; post_categories"
+  },
+  {
+    "workflow": "AD-05",
+    "use_cases": "UC-14",
+    "backlog": "US-04/07/17",
+    "data_objects": "media; consent_records; revision media links"
+  },
+  {
+    "workflow": "AD-06",
+    "use_cases": "UC-12/13",
+    "backlog": "US-06/07",
+    "data_objects": "tours; tour_revisions; itinerary; destinations; media"
+  },
+  {
+    "workflow": "AD-07",
+    "use_cases": "UC-02/26",
+    "backlog": "US-08/17/18",
+    "data_objects": "3 root/revision pairs; slug_registry; outbox; audit"
+  },
+  {
+    "workflow": "AD-08",
+    "use_cases": "UC-01/27/15",
+    "backlog": "US-11/12/13/15/16",
+    "data_objects": "AI tables; tours.origin_generation_id; tour_revisions"
+  },
+  {
+    "workflow": "AD-09",
+    "use_cases": "UC-15/27",
+    "backlog": "US-13/15/16",
+    "data_objects": "ai_applications; source snapshot/hash; revision CAS"
+  },
+  {
+    "workflow": "AD-10",
+    "use_cases": "UC-27",
+    "backlog": "EN-02; US-11..16/19..21",
+    "data_objects": "ai_settings; prompts; generations; attempts; quota"
+  },
+  {
+    "workflow": "AD-11",
+    "use_cases": "UC-03/21/22/27",
+    "backlog": "US-19/21",
+    "data_objects": "marketing_assets; AI tables; revision SEO fields"
+  },
+  {
+    "workflow": "AD-12",
+    "use_cases": "UC-04/18/23/27",
+    "backlog": "US-17/18/20/21",
+    "data_objects": "journeys/posts; revisions; testimonials; consent"
+  },
+  {
+    "workflow": "AD-13",
+    "use_cases": "UC-05/20",
+    "backlog": "US-10/22",
+    "data_objects": "leads; privacy_notices; events; idempotency"
+  },
+  {
+    "workflow": "AD-14",
+    "use_cases": "UC-19",
+    "backlog": "US-22/23",
+    "data_objects": "leads; lead_notes; lead_events; audit"
+  },
+  {
+    "workflow": "AD-15",
+    "use_cases": "UC-16/17/24/25",
+    "backlog": "US-03/14/23/24",
+    "data_objects": "ai_settings/history; site_settings; audit; query aggregates"
+  }
+]

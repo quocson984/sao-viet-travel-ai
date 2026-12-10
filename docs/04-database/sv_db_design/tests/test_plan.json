@@ -1,0 +1,210 @@
+[
+  {
+    "id": "DB-01",
+    "topic": "FK owner",
+    "scenario": "Găn public revision của tour B cho tour A.",
+    "expected": "Transaction thất bại; pointer A không đổi.",
+    "layer": "DB",
+    "execution_status": "NOT_RUN"
+  },
+  {
+    "id": "DB-02",
+    "topic": "Working revision",
+    "scenario": "Hai transaction tạo DRAFT cho cùng tour.",
+    "expected": "Chỉ một thành công; unique conflict được map 409.",
+    "layer": "DB/API",
+    "execution_status": "NOT_RUN"
+  },
+  {
+    "id": "DB-03",
+    "topic": "Slug",
+    "scenario": "Hai root cùng loại giữ cùng slug.",
+    "expected": "Từ chối; cùng root reuse reservation được.",
+    "layer": "DB/API",
+    "execution_status": "NOT_RUN"
+  },
+  {
+    "id": "DB-04",
+    "topic": "Publish atomic",
+    "scenario": "Inject error giữa status update và pointer update.",
+    "expected": "Rollback cả status, pointer, audit/outbox.",
+    "layer": "DB",
+    "execution_status": "NOT_RUN"
+  },
+  {
+    "id": "DB-05",
+    "topic": "Old public",
+    "scenario": "Tạo/sửa r2 trong khi r1 public.",
+    "expected": "Guest chỉ thấy r1 cho đến commit duyệt r2.",
+    "layer": "API",
+    "execution_status": "NOT_RUN"
+  },
+  {
+    "id": "DB-06",
+    "topic": "Immutable snapshot",
+    "scenario": "Sửa payload/child của bản PUBLISHED hoặc PENDING_REVIEW.",
+    "expected": "Trigger chặn; không làm thay đổi public.",
+    "layer": "DB",
+    "execution_status": "NOT_RUN"
+  },
+  {
+    "id": "DB-07",
+    "topic": "Restore archive",
+    "scenario": "Archive r1 rồi restore.",
+    "expected": "Pointer NULL; clone DRAFT revision_no mới, snapshot r1 giữ nguyên.",
+    "layer": "API",
+    "execution_status": "NOT_RUN"
+  },
+  {
+    "id": "DB-08",
+    "topic": "CAS child write",
+    "scenario": "Hai editor sửa cùng itinerary từ edit_version=1.",
+    "expected": "Một thành công; bản thứ hai 409 và không có child partial.",
+    "layer": "DB/API",
+    "execution_status": "NOT_RUN"
+  },
+  {
+    "id": "DB-09",
+    "topic": "Itinerary",
+    "scenario": "Ngày trùng, khoảng giờ giao nhau, thiếu ngày 2 trong 3N.",
+    "expected": "DB chặn trùng/overlap; publish validator chặn ngày thiếu.",
+    "layer": "DB/API",
+    "execution_status": "NOT_RUN"
+  },
+  {
+    "id": "DB-10",
+    "topic": "Price",
+    "scenario": "AI budget 3000000, chưa confirmed reference price.",
+    "expected": "Budget không xuất hiện trong public price; giá âm bị chặn.",
+    "layer": "DB/API",
+    "execution_status": "NOT_RUN"
+  },
+  {
+    "id": "DB-11",
+    "topic": "Quota race",
+    "scenario": "N request tranh slot quota cuối.",
+    "expected": "Tối đa một attempt được reserve; used_count <= limit.",
+    "layer": "DB/API",
+    "execution_status": "NOT_RUN"
+  },
+  {
+    "id": "DB-12",
+    "topic": "AI unknown",
+    "scenario": "Crash/timeout sau reserve và dispatch.",
+    "expected": "UNKNOWN; không auto refund/tạo lặp provider request.",
+    "layer": "API",
+    "execution_status": "NOT_RUN"
+  },
+  {
+    "id": "DB-13",
+    "topic": "AI patch",
+    "scenario": "Source đã lên version 2 nhưng accept patch từ version 1.",
+    "expected": "409, không application/child ghi mới.",
+    "layer": "DB/API",
+    "execution_status": "NOT_RUN"
+  },
+  {
+    "id": "DB-14",
+    "topic": "AI convert",
+    "scenario": "Replay accept cùng generation bằng key mới.",
+    "expected": "origin_generation_id unique giữ một tour; trả ID cũ.",
+    "layer": "DB/API",
+    "execution_status": "NOT_RUN"
+  },
+  {
+    "id": "DB-15",
+    "topic": "Idempotency",
+    "scenario": "Cùng key/cùng body và cùng key/khác body.",
+    "expected": "Replay id cũ; body khác 409; không duplicate side effect.",
+    "layer": "DB/API",
+    "execution_status": "NOT_RUN"
+  },
+  {
+    "id": "DB-16",
+    "topic": "Real lead gate",
+    "scenario": "Gửi lead thật khi policy chưa approved.",
+    "expected": "Chặn; demo test tách biệt, không lách gate bằng client flag.",
+    "layer": "DB/API",
+    "execution_status": "NOT_RUN"
+  },
+  {
+    "id": "DB-17",
+    "topic": "Lead state",
+    "scenario": "Chuyển trạng thái không event / trái graph.",
+    "expected": "Transaction bị từ chối.",
+    "layer": "DB",
+    "execution_status": "NOT_RUN"
+  },
+  {
+    "id": "DB-18",
+    "topic": "Reopen lead",
+    "scenario": "Operator mở CLOSED; Admin mở không lý do.",
+    "expected": "Từ chối; chỉ Admin active + reason mở thành công.",
+    "layer": "DB/API",
+    "execution_status": "NOT_RUN"
+  },
+  {
+    "id": "DB-19",
+    "topic": "Consent revoke",
+    "scenario": "Rút consent ảnh/tên đoàn/testimonial đang public.",
+    "expected": "Không còn public DTO/cached content bị cấm; audit có actor.",
+    "layer": "API",
+    "execution_status": "NOT_RUN"
+  },
+  {
+    "id": "DB-20",
+    "topic": "RBAC",
+    "scenario": "Marketing đọc lead; Guest đọc draft; Operator publish.",
+    "expected": "403/404 theo endpoint; không trả PII/raw AI.",
+    "layer": "API",
+    "execution_status": "NOT_RUN"
+  },
+  {
+    "id": "DB-21",
+    "topic": "Session",
+    "scenario": "Disable user/doi role/reset password còn refresh token.",
+    "expected": "Token/authorization bị vô hiệu theo auth_version.",
+    "layer": "API",
+    "execution_status": "NOT_RUN"
+  },
+  {
+    "id": "DB-22",
+    "topic": "Last Admin race",
+    "scenario": "Hai thao tác cùng remove/disable Admin cuối.",
+    "expected": "Không có kết quả zero active Admin.",
+    "layer": "API",
+    "execution_status": "NOT_RUN"
+  },
+  {
+    "id": "DB-23",
+    "topic": "Outbox replay",
+    "scenario": "Consumer crash sau side effect trước mark delivered.",
+    "expected": "Replay dedup event_key; expire lease có giới hạn.",
+    "layer": "API",
+    "execution_status": "NOT_RUN"
+  },
+  {
+    "id": "DB-24",
+    "topic": "Privacy projection",
+    "scenario": "Quet response public/audit/error cho phone,email,budget,key.",
+    "expected": "Không có field restricted; prose được kiểm duyệt.",
+    "layer": "API/UAT",
+    "execution_status": "NOT_RUN"
+  },
+  {
+    "id": "DB-25",
+    "topic": "Migration roundtrip",
+    "scenario": "DB trống -> 2 migration -> seed -> migrate status/drift.",
+    "expected": "Schema/FK/index/trigger/view đủ; phải lưu log cấu hình version.",
+    "layer": "Runtime",
+    "execution_status": "NOT_RUN"
+  },
+  {
+    "id": "DB-26",
+    "topic": "Restore và load",
+    "scenario": "Restore backup DB/storage; benchmark 20 concurrent.",
+    "expected": "Đo RPO/RTO và p95 theo SRS; báo cáo số liệu thật.",
+    "layer": "Runtime",
+    "execution_status": "NOT_RUN"
+  }
+]

@@ -1,0 +1,62 @@
+erDiagram
+  leads {
+    uuid id PK
+    uuid source_tour_id FK
+    uuid source_tour_revision_id FK
+    uuid privacy_notice_id FK
+    lead_status status
+    uuid assigned_to FK
+    timestamptz anonymized_at
+  }
+  lead_notes {
+    uuid id PK
+    uuid lead_id FK
+    uuid author_id FK
+    text body
+  }
+  lead_events {
+    uuid id PK
+    uuid lead_id FK
+    lead_status from_status
+    lead_status to_status
+    integer result_version
+  }
+  privacy_notices {
+    uuid id PK
+    varchar version
+    timestamptz approved_at
+    boolean is_active
+    boolean is_demo
+  }
+  users {
+    uuid id PK
+    varchar email
+    user_status status
+    integer auth_version
+  }
+  tours {
+    uuid id PK
+    uuid published_revision_id FK
+    uuid origin_generation_id FK
+    integer row_version
+    timestamptz deleted_at
+  }
+  tour_revisions {
+    uuid id PK
+    uuid tour_id FK
+    integer revision_no
+    integer edit_version
+    content_status status
+    uuid slug_id FK
+    uuid category_id FK
+    bigint target_budget_vnd
+    bigint reference_price_vnd
+  }
+  leads ||--o{ lead_events : "lead_id"
+  leads ||--o{ lead_notes : "lead_id"
+  users ||--o{ lead_notes : "author_id"
+  privacy_notices ||--o{ leads : "privacy_notice_id"
+  tour_revisions |o--o{ leads : "source_tour_revision_id,source_tour_id"
+  tours |o--o{ leads : "source_tour_id"
+  users |o--o{ leads : "assigned_to"
+  tours ||--o{ tour_revisions : "tour_id"
