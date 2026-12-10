@@ -57,7 +57,7 @@ Mỗi task có ba câu hỏi và một bài tập viết mã trong [LEARNING-ROA
 
 ### EN-02 · Spike AI và hosting
 
-**EP01 · Yêu cầu và thiết kế**. Feature “Thử nghiệm tính khả thi”. P0 · 3 SP · To do.
+**EP01 · Yêu cầu và thiết kế**. Feature “Thử nghiệm tính khả thi”. P0 · 3 SP · In progress (Explain/Verify bước local/mock). [Phương án EN-02](EN-02-SPIKE-PLAN.md).
 
 **Phụ thuộc đầu vào** · EN-01. **Người thực hiện đề xuất** · Cặp, Agent dựng phép đo. [Bài tập và checkpoint](LEARNING-ROADMAP.md#en-02).
 

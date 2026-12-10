@@ -4,7 +4,7 @@
 
 ## Trạng thái sản phẩm và căn cứ hiện có
 
-- Backlog có 32 item, gồm **1 Done và 31 To do**, 111 SP dự kiến trong 6 Sprint. Các tài liệu thiết kế có sẵn có thể dùng làm đầu vào của EN-01/03. Việc có tệp chưa đủ để đánh dấu xong enabler.
+- Backlog có 32 item, gồm **1 Done, 1 In progress và 30 To do**, 111 SP dự kiến trong 6 Sprint. Các tài liệu thiết kế có sẵn có thể dùng làm đầu vào của EN-01/03. Việc có tệp chưa đủ để đánh dấu xong enabler.
 - Workbook **Execution** có 285/285 dòng NOT_RUN. Theo Test Plan, 271 MUST và 14 QUALITY. Workbook **Release** có 8/8 cổng PENDING. Chưa có kết quả kiểm thử phần mềm hoặc quyết định phát hành để ghi vào đây. [TP v1.0](../07-testing/Sao_Viet_Travel_AI_Test_Plan_Test_Cases_v1.0.docx) · [Workbook kiểm thử](../07-testing/Sao_Viet_Travel_AI_Test_Case_Management_v1.0.xlsx)
 - Đã đối chiếu tĩnh tập 128 operationId của YAML với CSV và bản bung DB với ZIP nguồn. Các kết quả này chỉ xác nhận tính nhất quán của tệp ở phạm vi đã đối chiếu.
 - Đã ghi nhận phê duyệt kế hoạch tổng thể trong sổ quyết định. Quy trình mentor tám bước đã có hiệu lực theo AGENTS.md. Chủ dự án đã chọn bắt đầu EN-01. Việc tiếp nhận lead thật, LIVE AI, chọn dịch vụ có phí, commit/push và triển khai production có điều kiện duyệt riêng.
@@ -30,9 +30,13 @@ EN-01 · Done. Đã tập hợp nguồn, phác thảo ba luồng, kiểm tra mã
 - Xác nhận hiểu của chủ dự án và liên kết Learning Log · …
 - AC, review, test, hồ sơ và phê duyệt hoàn thành · AC1–AC3 và RD-EN-01 đạt ở phạm vi review hồ sơ. Chủ dự án đã duyệt hoàn thành.
 - Commit message đề xuất · `docs: record EN-01 baseline review and learning checkpoint`.
-- Quyết định của chủ dự án về bước hoặc task tiếp theo · EN-02 ở trạng thái To do, chờ chỉ định bắt đầu.
+- Quyết định của chủ dự án về bước hoặc task tiếp theo · Sau khi hoàn thành EN-01, chủ dự án đã chọn bắt đầu phân tích EN-02.
 
 Task có kết quả kỹ thuật đạt vẫn cần checkpoint, hồ sơ và phê duyệt hoàn thành. Nếu đang chờ hiểu bài hoặc quyết định, ghi rõ điểm chờ, phần cần giải thích lại và phạm vi có thể tiếp tục trong task hiện tại. Giữ trạng thái công việc theo PB và ghi riêng bước của quy trình mentor.
+
+## Task hiện tại · EN-02
+
+Chủ dự án đã duyệt và mẫu thử local/mock đã chạy 9/9 ca qua Next.js → NestJS. Build và typecheck đạt. Chủ dự án đã duyệt phần local/mock và cho phép thử Gemini LIVE sau khi xác minh Free Tier và quota. EN-02 đang In progress. Chủ dự án xác nhận project Free Tier và quota. Thử LIVE A01 trả HTTP 400 với schema gốc, HTTP 503 tại lượt dùng projection đã lược giới hạn và HTTP 200 khi thử lại. Kết quả lượt thành công đạt kiểm schema cùng các kiểm tra lịch trình. Chủ dự án đã duyệt kết quả thử Gemini LIVE. Chủ dự án đã duyệt phép thử Render Free và Neon Free. Mã phép đo đã build và kiểm chứng với PostgreSQL thật ở local. Chờ quyền Render/Neon và phê duyệt Git để đưa mã lên nhánh thử, sau đó mới đo lượt nguội và ba lượt ấm trên hosting. RD-EN-02 còn chờ bằng chứng hosting. [Phương án EN-02](EN-02-SPIKE-PLAN.md)
 
 ## Mốc cần theo dõi
 

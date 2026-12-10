@@ -1,0 +1,360 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TourSuggestion",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 240
+    },
+    "theme": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 240
+    },
+    "overview": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 20000
+    },
+    "highlights": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 2000
+      },
+      "minItems": 0,
+      "maxItems": 100
+    },
+    "itinerary": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ItineraryDay"
+      },
+      "minItems": 1,
+      "maxItems": 365
+    },
+    "teamBuilding": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/TeamBuildingPlan"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "galaDinner": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/GalaPlan"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "included": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 2000
+      },
+      "minItems": 0,
+      "maxItems": 100
+    },
+    "excluded": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 2000
+      },
+      "minItems": 0,
+      "maxItems": 100
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 2000
+      },
+      "minItems": 0,
+      "maxItems": 100
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 2000
+      },
+      "minItems": 0,
+      "maxItems": 100
+    }
+  },
+  "required": [
+    "title",
+    "theme",
+    "overview",
+    "highlights",
+    "itinerary",
+    "teamBuilding",
+    "galaDinner",
+    "included",
+    "excluded",
+    "notes",
+    "assumptions"
+  ],
+  "$defs": {
+    "ItineraryDay": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "dayNo": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 365
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "summary": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 20000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "meals": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          },
+          "minItems": 0,
+          "maxItems": 100
+        },
+        "accommodation": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "activities": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ActivityInput"
+          },
+          "minItems": 0,
+          "maxItems": 100
+        }
+      },
+      "required": [
+        "dayNo",
+        "meals",
+        "activities"
+      ]
+    },
+    "ActivityInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "position": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "startMinute": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1439
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "endMinute": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1440
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "locationText": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "requiresVerification": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "position",
+        "description",
+        "requiresVerification"
+      ]
+    },
+    "TeamBuildingPlan": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "theme": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "durationMinutes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1440
+        },
+        "teamCount": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+        },
+        "activities": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EventActivity"
+          },
+          "minItems": 1,
+          "maxItems": 40
+        },
+        "backupPlan": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        }
+      },
+      "required": [
+        "theme",
+        "durationMinutes",
+        "teamCount",
+        "activities",
+        "backupPlan"
+      ]
+    },
+    "EventActivity": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "durationMinutes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1440
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        }
+      },
+      "required": [
+        "name",
+        "durationMinutes",
+        "description"
+      ]
+    },
+    "GalaPlan": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "theme": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "durationMinutes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1440
+        },
+        "layout": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "activities": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EventActivity"
+          },
+          "minItems": 1,
+          "maxItems": 40
+        },
+        "backupPlan": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "theme",
+        "durationMinutes",
+        "layout",
+        "activities"
+      ]
+    }
+  }
+}
