@@ -34,14 +34,14 @@ Mỗi task có ba câu hỏi và một bài tập viết mã trong [LEARNING-ROA
 
 ### EN-01 · Chốt baseline và phạm vi thực hiện
 
-**EP01 · Yêu cầu và thiết kế**. Feature “Chốt phạm vi và truy vết”. P0 · 3 SP · To do.
+**EP01 · Yêu cầu và thiết kế**. Feature “Chốt phạm vi và truy vết”. P0 · 3 SP · Done. Chủ dự án duyệt hoàn thành ngày 10/12/2026. [Hồ sơ EN-01](EN-01-BASELINE.md).
 
 **Phụ thuộc đầu vào** · Không có task trước. **Người thực hiện đề xuất** · Bạn. [Bài tập và checkpoint](LEARNING-ROADMAP.md#en-01).
 
 **Subtask**
 
 1. **EN-01.1** · Lập danh mục nguồn, phiên bản, trạng thái và chủ sở hữu.
-2. **EN-01.2** · Đi xuyên ba luồng chính trên wireframe, giải thích từng actor và đối chiếu FR với UC, AD, API và test.
+2. **EN-01.2** · Đi xuyên ba luồng chính trên wireframe, giải thích từng actor và đối chiếu FR với UC, AD, API và test. [SVTA-UX-001 v1.0](../09-ui-ux/Sao_Viet_Travel_AI_UI_UX_Design_Specification_v1.0.docx) · [Hồ sơ EN-01](EN-01-BASELINE.md)
 3. **EN-01.3** · Ghi TBD, CR, giờ/tuần và trần chi phí để chủ dự án duyệt.
 
 **Acceptance Criteria**
@@ -87,7 +87,7 @@ Mỗi task có ba câu hỏi và một bài tập viết mã trong [LEARNING-ROA
 **Subtask**
 
 1. **EN-03.1** · Kiểm kê logo, dữ liệu và quyền sử dụng.
-2. **EN-03.2** · Đối chiếu wireframe desktop/mobile và CTA theo UX được xác nhận.
+2. **EN-03.2** · Đối chiếu wireframe desktop/mobile và CTA theo UX được xác nhận. [SVTA-UX-001 v1.0](../09-ui-ux/Sao_Viet_Travel_AI_UI_UX_Design_Specification_v1.0.docx)
 3. **EN-03.3** · Lập bộ dữ liệu mẫu, 20 tình huống AI và kiểm tra nhãn demo.
 
 **Acceptance Criteria**

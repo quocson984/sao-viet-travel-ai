@@ -1,6 +1,6 @@
 # LEARNING-LOG — Nhật ký hiểu và tự thực hiện
 
-**Ngày lập bản nháp 10/12/2026.** Chưa có checkpoint được chủ dự án xác nhận. Việc đọc kế hoạch, code chạy được hoặc Agent làm xong bài tập đều chưa đủ để ghi nhận bạn đã thành thạo task.
+**Cập nhật ngày 10/12/2026.** Chủ dự án đã hoàn thành Learning Checkpoint EN-01 và xác nhận đã hiểu luồng gửi yêu cầu tư vấn.
 
 ## Cách sử dụng
 
@@ -19,6 +19,24 @@ Mở task tương ứng trong [LEARNING-ROADMAP](LEARNING-ROADMAP.md), dùng ba 
 - **Review của Agent** · Điểm đúng, chỗ hiểu sai, ví dụ phản chứng, bài sửa và kết quả kiểm tra lại.
 - **Xác nhận của chủ dự án** · Ghi nguyên ý xác nhận thực tế về khả năng giải thích luồng và tự làm bài tập, kèm ngày và phần cần ôn. Ghi quyết định về task tiếp theo nếu chủ dự án đã đưa ra. Phê duyệt hoàn thành task được theo dõi riêng tại PROGRESS.
 
-## Phiếu chuẩn bị đầu tiên · EN-01
+<a id="en-01"></a>
 
-Dùng [checkpoint EN-01](LEARNING-ROADMAP.md#en-01). Sản phẩm của bài tập là một sơ đồ Guest xin tư vấn, có vai trò, quy tắc ghi nhận lead và ID test liên quan. Khi bạn giải thích được tại sao chỉ báo thành công sau commit và ai có quyền thay đổi một MUST, Agent ghi nhận câu trả lời thực tế. Bài viết mã nhỏ là một assertion trên fixture lead giả kiểm trạng thái NEW và sự kiện đầu tiên sau lưu, sẽ được cụ thể hóa theo phạm vi được duyệt. Mục này hiện là đề bài, phần kết quả để trống.
+## EN-01 · Learning Checkpoint đã xác nhận
+
+- **Ngày và người học** · 10/12/2026, chủ dự án. Sprint 1, EN-01. Phần thực hành bám sát mục truy vết luồng tư vấn trong EN-01.2.
+- **Xác nhận của chủ dự án** · “Tôi xác nhận đã hiểu luồng từ lúc Guest gửi form đến khi API trả mã tiếp nhận.”
+- **Sơ đồ tự làm** · Guest điền form và đồng ý → API kiểm tra sự đồng ý → cơ sở dữ liệu lưu lead `NEW` và sự kiện đầu tiên trong cùng giao dịch → commit thành công → API trả mã tiếp nhận. Chủ dự án nối luồng với `FT-LEAD-01`, kỳ vọng lưu đúng một lead và phản hồi giữ kín dữ liệu cá nhân.
+- **Góp ý về sơ đồ** · Luồng thành công đạt yêu cầu. Để mô tả nhánh kiểm tra dữ liệu, Agent đề nghị bổ sung trường hợp thiếu sự đồng ý, API báo lỗi, form giữ dữ liệu và giao dịch tạo lead chưa diễn ra.
+
+### Hỏi đáp
+
+1. Guest gửi yêu cầu. Operator và Admin được mở lead để xử lý trong phạm vi được cấp quyền.
+2. API lưu lead `NEW` và sự kiện đầu tiên trong một giao dịch. Sau commit, API mới báo đã tiếp nhận. Khi lưu thất bại, form hiển thị lỗi và giữ dữ liệu đã nhập.
+3. Gửi lại cùng nội dung và cùng khóa chống gửi lặp trả mã tiếp nhận ban đầu. Cơ sở dữ liệu vẫn có đúng một lead cho yêu cầu đó.
+4. Chủ dự án duyệt thay đổi MUST qua CR. Sau phê duyệt, cập nhật SRS, backlog, AC, thiết kế hoặc API liên quan, ma trận truy vết, ca kiểm thử và DECISIONS.md. Agent góp ý ghi kèm mã CR, người duyệt, ngày duyệt và mã yêu cầu hoặc ca test bị ảnh hưởng.
+
+### Bài JavaScript tự làm
+
+Chủ dự án viết hàm `isLeadCreated(l, e)` dùng `&&` để kiểm tra hai trạng thái `NEW` và so `e.leadId` với `l.id`. Ba lời gọi thử dùng dữ liệu hợp lệ, lead có trạng thái `CLOSED` và sự kiện thuộc lead khác. Agent chạy lại đoạn mã người học gửi bằng Node.js trên fixture giả, thu được `[true, false, false]`, đúng kỳ vọng của cả ba ca. Agent góp ý dùng tên tham số `lead` và `firstEvent` để thể hiện ý nghĩa. Đây là kết quả kiểm tra bài tập JavaScript.
+
+[Hồ sơ EN-01](EN-01-BASELINE.md) · [Đề bài checkpoint](LEARNING-ROADMAP.md#en-01)

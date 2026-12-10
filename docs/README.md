@@ -59,11 +59,16 @@ Test Plan và workbook quản lý ca test, thực thi, AI evaluation, defect và
 Chủ dự án đã duyệt kế hoạch ngày 10/12/2026.
 
 - [DECISIONS.md](08-planning/DECISIONS.md)
+- [EN-01-BASELINE.md](08-planning/EN-01-BASELINE.md)
 - [LEARNING-LOG.md](08-planning/LEARNING-LOG.md)
 - [LEARNING-ROADMAP.md](08-planning/LEARNING-ROADMAP.md)
 - [PROGRESS.md](08-planning/PROGRESS.md)
 - [ROADMAP.md](08-planning/ROADMAP.md)
 - [TASKS.md](08-planning/TASKS.md)
+
+## Thiết kế UI/UX
+
+Đặc tả kiến trúc thông tin, hệ thống thiết kế, 24 wireframe, trạng thái tương tác và truy vết màn hình theo nghiệp vụ. Bìa ghi đề xuất thiết kế, chờ phê duyệt. [SVTA-UX-001 v1.0](09-ui-ux/Sao_Viet_Travel_AI_UI_UX_Design_Specification_v1.0.docx)
 
 ## Lịch sử tổ chức thư mục
 

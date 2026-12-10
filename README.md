@@ -27,7 +27,8 @@ sao-viet-travel-ai/
     ├── 05-api/
     ├── 06-ai/
     ├── 07-testing/
-    └── 08-planning/
+    ├── 08-planning/
+    └── 09-ui-ux/
 ```
 
 `apps/` dành cho các ứng dụng web/API, `packages/` dành cho mã dùng chung theo kiến trúc được duyệt. Cả hai thư mục hiện trống. Khi bắt đầu phát triển, cấu trúc bên trong sẽ theo quyết định của task nền tảng.

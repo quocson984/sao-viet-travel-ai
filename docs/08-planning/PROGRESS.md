@@ -4,21 +4,23 @@
 
 ## Trạng thái sản phẩm và căn cứ hiện có
 
-- Backlog tham chiếu có **32 item To do**, 111 SP dự kiến trong 6 Sprint. **0/32 item được ghi nhận Done.** Các tài liệu thiết kế có sẵn có thể dùng làm đầu vào của EN-01/03. Việc có tệp chưa đủ để đánh dấu xong enabler.
+- Backlog có 32 item, gồm **1 Done và 31 To do**, 111 SP dự kiến trong 6 Sprint. Các tài liệu thiết kế có sẵn có thể dùng làm đầu vào của EN-01/03. Việc có tệp chưa đủ để đánh dấu xong enabler.
 - Workbook **Execution** có 285/285 dòng NOT_RUN. Theo Test Plan, 271 MUST và 14 QUALITY. Workbook **Release** có 8/8 cổng PENDING. Chưa có kết quả kiểm thử phần mềm hoặc quyết định phát hành để ghi vào đây. [TP v1.0](../07-testing/Sao_Viet_Travel_AI_Test_Plan_Test_Cases_v1.0.docx) · [Workbook kiểm thử](../07-testing/Sao_Viet_Travel_AI_Test_Case_Management_v1.0.xlsx)
 - Đã đối chiếu tĩnh tập 128 operationId của YAML với CSV và bản bung DB với ZIP nguồn. Các kết quả này chỉ xác nhận tính nhất quán của tệp ở phạm vi đã đối chiếu.
-- Đã ghi nhận phê duyệt kế hoạch tổng thể trong sổ quyết định. Quy trình mentor tám bước đã có hiệu lực theo AGENTS.md. EN-01 là ứng viên đầu tiên. Việc tiếp nhận lead thật, LIVE AI, chọn dịch vụ có phí, commit/push và triển khai production có điều kiện duyệt riêng.
+- Đã ghi nhận phê duyệt kế hoạch tổng thể trong sổ quyết định. Quy trình mentor tám bước đã có hiệu lực theo AGENTS.md. Chủ dự án đã chọn bắt đầu EN-01. Việc tiếp nhận lead thật, LIVE AI, chọn dịch vụ có phí, commit/push và triển khai production có điều kiện duyệt riêng.
 
 ## Cập nhật hồ sơ ngày 10/12/2026
 
 Đã tổ chức docs theo nhóm và sửa sáu tài liệu kế hoạch theo [AGENTS.md](../../AGENTS.md) hiện hành. Đã bỏ mô tả cũ coi mentor tám bước là đề xuất, bổ sung DoD, mã subtask, bài tập viết mã và cách theo dõi điểm chờ. Các số liệu test phía trên được ghi nhận từ lần kiểm kê tài liệu trước, vẫn chờ bằng chứng chạy phần mềm. Việc sửa tài liệu lần này chưa đóng EN/US hoặc ghi nhận một learning checkpoint của chủ dự án.
 
-## Phiếu theo dõi task hiện tại
+Đã bổ sung đặc tả UI/UX v1.0 vào docs/09-ui-ux và gắn mã màn hình với ba luồng trong hồ sơ EN-01. Sau khi đối chiếu, chủ dự án xác nhận dùng SVTA-UX-001 v1.0 cho Phase 1. [SVTA-UX-001 v1.0](../09-ui-ux/Sao_Viet_Travel_AI_UI_UX_Design_Specification_v1.0.docx)
 
-Task phát triển được chọn · chưa có xác nhận bắt đầu. Ứng viên đầu tiên · EN-01. Các ô dưới đây chỉ điền khi bước tương ứng thực sự diễn ra.
+## Phiếu theo dõi EN-01
+
+EN-01 · Done. Đã tập hợp nguồn, phác thảo ba luồng, kiểm tra mã truy vết và đối chiếu màn hình trong bản UX v1.0. Chủ dự án xác nhận SVTA-UX-001 v1.0 và 20 giờ mỗi tuần. Chủ dự án chốt trần thử nghiệm 500.000 VND cho cả Phase 1. Đã hoàn thành Learning Checkpoint và chủ dự án xác nhận hiểu luồng. Chủ dự án xác nhận phạm vi demo dùng dữ liệu giả theo hồ sơ EN-01. RD-EN-01 đạt qua review hồ sơ. Chủ dự án duyệt hoàn thành EN-01 ngày 10/12/2026. [Hồ sơ EN-01](EN-01-BASELINE.md)
 
 - Mã task/subtask và trạng thái công việc · …
-- Bước hiện tại trong Analyze / Teach / Propose / Implement / Explain / Verify / Learning Checkpoint / Document · …
+- Learning Checkpoint · Đã review bốn câu, sơ đồ và bài JavaScript. Chủ dự án xác nhận đã hiểu ngày 10/12/2026. [Learning Log EN-01](LEARNING-LOG.md#en-01)
 - Phạm vi và tệp đã đề xuất · …
 - Chủ dự án duyệt sửa code · bằng chứng, ngày, phạm vi …
 - Bước triển khai đã thực hiện và điểm dừng để chủ dự án xem xét · …
@@ -26,15 +28,15 @@ Task phát triển được chọn · chưa có xác nhận bắt đầu. Ứng 
 - Lệnh kiểm tra, môi trường, kết quả thực tế, lỗi/giới hạn, cách tự kiểm tra · …
 - Ba đến năm câu hỏi, bài tập, review và phần cần sửa · …
 - Xác nhận hiểu của chủ dự án và liên kết Learning Log · …
-- AC, review, test, hồ sơ và phê duyệt hoàn thành · …
-- Commit message đề xuất bằng tiếng Anh và phép commit/push nếu có · …
-- Quyết định của chủ dự án về bước hoặc task tiếp theo · …
+- AC, review, test, hồ sơ và phê duyệt hoàn thành · AC1–AC3 và RD-EN-01 đạt ở phạm vi review hồ sơ. Chủ dự án đã duyệt hoàn thành.
+- Commit message đề xuất · `docs: record EN-01 baseline review and learning checkpoint`.
+- Quyết định của chủ dự án về bước hoặc task tiếp theo · EN-02 ở trạng thái To do, chờ chỉ định bắt đầu.
 
 Task có kết quả kỹ thuật đạt vẫn cần checkpoint, hồ sơ và phê duyệt hoàn thành. Nếu đang chờ hiểu bài hoặc quyết định, ghi rõ điểm chờ, phần cần giải thích lại và phạm vi có thể tiếp tục trong task hiện tại. Giữ trạng thái công việc theo PB và ghi riêng bước của quy trình mentor.
 
 ## Mốc cần theo dõi
 
-1. **S1 | 0/3 item Done.** Chốt baseline/UX, giờ/tuần, ngân sách, spike và fixture. Bằng chứng đầu tiên RD-EN-01…03.
+1. **S1 | 1/3 item Done.** Chốt baseline/UX, giờ/tuần, ngân sách, spike và fixture. Bằng chứng đầu tiên RD-EN-01…03.
 2. **S2 | 0/5 item Done.** Checkout sạch chạy lại được, phiên bị thu hồi đúng lúc, quyền/ngăn mất Admin cuối, upload xác minh được. Đánh giá lại năng lực.
 3. **S3 | 0/6 item Done.** Demo xuyên luồng tour thủ công → duyệt → public → lead giả. Kiểm tra rollback và gửi lặp.
 4. **S4 | 0/6 item Done.** Đà Lạt → sửa ngày 2 → một nháp có nguồn gốc → kiểm duyệt. Chạy A01–A16 và đánh giá lại năng lực.
