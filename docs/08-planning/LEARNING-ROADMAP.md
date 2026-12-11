@@ -1,5 +1,7 @@
 # LEARNING-ROADMAP — Học qua từng task
 
+**Quy trình áp dụng cho task được giao từ 11/12/2026.** Giao mã task là duyệt phạm vi và Git cho task đó. Agent tự hoàn tất task thường. Với nghiệp vụ AI, tour hoặc cơ chế quan trọng, chủ dự án xác nhận Learning Checkpoint trước khi đóng task. Các bước duyệt từng phần trong kế hoạch ban đầu áp dụng khi chủ dự án yêu cầu. Xem [quy trình hiện hành](../../AGENTS.md#4-mandatory-development-workflow).
+
 Chủ dự án đã duyệt kế hoạch học ngày 10/12/2026. Mục tiêu là bạn có thể viết lại một phần cốt lõi, lần theo dữ liệu qua các module và giải thích lỗi khi một điều kiện nghiệp vụ bị vi phạm.
 
 ## Lộ trình từ cơ bản đến nâng cao

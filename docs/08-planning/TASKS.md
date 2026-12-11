@@ -1,5 +1,7 @@
 # TASKS — Backlog triển khai Phase 1
 
+**Quy trình áp dụng cho task được giao từ 11/12/2026.** Giao mã task là duyệt phạm vi và Git cho task đó. Agent tự hoàn tất task thường. Với nghiệp vụ AI, tour hoặc cơ chế quan trọng, chủ dự án xác nhận Learning Checkpoint trước khi đóng task. Các bước duyệt từng phần trong kế hoạch ban đầu áp dụng khi chủ dự án yêu cầu. Xem [quy trình hiện hành](../../AGENTS.md#4-mandatory-development-workflow).
+
 Chủ dự án đã duyệt kế hoạch ngày 10/12/2026. 32 task dưới đây giữ nguyên mã, Sprint, Epic, phụ thuộc và ước lượng trong [PB v1.0](../01-requirements/Sao_Viet_Travel_AI_Product_Backlog_User_Stories_v1.0.docx). Mỗi EN/US là một task để giữ truy vết. Feature mô tả năng lực người dùng nhận được. Ba bước dưới mỗi task là các subtask có thể duyệt riêng. Các mã test lấy từ sheet Traceability trong [Workbook kiểm thử](../07-testing/Sao_Viet_Travel_AI_Test_Case_Management_v1.0.xlsx). Một test có thể phục vụ nhiều task và có thể chỉ chạy trọn vẹn ở Sprint sau.
 
 ## Cách chọn việc

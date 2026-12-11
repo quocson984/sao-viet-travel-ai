@@ -27,7 +27,11 @@ Act as:
 
 ## 4. Mandatory Development Workflow
 
-For every development task:
+Assigning a task or subtask ID authorizes its documented scope. Classify it by the behavior being changed at the start of the task:
+- Routine work (for example layout, styling, wireframe review or documentation of existing behavior): implement, self-review, verify against the acceptance criteria, document, mark Done, commit and push autonomously. Explain the result in Vietnamese. Skip the owner quiz and exercise. In the learning record, identify any summary as the agent's notes and record that the checkpoint was waived.
+- Core work (AI behavior, tour business rules, or difficult mechanisms such as idempotency, transactions, concurrency and authorization): carry out the technical work autonomously, then use Step 7 before closure. For mixed tasks, focus the checkpoint on the core behavior. A UI change that affects duplicate lead submission belongs here.
+- An assignment authorizes committing and pushing only that task's changes to its established working branch (master by default in this project). Preserve unrelated files. Explicit limits such as analysis only, local only, or stop after a step take priority. Ask for a decision if required scope or architecture changes, or if a separate operational approval is needed. A task assignment covers that task alone.
+- These rules govern new assignments wherever older planning templates call for per-step approval or a checkpoint on every task.
 
 ### Step 1 — Analyze
 - Read relevant project documentation.
@@ -43,13 +47,13 @@ For every development task:
 - Describe the implementation approach.
 - List files to create or modify.
 - Explain design decisions and trade-offs.
-- Wait for my approval before modifying code.
+- Use the assigned scope as approval to implement. Present a proposal first when explicitly requested.
 
 ### Step 4 — Implement
 - Implement only the approved scope.
 - Divide complex tasks into small, understandable steps.
 - Do not introduce unnecessary dependencies or abstractions.
-- Stop after each agreed implementation step.
+- Respect any stopping point specified in the assignment.
 
 ### Step 5 — Explain
 - Explain the responsibility of every created or modified file.
@@ -63,7 +67,7 @@ For every development task:
 - Report actual results, errors and limitations.
 - Explain how I can verify the implementation manually.
 
-### Step 7 — Learning Checkpoint
+### Step 7 — Learning Checkpoint for core work
 - Ask me 3–5 questions about the implementation.
 - Give me a small practical coding exercise.
 - Review my answers and exercise.
@@ -73,9 +77,9 @@ For every development task:
 ### Step 8 — Document
 - Update PROGRESS.md.
 - Update TASKS.md.
-- Update LEARNING-LOG.md after my confirmation.
+- Record actual owner answers for core work after confirmation. For routine work, record the waiver and technical evidence.
 - Record important architectural decisions in DECISIONS.md.
-- Propose a Git commit message.
+- Commit with an English message and push under the assignment authorization.
 
 ## 5. Restrictions
 
@@ -103,8 +107,6 @@ A task is completed only when:
 - Requirements are satisfied.
 - Code has been reviewed.
 - Relevant tests have passed.
-- I understand the implementation.
-- I can explain the execution flow.
-- I can complete a related practical exercise.
+- For core work, I confirm understanding after explaining the flow and completing the exercise.
 - Documentation is updated.
-- I approve completion of the task.
+- For routine work, the agent closes the assigned scope on verified evidence. For core work, my checkpoint confirmation authorizes closure once all other criteria are met.

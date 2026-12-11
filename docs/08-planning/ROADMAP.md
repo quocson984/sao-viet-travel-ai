@@ -1,5 +1,7 @@
 # ROADMAP — Sao Viet Travel AI, Phase 1
 
+**Quy trình áp dụng cho task được giao từ 11/12/2026.** Giao mã task là duyệt phạm vi và Git cho task đó. Agent tự hoàn tất task thường. Với nghiệp vụ AI, tour hoặc cơ chế quan trọng, chủ dự án xác nhận Learning Checkpoint trước khi đóng task. Các bước duyệt từng phần trong kế hoạch ban đầu áp dụng khi chủ dự án yêu cầu. Xem [quy trình hiện hành](../../AGENTS.md#4-mandatory-development-workflow).
+
 **Chủ dự án đã duyệt kế hoạch ngày 10/12/2026.** Mốc kiểm chứng đầu tiên là lúc Operator soạn một tour thủ công, Admin công bố, Guest tìm được tour và gửi đúng một lead tư vấn. Khi luồng này ổn định, AI có thể dùng lại editor, quyền, bản nháp và quy trình duyệt. Đây là thứ tự S3 → S4 trong Product Backlog.
 
 ## Tài liệu và mức độ xác nhận
