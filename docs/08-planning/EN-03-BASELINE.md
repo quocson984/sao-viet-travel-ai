@@ -1,6 +1,6 @@
 # EN-03 — Nhận diện và dữ liệu demo
 
-Ngày 11/12/2026, chủ dự án cung cấp PDF logo gốc và duyệt triển khai riêng EN-03.1 theo phạm vi đã đề xuất trong cuộc trò chuyện. Hồ sơ này ghi kết quả kiểm kê của bước EN-03.1 và các đầu vào cho hai bước sau. EN-03 đang In progress, EN-03.1 chờ review và Learning Checkpoint. [Task EN-03](TASKS.md#en-03)
+Ngày 11/12/2026, chủ dự án cung cấp PDF logo gốc và duyệt triển khai riêng EN-03.1 theo phạm vi đã đề xuất trong cuộc trò chuyện. Hồ sơ này ghi kết quả kiểm kê của bước EN-03.1 và các đầu vào cho hai bước sau. EN-03 đang In progress. Chủ dự án đã xác nhận hiểu Learning Checkpoint EN-03.1 ngày 11/12/2026. [Task EN-03](TASKS.md#en-03)
 
 ## Phạm vi và nguồn đối chiếu
 
@@ -100,7 +100,7 @@ Ngày kiểm tra 11/12/2026. Dùng runtime Python và Poppler đi kèm Codex, py
 | Kiểm kê AI | Đọc được JSON A01–A20, đủ 20 ID duy nhất và request A01 khớp tình huống baseline |
 | RD-EN-03 | Test_Cases dòng 288 đã đối chiếu. Execution dòng 288 hiện `NOT_RUN`, phần kiểm tra đầy đủ của EN-03 còn chờ EN-03.2/03.3 |
 
-Trạng thái AC1 là đã tiếp nhận/lưu logo và có PNG dẫn xuất, phần nhận diện/wireframe/CTA thuộc EN-03.2. AC2 và AC3 đã có danh mục đầu vào, phần chuẩn bị fixture thuộc EN-03.3. EN-03.1 đang chờ chủ dự án review và trả lời checkpoint.
+Trạng thái AC1 là đã tiếp nhận/lưu logo và có PNG dẫn xuất, phần nhận diện/wireframe/CTA thuộc EN-03.2. AC2 và AC3 đã có danh mục đầu vào, phần chuẩn bị fixture thuộc EN-03.3. Kết quả Learning Checkpoint EN-03.1 được ghi bên dưới.
 
 Để tự kiểm tra, mở PDF trong thư mục brand, sau đó mở PNG ở mức zoom 100% để xem dấu tiếng Việt, dòng phụ và khẩu hiệu. Chạy hai lệnh PowerShell từ gốc repository và so kết quả với SHA-256 đã ghi ở trên.
 
@@ -117,6 +117,16 @@ Get-FileHash -Algorithm SHA256 -LiteralPath 'docs/09-ui-ux/brand/sao-viet-logo.p
 
 Bài tập nhỏ là viết hàm JavaScript `isAssetCopyValid(sourceHash, storedHash)`, trả `true` khi cả hai đầu vào là SHA-256 hợp lệ và bằng nhau, chấp nhận chữ hoa/chữ thường trong chuỗi hex. Hãy đưa ba ví dụ gọi hàm gồm cùng hash, khác hash và hash thiếu ký tự. Chủ dự án gửi bài trong cuộc trò chuyện để Agent review.
 
-Chủ dự án yêu cầu bỏ qua Learning Log cho EN-03.1 và duyệt commit, push phần đã triển khai. Điểm dừng hiện tại là cuối EN-03.1 theo phạm vi đã duyệt.
+### Kết quả Learning Checkpoint · 11/12/2026
+
+Chủ dự án xác nhận “Tôi xác nhận đã hiểu Learning Checkpoint EN-03.1” sau khi trả lời đúng ba câu và hoàn thành bài tập.
+
+1. SHA-256 trùng nhau là bằng chứng bản lưu giữ nguyên nội dung PDF. Căn cứ sử dụng logo trong EN-03.1 là xác nhận của chủ dự án khi cung cấp tệp và duyệt lưu, đối chiếu, xuất PNG.
+2. Màu trong PDF dùng để đối chiếu nhận diện gốc. Token Primary và Accent trong UX lần lượt dùng cho thành phần chính và điểm nhấn của giao diện ở EN-03.2.
+3. Hai journey giả lập cần nhãn “DEMO – Nội dung mô phỏng” cạnh tiêu đề trên thẻ danh sách và trang chi tiết để người mở từ liên kết trực tiếp cũng nhận biết được.
+
+Bài tập `isAssetCopyValid` đạt sau khi bổ sung kiểm tra kiểu chuỗi trước regex và so sánh hoa thường. Đã chạy lại bằng Node.js. Bốn ca lần lượt trả về `true`, `false`, `false`, `false` cho cùng hash khác cách viết hoa, hai hash khác nhau, hash thiếu ký tự và đầu vào là mảng.
+
+Ghi kết quả tại hồ sơ này theo yêu cầu của chủ dự án về việc bỏ qua Learning Log riêng cho EN-03.1. Chủ dự án đã duyệt commit và push cho phần triển khai EN-03.1 trước đó. Điểm dừng hiện tại là cuối EN-03.1 theo phạm vi đã duyệt.
 
 Commit message đề xuất cho bước này là `docs: inventory EN-03 brand assets and demo sources`.

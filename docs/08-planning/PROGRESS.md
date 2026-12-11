@@ -38,13 +38,13 @@ Task có kết quả kỹ thuật đạt vẫn cần checkpoint, hồ sơ và ph
 
 Chủ dự án đã duyệt và mẫu thử local/mock đã chạy 9/9 ca qua Next.js → NestJS. Build và typecheck đạt. Chủ dự án đã duyệt phần local/mock và cho phép thử Gemini LIVE sau khi xác minh Free Tier và quota. Chủ dự án xác nhận project Free Tier và quota. Thử LIVE A01 trả HTTP 400 với schema gốc, HTTP 503 tại lượt dùng projection đã lược giới hạn và HTTP 200 khi thử lại. Kết quả lượt thành công đạt kiểm schema cùng các kiểm tra lịch trình. Chủ dự án đã duyệt kết quả thử Gemini LIVE. Chủ dự án đã duyệt phép thử Render Free và Neon Free. Mã phép đo đã build và kiểm chứng với PostgreSQL thật ở local. Đã triển khai hai dịch vụ Render Free và PostgreSQL Neon Free trên nguồn build nhánh thử. Hosting đọc đúng A01 trong một lượt nguội 32.500 ms và ba lượt ấm 257, 200, 111 ms. Request ID khớp log cả hai dịch vụ. Chủ dự án duyệt kết quả hosting ngày 11/12/2026. Đã đối chiếu RD-EN-02. Chủ dự án đã duyệt adapter Gemini 3.1 Flash-Lite và staging Render Free + Neon Free, giữ LIVE tắt. RD-EN-02 đạt ở phạm vi cổng chuẩn bị. Learning Checkpoint đã đạt. Chủ dự án xác nhận hiểu ngày 11/12/2026. Chủ dự án đã duyệt hoàn thành EN-02 ngày 11/12/2026. [Learning Log EN-02](LEARNING-LOG.md#en-02) [Phương án EN-02](EN-02-SPIKE-PLAN.md)
 
-## EN-03.1 · Chờ review và Learning Checkpoint · 11/12/2026
+## EN-03.1 · Đã xác nhận Learning Checkpoint · 11/12/2026
 
 Chủ dự án đã cung cấp `logo/logo sao viet.pdf`, PNG nhận kèm và duyệt triển khai riêng EN-03.1 theo đề xuất trong cuộc trò chuyện. Đã lưu PDF vào `docs/09-ui-ux/brand/` với SHA-256 trùng nguồn, render trang A3 bằng Poppler, xuất PNG nền trắng 1.500 × 973 px và xem lại ảnh. Đã đối chiếu biểu tượng, tên và khẩu hiệu với logo trong UX. PDF có nhiều sắc xanh/vàng và gradient, token UI đề xuất được ghi riêng để review tại EN-03.2. [Tài sản và kết quả kiểm tra](EN-03-BASELINE.md)
 
 Đã kiểm kê tĩnh seed có 3 tour, 2 journey, 2 post, đủ 7 cờ demo và điều kiện môi trường. Seed có 0 INSERT media, consent_records và leads. Bộ nguồn AI đọc được 20 fixture A01–A20 có ID duy nhất, A01 khớp Đà Lạt 3N2Đ/40 khách/3 triệu. Đã ghi nguồn, căn cứ sử dụng và phần ảnh/nội dung còn cần chuẩn bị. Đã chạy 19/19 assertion đạt ở phạm vi kiểm tài sản/kiểm kê tĩnh, 113 liên kết local hợp lệ và `git diff --check` đạt. RD-EN-03 tại Execution dòng 288 hiện NOT_RUN, phần đối chiếu đầy đủ còn chờ EN-03.2/03.3. [Hồ sơ EN-03.1](EN-03-BASELINE.md)
 
-EN-03 đang In progress. EN-03.1 đã thực hiện phạm vi được duyệt và dừng để chủ dự án review. Ba câu hỏi và bài tập JavaScript kiểm SHA-256 đã chuẩn bị trong hồ sơ. Chủ dự án yêu cầu bỏ qua Learning Log cho EN-03.1. Commit message đề xuất là `docs: inventory EN-03 brand assets and demo sources`.
+EN-03 đang In progress. Chủ dự án trả lời đúng ba câu, hoàn thành bài tập JavaScript kiểm SHA-256 và xác nhận hiểu Learning Checkpoint EN-03.1 ngày 11/12/2026. Kết quả được ghi tại hồ sơ EN-03.1 theo yêu cầu bỏ qua Learning Log riêng. Điểm dừng hiện tại là cuối EN-03.1. [Kết quả checkpoint](EN-03-BASELINE.md#kết-quả-learning-checkpoint--11122026)
 
 ## Mốc cần theo dõi
 
