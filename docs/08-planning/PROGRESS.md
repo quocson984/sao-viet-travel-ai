@@ -4,7 +4,7 @@
 
 ## Trạng thái sản phẩm và căn cứ hiện có
 
-- Backlog có 32 item, gồm **2 Done, 1 In progress và 29 To do**, 111 SP dự kiến trong 6 Sprint. Chủ dự án đã xác nhận hiểu Learning Checkpoint EN-03.2. Các tài liệu thiết kế có sẵn có thể dùng làm đầu vào của EN-01/03. Việc có tệp chưa đủ để đánh dấu xong enabler.
+- Backlog có 32 item, gồm **3 Done và 29 To do**, 111 SP dự kiến trong 6 Sprint. Chủ dự án đã xác nhận hiểu Learning Checkpoint EN-03.2. Các tài liệu thiết kế có sẵn có thể dùng làm đầu vào của EN-01/03. Việc có tệp chưa đủ để đánh dấu xong enabler.
 - Workbook **Execution** có 285/285 dòng NOT_RUN. Theo Test Plan, 271 MUST và 14 QUALITY. Workbook **Release** có 8/8 cổng PENDING. Chưa có kết quả kiểm thử phần mềm hoặc quyết định phát hành để ghi vào đây. [TP v1.0](../07-testing/Sao_Viet_Travel_AI_Test_Plan_Test_Cases_v1.0.docx) · [Workbook kiểm thử](../07-testing/Sao_Viet_Travel_AI_Test_Case_Management_v1.0.xlsx)
 - Đã đối chiếu tĩnh tập 128 operationId của YAML với CSV và bản bung DB với ZIP nguồn. Các kết quả này chỉ xác nhận tính nhất quán của tệp ở phạm vi đã đối chiếu.
 - Đã ghi nhận phê duyệt kế hoạch tổng thể trong sổ quyết định. Quy trình mentor tám bước đã có hiệu lực theo AGENTS.md. Chủ dự án đã chọn bắt đầu EN-01. Việc tiếp nhận lead thật, LIVE AI, chọn dịch vụ có phí, commit/push và triển khai production có điều kiện duyệt riêng.
@@ -50,9 +50,13 @@ EN-03 đang In progress. Chủ dự án trả lời đúng ba câu, hoàn thành
 
 Đã đối chiếu nhận diện, sáu màn hình public và UI-M01 với ba mốc 360, 768, 1440 px. Kết quả ghi rõ quan sát trên hình, hành vi theo đặc tả và điểm cần kiểm khi có build. RD-EN-03 vẫn NOT_RUN. [Hồ sơ EN-03.2](EN-03-BASELINE.md#en-03-2)
 
+## EN-03.3 · Done · 11/12/2026
+
+Đã kiểm đủ dữ liệu và ma trận AI/UAT. Tổng hợp bằng chứng EN-03.1–03.3, EN-03 hoàn tất ở phạm vi chuẩn bị. [Hồ sơ kết thúc](EN-03-BASELINE.md#en-03-3)
+
 ## Mốc cần theo dõi
 
-1. **S1 | 2/3 item Done.** Chốt baseline/UX, giờ/tuần, ngân sách, spike và fixture. Bằng chứng đầu tiên RD-EN-01…03.
+1. **S1 | 3/3 item Done.** Chốt baseline/UX, giờ/tuần, ngân sách, spike và fixture. Bằng chứng đầu tiên RD-EN-01…03.
 2. **S2 | 0/5 item Done.** Checkout sạch chạy lại được, phiên bị thu hồi đúng lúc, quyền/ngăn mất Admin cuối, upload xác minh được. Đánh giá lại năng lực.
 3. **S3 | 0/6 item Done.** Demo xuyên luồng tour thủ công → duyệt → public → lead giả. Kiểm tra rollback và gửi lặp.
 4. **S4 | 0/6 item Done.** Đà Lạt → sửa ngày 2 → một nháp có nguồn gốc → kiểm duyệt. Chạy A01–A16 và đánh giá lại năng lực.

@@ -63,3 +63,7 @@ Chủ dự án chọn Gemini 3.1 Flash-Lite và giữ LIVE tắt trên staging. 
 ## EN-03.2 · Learning Checkpoint đã xác nhận
 
 Ngày 11/12/2026, chủ dự án xác nhận hiểu cách bố trí thẻ tour cạnh sidebar, giữ nguồn tour qua CTA và hiển thị tên chương trình trên form mobile. Trả lời đúng 3/3 câu. Bài JavaScript `getConsultationContext` đạt 3/3 ca. [Hỏi đáp và kết quả bài tập](EN-03-BASELINE.md#checkpoint-en-03-2)
+
+## EN-03.3 · Ghi chú của Agent · 11/12/2026
+
+Miễn checkpoint cho bước chuẩn bị dữ liệu theo quy trình task thường. Đã xác minh cấu trúc, nhãn demo, số lượng và truy vết tình huống. Chạy UAT trên build là lượt kiểm riêng. [Kết quả](EN-03-BASELINE.md#en-03-3)

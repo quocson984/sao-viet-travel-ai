@@ -1,0 +1,131 @@
+{
+  "tours": [
+    {
+      "slug": "demo-tour-1",
+      "title": "Đà Lạt – Kết nối đồng đội",
+      "is_demo": true,
+      "label": "DEMO – Nội dung mô phỏng",
+      "media": {
+        "kind": "placeholder",
+        "caption": "Ảnh minh họa"
+      },
+      "ai_fixture": "A01",
+      "departure": "TP. Hồ Chí Minh",
+      "destinations": [
+        "Đà Lạt"
+      ],
+      "days": 3,
+      "nights": 2,
+      "group_size": 40,
+      "target_budget_per_person_vnd": "3000000",
+      "itinerary": [
+        "Đến Đà Lạt, nhận phòng và phổ biến lịch sinh hoạt.",
+        "Buổi sáng tham gia Team Building. Buổi tối giao lưu tại Gala Dinner.",
+        "Ăn sáng, tổng kết và trở về điểm khởi hành."
+      ]
+    },
+    {
+      "slug": "demo-tour-2",
+      "title": "Vũng Tàu – Một ngày ven biển",
+      "is_demo": true,
+      "label": "DEMO – Nội dung mô phỏng",
+      "media": {
+        "kind": "placeholder",
+        "caption": "Ảnh minh họa"
+      },
+      "ai_fixture": "A02",
+      "departure": "TP.HCM",
+      "destinations": [
+        "Vũng Tàu"
+      ],
+      "days": 1,
+      "nights": 0,
+      "group_size": 12,
+      "target_budget_per_person_vnd": null,
+      "itinerary": [
+        "Dạo biển buổi sáng, ăn trưa và trở về trong ngày."
+      ]
+    },
+    {
+      "slug": "demo-tour-3",
+      "title": "Phan Thiết – Cuối tuần gia đình",
+      "is_demo": true,
+      "label": "DEMO – Nội dung mô phỏng",
+      "media": {
+        "kind": "placeholder",
+        "caption": "Ảnh minh họa"
+      },
+      "ai_fixture": "A03",
+      "departure": "TP.HCM",
+      "destinations": [
+        "Phan Thiết"
+      ],
+      "days": 2,
+      "nights": 1,
+      "group_size": 5,
+      "target_budget_per_person_vnd": "2500000",
+      "itinerary": [
+        "Đến Phan Thiết, nhận phòng và nghỉ trưa. Buổi chiều dành cho đi bộ ngắn hoặc nghỉ tại chỗ theo sức của người cao tuổi.",
+        "Ăn sáng, nghỉ ngơi và trở về điểm khởi hành."
+      ]
+    }
+  ],
+  "journeys": [
+    {
+      "slug": "demo-journey-1",
+      "title": "Một ngày phối hợp theo đội",
+      "is_demo": true,
+      "label": "DEMO – Nội dung mô phỏng",
+      "media": {
+        "kind": "placeholder",
+        "caption": "Ảnh minh họa"
+      },
+      "excerpt": "Kịch bản giả lập tại Đà Lạt.",
+      "activities": [
+        "Chia nhóm và phổ biến luật chơi.",
+        "Các nhóm cùng hoàn thành thử thách, sau đó chia sẻ cách phối hợp."
+      ]
+    },
+    {
+      "slug": "demo-journey-2",
+      "title": "Buổi sáng bên biển",
+      "is_demo": true,
+      "label": "DEMO – Nội dung mô phỏng",
+      "media": {
+        "kind": "placeholder",
+        "caption": "Ảnh minh họa"
+      },
+      "excerpt": "Kịch bản giả lập cho nhóm gia đình.",
+      "activities": [
+        "Dạo biển và quan sát cảnh quan.",
+        "Tập hợp tại điểm hẹn và tổng kết buổi đi bộ."
+      ]
+    }
+  ],
+  "posts": [
+    {
+      "slug": "demo-post-1",
+      "title": "Chuẩn bị cho chuyến đi theo đoàn",
+      "is_demo": true,
+      "label": "DEMO – Nội dung mô phỏng",
+      "media": {
+        "kind": "placeholder",
+        "caption": "Ảnh minh họa"
+      },
+      "excerpt": "Ba thông tin nên thống nhất trước khi lên đường.",
+      "body": "Kiểm tra điểm hẹn, giờ tập trung và lịch dự kiến. Khi gửi nhu cầu tư vấn, ghi số người và hoạt động mong muốn để người phụ trách đề xuất chương trình phù hợp."
+    },
+    {
+      "slug": "demo-post-2",
+      "title": "Đọc lịch trình gia đình",
+      "is_demo": true,
+      "label": "DEMO – Nội dung mô phỏng",
+      "media": {
+        "kind": "placeholder",
+        "caption": "Ảnh minh họa"
+      },
+      "excerpt": "Cách nhận biết thời gian nghỉ trong một ngày tham quan.",
+      "body": "Đọc từng ngày theo thứ tự di chuyển, hoạt động và nghỉ ngơi. Nếu có trẻ nhỏ, ghi nhu cầu nghỉ giữa buổi vào form tư vấn để điều chỉnh lịch dự kiến."
+    }
+  ]
+}

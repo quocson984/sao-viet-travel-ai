@@ -183,3 +183,13 @@ Chủ dự án xác nhận “Tôi xác nhận đã hiểu Learning Checkpoint E
 3. **P04.** Đặt tên tour ngay dưới tiêu đề form mobile để Guest kiểm tra trước khi gửi. Khi nhiều chương trình cùng điểm đến, dùng tên đầy đủ của chương trình.
 
 **Bài tập JavaScript.** Chủ dự án viết `getConsultationContext(t)` với `t?.title?.trim()`. Khi chạy bằng Node.js, tên có khoảng trắng ở hai đầu cho kết quả “Tour đang yêu cầu tư vấn: Đà Lạt – Kết nối đồng đội”. Đầu vào `null` và tên toàn khoảng trắng đều trả chuỗi rỗng. Kết quả đạt 3/3 ca trong phạm vi tour đã xác minh hoặc `null`. Điểm dừng là cuối EN-03.2.
+
+<a id="en-03-3"></a>
+
+## EN-03.3 · Bộ dữ liệu demo · Done · 11/12/2026
+
+Bộ JSON cho staging/test gồm ba tour có lịch từng ngày, hai journey giả lập có hoạt động và hai bài viết có trích đoạn, thân bài. Cả bảy mục mang cờ demo, nhãn tiếng Việt và placeholder. Tour Đà Lạt dùng đúng A01 với 3 ngày, 2 đêm, 40 khách, ngân sách mục tiêu 3 triệu đồng mỗi khách, Team Building và Gala Dinner. [Bộ nội dung](en-03-demo/content.json)
+
+Đã tự review nội dung và chạy phép kiểm tĩnh trên JSON, ZIP thiết kế và các liên kết. Kiểm đủ nhóm 3/2/2, slug duy nhất, nhãn và placeholder ở từng mục, số ngày lịch trình, thông số tour A01–A03, request và expected gốc cho 20 ID. Đối chiếu sáu ca UAT với Test_Cases trong workbook. UAT-05 dùng danh tính giả và địa chỉ example.invalid. [Ma trận AI/UAT](en-03-demo/README.md)
+
+**Kết luận RD-EN-03 ở phạm vi review hồ sơ.** AC1 có logo đã kiểm SHA-256 và kết quả duyệt P02–P04 tại EN-03.2. AC2 có đủ bảy nội dung minh họa. AC3 có đủ fixture A01–A20 và dữ liệu cho sáu ca UAT. EN-03 đạt cổng chuẩn bị. Workbook thiết kế vẫn ghi NOT_RUN ở Execution, các ca UAT sẽ chạy trên build tương ứng. Task chuẩn bị dữ liệu được miễn checkpoint theo quy trình hiện hành.

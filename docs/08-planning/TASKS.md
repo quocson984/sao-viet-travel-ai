@@ -82,7 +82,7 @@ Mỗi task có ba câu hỏi và một bài tập viết mã trong [LEARNING-ROA
 
 ### EN-03 · Thiết kế nhận diện và bộ dữ liệu mẫu
 
-**EP01 · Yêu cầu và thiết kế**. Feature “Nhận diện và dữ liệu demo”. P0 · 3 SP · In progress. Chủ dự án duyệt triển khai riêng EN-03.1 ngày 11/12/2026. Đã lưu PDF, xuất PNG và kiểm kê nguồn dữ liệu. Learning Checkpoint EN-03.1 đã đạt và chủ dự án xác nhận hiểu ngày 11/12/2026. [Hồ sơ EN-03](EN-03-BASELINE.md).
+**EP01 · Yêu cầu và thiết kế**. Feature “Nhận diện và dữ liệu demo”. P0 · 3 SP · Done. AC1–AC3 đã có bằng chứng review hồ sơ. Chủ dự án duyệt triển khai riêng EN-03.1 ngày 11/12/2026. Đã lưu PDF, xuất PNG và kiểm kê nguồn dữ liệu. Learning Checkpoint EN-03.1 đã đạt và chủ dự án xác nhận hiểu ngày 11/12/2026. [Hồ sơ EN-03](EN-03-BASELINE.md).
 
 **Phụ thuộc đầu vào** · EN-01. **Người thực hiện đề xuất** · Bạn. [Bài tập và checkpoint](LEARNING-ROADMAP.md#en-03).
 
@@ -90,7 +90,7 @@ Mỗi task có ba câu hỏi và một bài tập viết mã trong [LEARNING-ROA
 
 1. **EN-03.1** · Kiểm kê logo, dữ liệu và quyền sử dụng. Đã thực hiện phạm vi được duyệt và ghi nhận xác nhận hiểu trong hồ sơ EN-03.1.
 2. **EN-03.2** · Đã đối chiếu tĩnh nhận diện, UI-P01–P06, UI-M01 và CTA. Chủ dự án đã duyệt cả ba đề xuất P02–P04. Chủ dự án xác nhận hiểu Learning Checkpoint ngày 11/12/2026. [Kết quả EN-03.2](EN-03-BASELINE.md#en-03-2). [SVTA-UX-001 v1.0](../09-ui-ux/Sao_Viet_Travel_AI_UI_UX_Design_Specification_v1.0.docx)
-3. **EN-03.3** · Lập bộ dữ liệu mẫu, 20 tình huống AI và kiểm tra nhãn demo.
+3. **EN-03.3** · Done · Đã kiểm bộ dữ liệu mẫu, 20 tình huống AI, sáu ca UAT và nhãn demo. [Bằng chứng EN-03.3](EN-03-BASELINE.md#en-03-3).
 
 **Acceptance Criteria**
 
