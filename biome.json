@@ -1,0 +1,5 @@
+{
+  "files": { "includes": ["apps/api/src/**", "apps/web/app/**", "packages/shared/src/**", "tests/**", "scripts/**"] },
+  "javascript": { "parser": { "unsafeParameterDecoratorsEnabled": true } },
+  "linter": { "enabled": true, "rules": { "recommended": true } }
+}

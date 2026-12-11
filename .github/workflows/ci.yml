@@ -1,0 +1,38 @@
+name: Workspace
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: svta_test
+          POSTGRES_PASSWORD: ci-only
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready --health-interval 5s
+          --health-timeout 5s --health-retries 12
+    env:
+      APP_ENV: test
+      DIRECT_DATABASE_URL: postgresql://postgres:ci-only@127.0.0.1:5432/svta_test
+      DATABASE_URL: postgresql://postgres:ci-only@127.0.0.1:5432/svta_test
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.18.0
+      - uses: pnpm/action-setup@v4
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm db:validate && pnpm db:generate
+      - run: pnpm db:migrate && pnpm db:status && pnpm db:drift
+      - run: pnpm db:reference && pnpm db:reference
+      - run: pnpm db:demo
+        env:
+          ALLOW_DEMO_SEED: 'true'
+      - run: pnpm db:smoke
+      - run: pnpm lint && pnpm typecheck && pnpm build && pnpm test

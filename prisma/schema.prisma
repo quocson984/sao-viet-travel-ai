@@ -1,0 +1,1657 @@
+// SVTA-DB-001 v1.0. Compatibility target: Prisma ORM 7.x.
+// CHECK, triggers and filtered indexes are maintained in custom SQL migrations.
+generator client {
+  provider = "prisma-client"
+  output = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum RoleCode {
+  OPERATOR
+  MARKETING
+  ADMIN
+  @@map("role_code")
+}
+
+enum UserStatus {
+  ACTIVE
+  DISABLED
+  @@map("user_status")
+}
+
+enum ContentKind {
+  TOUR
+  JOURNEY
+  POST
+  @@map("content_kind")
+}
+
+enum ContentStatus {
+  DRAFT
+  PENDING_REVIEW
+  REJECTED
+  PUBLISHED
+  ARCHIVED
+  @@map("content_status")
+}
+
+enum PriceMode {
+  HIDDEN
+  CONTACT
+  REFERENCE
+  @@map("price_mode")
+}
+
+enum ConsentPurpose {
+  PUBLIC_IMAGE
+  PUBLIC_GROUP
+  PUBLIC_TESTIMONIAL
+  @@map("consent_purpose")
+}
+
+enum ConsentStatus {
+  GRANTED
+  REVOKED
+  @@map("consent_status")
+}
+
+enum MediaRightsStatus {
+  UNVERIFIED
+  APPROVED
+  REVOKED
+  @@map("media_rights_status")
+}
+
+enum AiKind {
+  TOUR
+  TOUR_SECTION
+  MARKETING
+  PORTFOLIO
+  REWRITE
+  SEO
+  @@map("ai_kind")
+}
+
+enum AiStatus {
+  RUNNING
+  SUCCEEDED
+  FAILED
+  BLOCKED
+  UNKNOWN
+  @@map("ai_status")
+}
+
+enum AiAttemptStatus {
+  STARTED
+  SUCCEEDED
+  FAILED
+  UNKNOWN
+  @@map("ai_attempt_status")
+}
+
+enum MarketingChannel {
+  FACEBOOK
+  ZALO
+  WEBSITE
+  SHORT_VIDEO
+  @@map("marketing_channel")
+}
+
+enum LeadKind {
+  CONSULTATION
+  CUSTOM_TOUR
+  @@map("lead_kind")
+}
+
+enum LeadStatus {
+  NEW
+  CONTACTED
+  CONSULTING
+  CONVERTED
+  CLOSED
+  @@map("lead_status")
+}
+
+enum ActorKind {
+  USER
+  GUEST
+  SYSTEM
+  @@map("actor_kind")
+}
+
+enum IdempotencyStatus {
+  PROCESSING
+  COMPLETED
+  FAILED
+  UNKNOWN
+  @@map("idempotency_status")
+}
+
+enum OutboxStatus {
+  PENDING
+  PROCESSING
+  DELIVERED
+  FAILED
+  @@map("outbox_status")
+}
+
+/// Tài khoản nội bộ; không tạo user cho Guest.
+model User {
+  /// Khoá chính do máy chủ sinh.
+  id String @default(dbgenerated("gen_random_uuid()")) @id(map: "pk_users") @db.Uuid
+  /// Email chuẩn hóa lowercase.
+  email String @db.VarChar(254)
+  /// Tên đăng nhập lowercase.
+  username String @db.VarChar(80)
+  /// Tên hiển thị nội bộ.
+  displayName String @db.VarChar(160) @map("display_name")
+  /// Hash mật khẩu, không lưu plaintext.
+  passwordHash String @db.Text @map("password_hash")
+  /// Mặc định chưa kích hoạt.
+  status UserStatus @default(DISABLED)
+  /// Tăng khi đổi quyền/khóa/reset để revoke phiên.
+  authVersion Int @default(1) @map("auth_version")
+  /// Mốc đăng nhập thành công gần nhất.
+  lastLoginAt DateTime? @db.Timestamptz(3) @map("last_login_at")
+  /// Thời điểm xóa mềm.
+  deletedAt DateTime? @db.Timestamptz(3) @map("deleted_at")
+  /// Thời điểm tạo (UTC).
+  createdAt DateTime @default(now()) @db.Timestamptz(3) @map("created_at")
+  /// Thời điểm cập nhật (UTC).
+  updatedAt DateTime @default(now()) @db.Timestamptz(3) @updatedAt @map("updated_at")
+  fromUserRoleUser UserRole[] @relation("UserRoleRel1")
+  fromUserRoleAssignedByRef UserRole[] @relation("UserRoleRel3")
+  fromRefreshTokenUser RefreshToken[] @relation("RefreshTokenRel1")
+  fromPasswordResetTokenUser PasswordResetToken[] @relation("PasswordResetTokenRel1")
+  fromConsentRecordRecordedByRef ConsentRecord[] @relation("ConsentRecordRel1")
+  fromConsentRecordRevokedByRef ConsentRecord[] @relation("ConsentRecordRel2")
+  fromMediaUploadedByRef Media[] @relation("MediaRel1")
+  fromMediaRightsVerifiedByRef Media[] @relation("MediaRel2")
+  fromMediaDeletedByRef Media[] @relation("MediaRel3")
+  fromTourCreatedByRef Tour[] @relation("TourRel1")
+  fromTourDeletedByRef Tour[] @relation("TourRel2")
+  fromJourneyCreatedByRef Journey[] @relation("JourneyRel1")
+  fromJourneyDeletedByRef Journey[] @relation("JourneyRel2")
+  fromPostCreatedByRef Post[] @relation("PostRel1")
+  fromPostDeletedByRef Post[] @relation("PostRel2")
+  fromTourRevisionCreatedByRef TourRevision[] @relation("TourRevisionRel3")
+  fromTourRevisionSubmittedByRef TourRevision[] @relation("TourRevisionRel4")
+  fromTourRevisionReviewedByRef TourRevision[] @relation("TourRevisionRel5")
+  fromTourRevisionFactsVerifiedByRef TourRevision[] @relation("TourRevisionRel6")
+  fromTourRevisionPriceConfirmedByRef TourRevision[] @relation("TourRevisionRel11")
+  fromJourneyRevisionCreatedByRef JourneyRevision[] @relation("JourneyRevisionRel3")
+  fromJourneyRevisionSubmittedByRef JourneyRevision[] @relation("JourneyRevisionRel4")
+  fromJourneyRevisionReviewedByRef JourneyRevision[] @relation("JourneyRevisionRel5")
+  fromJourneyRevisionFactsVerifiedByRef JourneyRevision[] @relation("JourneyRevisionRel6")
+  fromPostRevisionCreatedByRef PostRevision[] @relation("PostRevisionRel3")
+  fromPostRevisionSubmittedByRef PostRevision[] @relation("PostRevisionRel4")
+  fromPostRevisionReviewedByRef PostRevision[] @relation("PostRevisionRel5")
+  fromPostRevisionFactsVerifiedByRef PostRevision[] @relation("PostRevisionRel6")
+  fromAiPromptTemplateCreatedByRef AiPromptTemplate[] @relation("AiPromptTemplateRel1")
+  fromAiSettingsUpdatedByRef AiSettings[] @relation("AiSettingsRel1")
+  fromAiGenerationRequestedByRef AiGeneration[] @relation("AiGenerationRel1")
+  fromAiApplicationAcceptedByRef AiApplication[] @relation("AiApplicationRel2")
+  fromMarketingAssetCreatedByRef MarketingAsset[] @relation("MarketingAssetRel3")
+  fromMarketingAssetDeletedByRef MarketingAsset[] @relation("MarketingAssetRel4")
+  fromPrivacyNoticeApprovedByRef PrivacyNotice[] @relation("PrivacyNoticeRel1")
+  fromLeadAssignedToRef Lead[] @relation("LeadRel4")
+  fromLeadNoteAuthor LeadNote[] @relation("LeadNoteRel2")
+  fromLeadEventActor LeadEvent[] @relation("LeadEventRel2")
+  fromSiteSettingsApprovedByRef SiteSettings[] @relation("SiteSettingsRel2")
+  fromSiteSettingsUpdatedByRef SiteSettings[] @relation("SiteSettingsRel3")
+  fromAuditLogActor AuditLog[] @relation("AuditLogRel1")
+  @@unique([email], map: "uq_users_1")
+  @@unique([username], map: "uq_users_2")
+  @@map("users")
+}
+
+/// Ba vai trò nội bộ cố định.
+model Role {
+  /// Khoá chính do máy chủ sinh.
+  id String @default(dbgenerated("gen_random_uuid()")) @id(map: "pk_roles") @db.Uuid
+  /// OPERATOR / MARKETING / ADMIN.
+  code RoleCode
+  /// Tên hiển thị.
+  name String @db.VarChar(80)
+  /// Thời điểm tạo (UTC).
+  createdAt DateTime @default(now()) @db.Timestamptz(3) @map("created_at")
+  fromUserRoleRole UserRole[] @relation("UserRoleRel2")
+  @@unique([code], map: "uq_roles_1")
+  @@map("roles")
+}
+
+/// Gán vai trò; không thêm actor trừu tượng vào roles.
+model UserRole {
+  /// Tài khoản nội bộ liên quan.
+  userId String @db.Uuid @map("user_id")
+  /// Vai trò nội bộ được gán.
+  roleId String @db.Uuid @map("role_id")
+  /// Admin gán vai trò.
+  assignedBy String? @db.Uuid @map("assigned_by")
+  /// Thời điểm gán vai trò.
+  assignedAt DateTime @default(now()) @db.Timestamptz(3) @map("assigned_at")
+  user User @relation("UserRoleRel1", fields: [userId], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_user_roles_user_id")
+  role Role @relation("UserRoleRel2", fields: [roleId], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_user_roles_role_id")
+  assignedByRef User? @relation("UserRoleRel3", fields: [assignedBy], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_user_roles_assigned_by")
+  @@id([userId, roleId], map: "pk_user_roles")
+  @@index([roleId], map: "ix_user_roles_1")
+  @@index([assignedBy], map: "ix_user_roles_2")
+  @@map("user_roles")
+}
+
+/// Phiên refresh-token có rotation và thu hồi.
+model RefreshToken {
+  /// Khoá chính do máy chủ sinh.
+  id String @default(dbgenerated("gen_random_uuid()")) @id(map: "pk_refresh_tokens") @db.Uuid
+  /// Tài khoản nội bộ liên quan.
+  userId String @db.Uuid @map("user_id")
+  /// HMAC/SHA-256 token ngẫu nhiên; không lưu token gốc.
+  tokenHash String @db.Char(64) @map("token_hash")
+  /// Nhóm refresh token qua các lần rotation.
+  familyId String @db.Uuid @map("family_id")
+  /// Refresh token kế tiếp trong rotation.
+  replacedById String? @db.Uuid @map("replaced_by_id")
+  /// Phiên bản quyền lúc cấp token.
+  authVersion Int @map("auth_version")
+  /// Thời điểm hết hạn.
+  expiresAt DateTime @db.Timestamptz(3) @map("expires_at")
+  /// Thời điểm thu hồi.
+  revokedAt DateTime? @db.Timestamptz(3) @map("revoked_at")
+  /// Thời điểm tạo (UTC).
+  createdAt DateTime @default(now()) @db.Timestamptz(3) @map("created_at")
+  user User @relation("RefreshTokenRel1", fields: [userId], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_refresh_tokens_user_id")
+  replacedBy RefreshToken? @relation("RefreshTokenRel2", fields: [replacedById], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_refresh_tokens_replaced_by_id")
+  fromRefreshTokenReplacedBy RefreshToken[] @relation("RefreshTokenRel2")
+  @@unique([tokenHash], map: "uq_refresh_tokens_1")
+  @@index([userId, expiresAt], map: "ix_refresh_tokens_1")
+  @@index([familyId], map: "ix_refresh_tokens_2")
+  @@index([replacedById], map: "ix_refresh_tokens_3")
+  @@map("refresh_tokens")
+}
+
+/// Token khôi phục dùng một lần.
+model PasswordResetToken {
+  /// Khoá chính do máy chủ sinh.
+  id String @default(dbgenerated("gen_random_uuid()")) @id(map: "pk_password_reset_tokens") @db.Uuid
+  /// Tài khoản nội bộ liên quan.
+  userId String @db.Uuid @map("user_id")
+  /// Hash/HMAC của token, không token gốc.
+  tokenHash String @db.Char(64) @map("token_hash")
+  /// Thời điểm hết hạn.
+  expiresAt DateTime @db.Timestamptz(3) @map("expires_at")
+  /// Mốc token đã được dùng một lần.
+  usedAt DateTime? @db.Timestamptz(3) @map("used_at")
+  /// Thời điểm tạo (UTC).
+  createdAt DateTime @default(now()) @db.Timestamptz(3) @map("created_at")
+  user User @relation("PasswordResetTokenRel1", fields: [userId], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_password_reset_tokens_user_id")
+  @@unique([tokenHash], map: "uq_password_reset_tokens_1")
+  @@index([userId, expiresAt], map: "ix_password_reset_tokens_1")
+  @@map("password_reset_tokens")
+}
+
+/// Danh mục tour.
+model TourCategory {
+  /// Khoá chính do máy chủ sinh.
+  id String @default(dbgenerated("gen_random_uuid()")) @id(map: "pk_tour_categories") @db.Uuid
+  /// Tên hiển thị.
+  name String @db.VarChar(160)
+  /// Định danh URL, unique theo quy tắc loại.
+  slug String @db.VarChar(180)
+  /// Nội dung mô tả.
+  description String? @db.Text
+  /// Trạng thái được phép sử dụng.
+  isActive Boolean @default(true) @map("is_active")
+  /// Thời điểm xóa mềm.
+  deletedAt DateTime? @db.Timestamptz(3) @map("deleted_at")
+  /// Thời điểm tạo (UTC).
+  createdAt DateTime @default(now()) @db.Timestamptz(3) @map("created_at")
+  /// Thời điểm cập nhật (UTC).
+  updatedAt DateTime @default(now()) @db.Timestamptz(3) @updatedAt @map("updated_at")
+  fromTourRevisionCategory TourRevision[] @relation("TourRevisionRel10")
+  @@unique([slug], map: "uq_tour_categories_1")
+  @@map("tour_categories")
+}
+
+/// Điểm đến dùng lại.
+model Destination {
+  /// Khoá chính do máy chủ sinh.
+  id String @default(dbgenerated("gen_random_uuid()")) @id(map: "pk_destinations") @db.Uuid
+  /// Tên hiển thị.
+  name String @db.VarChar(160)
+  /// Định danh URL, unique theo quy tắc loại.
+  slug String @db.VarChar(180)
+  /// Nội dung mô tả.
+  description String? @db.Text
+  /// Trạng thái được phép sử dụng.
+  isActive Boolean @default(true) @map("is_active")
+  /// Thời điểm xóa mềm.
+  deletedAt DateTime? @db.Timestamptz(3) @map("deleted_at")
+  /// Thời điểm tạo (UTC).
+  createdAt DateTime @default(now()) @db.Timestamptz(3) @map("created_at")
+  /// Thời điểm cập nhật (UTC).
+  updatedAt DateTime @default(now()) @db.Timestamptz(3) @updatedAt @map("updated_at")
+  fromTourDestinationDestination TourDestination[] @relation("TourDestinationRel2")
+  fromJourneyDestinationDestination JourneyDestination[] @relation("JourneyDestinationRel2")
+  @@unique([slug], map: "uq_destinations_1")
+  @@map("destinations")
+}
+
+/// Danh mục bài viết.
+model PostCategory {
+  /// Khoá chính do máy chủ sinh.
+  id String @default(dbgenerated("gen_random_uuid()")) @id(map: "pk_post_categories") @db.Uuid
+  /// Tên hiển thị.
+  name String @db.VarChar(160)
+  /// Định danh URL, unique theo quy tắc loại.
+  slug String @db.VarChar(180)
+  /// Nội dung mô tả.
+  description String? @db.Text
+  /// Trạng thái được phép sử dụng.
+  isActive Boolean @default(true) @map("is_active")
+  /// Thời điểm xóa mềm.
+  deletedAt DateTime? @db.Timestamptz(3) @map("deleted_at")
+  /// Thời điểm tạo (UTC).
+  createdAt DateTime @default(now()) @db.Timestamptz(3) @map("created_at")
+  /// Thời điểm cập nhật (UTC).
+  updatedAt DateTime @default(now()) @db.Timestamptz(3) @updatedAt @map("updated_at")
+  fromPostRevisionCategory PostRevision[] @relation("PostRevisionRel10")
+  @@unique([slug], map: "uq_post_categories_1")
+  @@map("post_categories")
+}
+
+/// Bằng chứng đồng ý công bố; không thay thế chính sách pháp lý.
+model ConsentRecord {
+  /// Khoá chính do máy chủ sinh.
+  id String @default(dbgenerated("gen_random_uuid()")) @id(map: "pk_consent_records") @db.Uuid
+  /// Mục đích đồng ý công bố.
+  purpose ConsentPurpose
+  /// Trạng thái theo enum của bảng.
+  status ConsentStatus @default(GRANTED)
+  /// Mã bằng chứng hạn chế truy cập; không public URL.
+  evidenceRef String @db.Text @map("evidence_ref")
+  /// Người ghi nhận bằng chứng.
+  recordedBy String @db.Uuid @map("recorded_by")
+  /// Mốc đồng ý công bố.
+  grantedAt DateTime @db.Timestamptz(3) @map("granted_at")
+  /// Thời điểm hết hạn.
+  expiresAt DateTime? @db.Timestamptz(3) @map("expires_at")
+  /// Thời điểm thu hồi.
+  revokedAt DateTime? @db.Timestamptz(3) @map("revoked_at")
+  /// Người xác nhận thu hồi.
+  revokedBy String? @db.Uuid @map("revoked_by")
+  /// Thời điểm tạo (UTC).
+  createdAt DateTime @default(now()) @db.Timestamptz(3) @map("created_at")
+  recordedByRef User @relation("ConsentRecordRel1", fields: [recordedBy], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_consent_records_recorded_by")
+  revokedByRef User? @relation("ConsentRecordRel2", fields: [revokedBy], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_consent_records_revoked_by")
+  fromMediaConsent Media[] @relation("MediaRel4")
+  fromJourneyRevisionGroupConsent JourneyRevision[] @relation("JourneyRevisionRel12")
+  fromJourneyTestimonialConsent JourneyTestimonial[] @relation("JourneyTestimonialRel2")
+  @@index([status, expiresAt], map: "ix_consent_records_1")
+  @@index([recordedBy], map: "ix_consent_records_2")
+  @@index([revokedBy], map: "ix_consent_records_3")
+  @@map("consent_records")
+}
+
+/// Metadata ảnh; binary nằm ở object storage.
+model Media {
+  /// Khoá chính do máy chủ sinh.
+  id String @default(dbgenerated("gen_random_uuid()")) @id(map: "pk_media") @db.Uuid
+  /// Nhà cung cấp object storage.
+  storageProvider String @db.VarChar(40) @map("storage_provider")
+  /// Khóa object bất biến, không public URL.
+  storageKey String @db.Text @map("storage_key")
+  /// Loại JPEG/PNG/WebP đã kiểm tra.
+  mimeType String @db.VarChar(40) @map("mime_type")
+  /// Dung lượng tệp tính theo byte.
+  byteSize BigInt @map("byte_size")
+  /// Chiều rộng ảnh, pixel.
+  width Int
+  /// Chiều cao ảnh, pixel.
+  height Int
+  /// SHA-256 của binary tệp.
+  checksumSha256 String? @db.Char(64) @map("checksum_sha256")
+  /// Alt mặc định của thư viện ảnh.
+  libraryAlt String? @db.Text @map("library_alt")
+  /// Chú thích mặc định của ảnh.
+  libraryCaption String? @db.Text @map("library_caption")
+  /// Trạng thái quyền sử dụng ảnh.
+  rightsStatus MediaRightsStatus @default(UNVERIFIED) @map("rights_status")
+  /// Tham chiếu bằng chứng quyền ảnh.
+  rightsEvidenceRef String? @db.Text @map("rights_evidence_ref")
+  /// Người xác minh quyền ảnh.
+  rightsVerifiedBy String? @db.Uuid @map("rights_verified_by")
+  /// Mốc xác minh quyền ảnh.
+  rightsVerifiedAt DateTime? @db.Timestamptz(3) @map("rights_verified_at")
+  /// Bằng chứng đồng ý công bố.
+  consentId String? @db.Uuid @map("consent_id")
+  /// Người tải ảnh lên.
+  uploadedBy String @db.Uuid @map("uploaded_by")
+  /// Thời điểm xóa mềm.
+  deletedAt DateTime? @db.Timestamptz(3) @map("deleted_at")
+  /// Admin thực hiện xóa mềm.
+  deletedBy String? @db.Uuid @map("deleted_by")
+  /// Thời điểm tạo (UTC).
+  createdAt DateTime @default(now()) @db.Timestamptz(3) @map("created_at")
+  /// Thời điểm cập nhật (UTC).
+  updatedAt DateTime @default(now()) @db.Timestamptz(3) @updatedAt @map("updated_at")
+  uploadedByRef User @relation("MediaRel1", fields: [uploadedBy], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_media_uploaded_by")
+  rightsVerifiedByRef User? @relation("MediaRel2", fields: [rightsVerifiedBy], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_media_rights_verified_by")
+  deletedByRef User? @relation("MediaRel3", fields: [deletedBy], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_media_deleted_by")
+  consent ConsentRecord? @relation("MediaRel4", fields: [consentId], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_media_consent_id")
+  fromTourRevisionCoverMedia TourRevision[] @relation("TourRevisionRel7")
+  fromTourRevisionSocialMedia TourRevision[] @relation("TourRevisionRel8")
+  fromTourMediaMedia TourMedia[] @relation("TourMediaRel2")
+  fromJourneyRevisionCoverMedia JourneyRevision[] @relation("JourneyRevisionRel7")
+  fromJourneyRevisionSocialMedia JourneyRevision[] @relation("JourneyRevisionRel8")
+  fromJourneyMediaMedia JourneyMedia[] @relation("JourneyMediaRel2")
+  fromPostRevisionCoverMedia PostRevision[] @relation("PostRevisionRel7")
+  fromPostRevisionSocialMedia PostRevision[] @relation("PostRevisionRel8")
+  fromPostMediaMedia PostMedia[] @relation("PostMediaRel2")
+  fromSiteSettingsLogoMedia SiteSettings[] @relation("SiteSettingsRel1")
+  @@unique([storageProvider, storageKey], map: "uq_media_1")
+  @@index([uploadedBy, createdAt], map: "ix_media_1")
+  @@index([consentId], map: "ix_media_2")
+  @@index([rightsVerifiedBy], map: "ix_media_3")
+  @@index([deletedBy], map: "ix_media_4")
+  @@map("media")
+}
+
+/// Định danh tour; không lưu nội dung đã công bố trên root.
+model Tour {
+  /// Khoá chính do máy chủ sinh.
+  id String @default(dbgenerated("gen_random_uuid()")) @id(map: "pk_tours") @db.Uuid
+  /// Người tạo; không tự suy ra quyền sở hữu.
+  createdBy String @db.Uuid @map("created_by")
+  /// Con trỏ duy nhất quyết định bản công khai.
+  publishedRevisionId String? @db.Uuid @map("published_revision_id")
+  /// Optimistic lock của thực thể gốc.
+  rowVersion Int @default(1) @map("row_version")
+  /// Dữ liệu demo; không công khai production.
+  isDemo Boolean @default(true) @map("is_demo")
+  /// Gỡ công bố / lưu trữ.
+  archivedAt DateTime? @db.Timestamptz(3) @map("archived_at")
+  /// Xóa mềm; giữ tham chiếu.
+  deletedAt DateTime? @db.Timestamptz(3) @map("deleted_at")
+  /// Admin thực hiện xóa mềm.
+  deletedBy String? @db.Uuid @map("deleted_by")
+  /// Nguồn AI tạo tour; unique chống lưu trùng.
+  originGenerationId String? @db.Uuid @map("origin_generation_id")
+  /// Tour nổi bật; chỉ khi đang public.
+  isFeatured Boolean @default(false) @map("is_featured")
+  /// Thời điểm tạo (UTC).
+  createdAt DateTime @default(now()) @db.Timestamptz(3) @map("created_at")
+  /// Thời điểm cập nhật (UTC).
+  updatedAt DateTime @default(now()) @db.Timestamptz(3) @updatedAt @map("updated_at")
+  createdByRef User @relation("TourRel1", fields: [createdBy], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_tours_created_by")
+  deletedByRef User? @relation("TourRel2", fields: [deletedBy], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_tours_deleted_by")
+  publishedRevision TourRevision? @relation("TourRel3", fields: [publishedRevisionId, id], references: [id, tourId], onDelete: NoAction, onUpdate: Restrict, map: "fk_tours_published_revision_id_id")
+  originGeneration AiGeneration? @relation("TourRel4", fields: [originGenerationId], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_tours_origin_generation_id")
+  fromTourRevisionTour TourRevision[] @relation("TourRevisionRel1")
+  fromJourneyRevisionSourceTour JourneyRevision[] @relation("JourneyRevisionRel10")
+  fromSlugRegistryTour SlugRegistry[] @relation("SlugRegistryRel1")
+  fromLeadSourceTour Lead[] @relation("LeadRel2")
+  @@unique([originGenerationId], map: "uq_tours_1")
+  @@index([createdBy, createdAt], map: "ix_tours_1")
+  @@index([publishedRevisionId], map: "ix_tours_2")
+  @@index([deletedBy], map: "ix_tours_3")
+  @@index([publishedRevisionId, id], map: "ix_tours_4")
+  @@map("tours")
+}
+
+/// Định danh journey; không lưu nội dung đã công bố trên root.
+model Journey {
+  /// Khoá chính do máy chủ sinh.
+  id String @default(dbgenerated("gen_random_uuid()")) @id(map: "pk_journeys") @db.Uuid
+  /// Người tạo; không tự suy ra quyền sở hữu.
+  createdBy String @db.Uuid @map("created_by")
+  /// Con trỏ duy nhất quyết định bản công khai.
+  publishedRevisionId String? @db.Uuid @map("published_revision_id")
+  /// Optimistic lock của thực thể gốc.
+  rowVersion Int @default(1) @map("row_version")
+  /// Dữ liệu demo; không công khai production.
+  isDemo Boolean @default(true) @map("is_demo")
+  /// Gỡ công bố / lưu trữ.
+  archivedAt DateTime? @db.Timestamptz(3) @map("archived_at")
+  /// Xóa mềm; giữ tham chiếu.
+  deletedAt DateTime? @db.Timestamptz(3) @map("deleted_at")
+  /// Admin thực hiện xóa mềm.
+  deletedBy String? @db.Uuid @map("deleted_by")
+  /// Thời điểm tạo (UTC).
+  createdAt DateTime @default(now()) @db.Timestamptz(3) @map("created_at")
+  /// Thời điểm cập nhật (UTC).
+  updatedAt DateTime @default(now()) @db.Timestamptz(3) @updatedAt @map("updated_at")
+  createdByRef User @relation("JourneyRel1", fields: [createdBy], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_journeys_created_by")
+  deletedByRef User? @relation("JourneyRel2", fields: [deletedBy], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_journeys_deleted_by")
+  publishedRevision JourneyRevision? @relation("JourneyRel3", fields: [publishedRevisionId, id], references: [id, journeyId], onDelete: NoAction, onUpdate: Restrict, map: "fk_journeys_published_revision_id_id")
+  fromJourneyRevisionJourney JourneyRevision[] @relation("JourneyRevisionRel1")
+  fromSlugRegistryJourney SlugRegistry[] @relation("SlugRegistryRel2")
+  @@index([createdBy, createdAt], map: "ix_journeys_1")
+  @@index([publishedRevisionId], map: "ix_journeys_2")
+  @@index([deletedBy], map: "ix_journeys_3")
+  @@index([publishedRevisionId, id], map: "ix_journeys_4")
+  @@map("journeys")
+}
+
+/// Định danh post; không lưu nội dung đã công bố trên root.
+model Post {
+  /// Khoá chính do máy chủ sinh.
+  id String @default(dbgenerated("gen_random_uuid()")) @id(map: "pk_posts") @db.Uuid
+  /// Người tạo; không tự suy ra quyền sở hữu.
+  createdBy String @db.Uuid @map("created_by")
+  /// Con trỏ duy nhất quyết định bản công khai.
+  publishedRevisionId String? @db.Uuid @map("published_revision_id")
+  /// Optimistic lock của thực thể gốc.
+  rowVersion Int @default(1) @map("row_version")
+  /// Dữ liệu demo; không công khai production.
+  isDemo Boolean @default(true) @map("is_demo")
+  /// Gỡ công bố / lưu trữ.
+  archivedAt DateTime? @db.Timestamptz(3) @map("archived_at")
+  /// Xóa mềm; giữ tham chiếu.
+  deletedAt DateTime? @db.Timestamptz(3) @map("deleted_at")
+  /// Admin thực hiện xóa mềm.
+  deletedBy String? @db.Uuid @map("deleted_by")
+  /// Thời điểm tạo (UTC).
+  createdAt DateTime @default(now()) @db.Timestamptz(3) @map("created_at")
+  /// Thời điểm cập nhật (UTC).
+  updatedAt DateTime @default(now()) @db.Timestamptz(3) @updatedAt @map("updated_at")
+  createdByRef User @relation("PostRel1", fields: [createdBy], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_posts_created_by")
+  deletedByRef User? @relation("PostRel2", fields: [deletedBy], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_posts_deleted_by")
+  publishedRevision PostRevision? @relation("PostRel3", fields: [publishedRevisionId, id], references: [id, postId], onDelete: NoAction, onUpdate: Restrict, map: "fk_posts_published_revision_id_id")
+  fromPostRevisionPost PostRevision[] @relation("PostRevisionRel1")
+  fromSlugRegistryPost SlugRegistry[] @relation("SlugRegistryRel3")
+  @@index([createdBy, createdAt], map: "ix_posts_1")
+  @@index([publishedRevisionId], map: "ix_posts_2")
+  @@index([deletedBy], map: "ix_posts_3")
+  @@index([publishedRevisionId, id], map: "ix_posts_4")
+  @@map("posts")
+}
+
+/// Snapshot tour: nháp có thể sửa, public bất biến.
+model TourRevision {
+  /// Khoá chính do máy chủ sinh.
+  id String @default(dbgenerated("gen_random_uuid()")) @id(map: "pk_tour_revisions") @db.Uuid
+  /// Thực thể gốc sở hữu revision.
+  tourId String @db.Uuid @map("tour_id")
+  /// Số phiên bản tăng dần trong một thực thể.
+  revisionNo Int @map("revision_no")
+  /// Tăng mỗi lần ghi dữ liệu/nội dung con.
+  editVersion Int @default(1) @map("edit_version")
+  /// Trạng thái theo SRS; không thêm SUPERSEDED.
+  status ContentStatus @default(DRAFT)
+  /// Slug đã giữ cho đúng thực thể.
+  slugId String? @db.Uuid @map("slug_id")
+  /// Tiêu đề; bắt buộc khi gửi duyệt.
+  title String? @db.VarChar(240)
+  /// Mô tả ngắn/tổng quan.
+  summary String? @db.Text
+  /// Nội dung rich text đã sanitize ở backend.
+  bodyHtml String? @db.Text @map("body_html")
+  /// Meta title theo revision.
+  seoTitle String? @db.VarChar(200) @map("seo_title")
+  /// Meta description theo revision.
+  seoDescription String? @db.VarChar(500) @map("seo_description")
+  /// Từ khóa nội bộ.
+  seoKeywords String[] @default([]) @map("seo_keywords")
+  /// Ảnh đại diện.
+  coverMediaId String? @db.Uuid @map("cover_media_id")
+  /// Alt snapshot; không phụ thuộc alt thư viện.
+  coverAlt String? @db.Text @map("cover_alt")
+  /// Ảnh chia sẻ.
+  socialMediaId String? @db.Uuid @map("social_media_id")
+  /// Generation liên quan, không phải nội dung đã duyệt.
+  sourceGenerationId String? @db.Uuid @map("source_generation_id")
+  /// Người xác minh dữ kiện.
+  factsVerifiedBy String? @db.Uuid @map("facts_verified_by")
+  /// Lần xác minh; cần reset khi nội dung thay đổi.
+  factsVerifiedAt DateTime? @db.Timestamptz(3) @map("facts_verified_at")
+  /// Cảnh báo, cách xử lý, lý do; schema ở API.
+  warningResolutions Json @default("[]") @db.JsonB @map("warning_resolutions")
+  /// Người gửi duyệt.
+  submittedBy String? @db.Uuid @map("submitted_by")
+  /// Thời điểm gửi duyệt.
+  submittedAt DateTime? @db.Timestamptz(3) @map("submitted_at")
+  /// Admin ra quyết định.
+  reviewedBy String? @db.Uuid @map("reviewed_by")
+  /// Thời điểm duyệt/từ chối.
+  reviewedAt DateTime? @db.Timestamptz(3) @map("reviewed_at")
+  /// Lý do từ chối / ghi chú duyệt.
+  reviewComment String? @db.Text @map("review_comment")
+  /// Dấu mốc đã public; bất biến nội dung từ đây.
+  publishedAt DateTime? @db.Timestamptz(3) @map("published_at")
+  /// Tác giả revision.
+  createdBy String @db.Uuid @map("created_by")
+  /// Danh mục nội dung.
+  categoryId String? @db.Uuid @map("category_id")
+  /// Điểm khởi hành.
+  departure String? @db.VarChar(240)
+  /// Loại tour, ví dụ tour doanh nghiệp.
+  tourType String? @db.VarChar(80) @map("tour_type")
+  /// Số ngày tour / yêu cầu.
+  days Int? @db.SmallInt
+  /// Số đêm, không vượt số ngày.
+  nights Int? @db.SmallInt
+  /// Quy mô khách yêu cầu.
+  groupSize Int? @map("group_size")
+  /// Ngân sách mục tiêu nội bộ; không phải giá bán.
+  targetBudgetVnd BigInt? @map("target_budget_vnd")
+  /// Ẩn giá / Liên hệ / Giá tham khảo.
+  priceMode PriceMode @default(CONTACT) @map("price_mode")
+  /// Giá tham khảo nhập thủ công.
+  referencePriceVnd BigInt? @map("reference_price_vnd")
+  /// Người xác nhận giá tham khảo.
+  priceConfirmedBy String? @db.Uuid @map("price_confirmed_by")
+  /// Thời điểm xác nhận giá thủ công.
+  priceConfirmedAt DateTime? @db.Timestamptz(3) @map("price_confirmed_at")
+  /// Chủ đề chương trình.
+  theme String? @db.Text
+  /// Danh sách điểm nổi bật.
+  highlights String[] @default([])
+  /// Danh sách dịch vụ bao gồm.
+  included String[] @default([])
+  /// Danh sách dịch vụ không bao gồm.
+  excluded String[] @default([])
+  /// Danh sách lưu ý cho khách.
+  notes String[] @default([])
+  /// Chính sách tour đã biên tập.
+  policies String? @db.Text
+  /// Kịch bản có schema; null nếu không yêu cầu.
+  teamBuilding Json? @db.JsonB @map("team_building")
+  /// Kịch bản có schema; không dự toán chi phí.
+  galaDinner Json? @db.JsonB @map("gala_dinner")
+  /// Thời điểm tạo (UTC).
+  createdAt DateTime @default(now()) @db.Timestamptz(3) @map("created_at")
+  /// Thời điểm cập nhật (UTC).
+  updatedAt DateTime @default(now()) @db.Timestamptz(3) @updatedAt @map("updated_at")
+  fromTourPublishedRevision Tour[] @relation("TourRel3")
+  tour Tour @relation("TourRevisionRel1", fields: [tourId], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_tour_revisions_tour_id")
+  slug SlugRegistry? @relation("TourRevisionRel2", fields: [slugId, tourId], references: [id, tourId], onDelete: Restrict, onUpdate: Restrict, map: "fk_tour_revisions_slug_id_tour_id")
+  createdByRef User @relation("TourRevisionRel3", fields: [createdBy], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_tour_revisions_created_by")
+  submittedByRef User? @relation("TourRevisionRel4", fields: [submittedBy], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_tour_revisions_submitted_by")
+  reviewedByRef User? @relation("TourRevisionRel5", fields: [reviewedBy], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_tour_revisions_reviewed_by")
+  factsVerifiedByRef User? @relation("TourRevisionRel6", fields: [factsVerifiedBy], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_tour_revisions_facts_verified_by")
+  coverMedia Media? @relation("TourRevisionRel7", fields: [coverMediaId], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_tour_revisions_cover_media_id")
+  socialMedia Media? @relation("TourRevisionRel8", fields: [socialMediaId], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_tour_revisions_social_media_id")
+  sourceGeneration AiGeneration? @relation("TourRevisionRel9", fields: [sourceGenerationId], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_tour_revisions_source_generation_id")
+  category TourCategory? @relation("TourRevisionRel10", fields: [categoryId], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_tour_revisions_category_id")
+  priceConfirmedByRef User? @relation("TourRevisionRel11", fields: [priceConfirmedBy], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_tour_revisions_price_confirmed_by")
+  fromTourItineraryDayRevision TourItineraryDay[] @relation("TourItineraryDayRel1")
+  fromTourDestinationRevision TourDestination[] @relation("TourDestinationRel1")
+  fromTourMediaRevision TourMedia[] @relation("TourMediaRel1")
+  fromJourneyRevisionSourceTourRevision JourneyRevision[] @relation("JourneyRevisionRel11")
+  fromAiGenerationSourceTourRevision AiGeneration[] @relation("AiGenerationRel4")
+  fromAiApplicationTourRevision AiApplication[] @relation("AiApplicationRel3")
+  fromMarketingAssetSourceTourRevision MarketingAsset[] @relation("MarketingAssetRel1")
+  fromLeadSourceTourRevision Lead[] @relation("LeadRel3")
+  @@unique([tourId, revisionNo], map: "uq_tour_revisions_1")
+  @@unique([id, tourId], map: "uq_tour_revisions_2")
+  @@index([status, submittedAt], map: "ix_tour_revisions_1")
+  @@index([categoryId, days], map: "ix_tour_revisions_2")
+  @@index([slugId, tourId], map: "ix_tour_revisions_3")
+  @@index([createdBy], map: "ix_tour_revisions_4")
+  @@index([submittedBy], map: "ix_tour_revisions_5")
+  @@index([reviewedBy], map: "ix_tour_revisions_6")
+  @@index([factsVerifiedBy], map: "ix_tour_revisions_7")
+  @@index([coverMediaId], map: "ix_tour_revisions_8")
+  @@index([socialMediaId], map: "ix_tour_revisions_9")
+  @@index([sourceGenerationId], map: "ix_tour_revisions_10")
+  @@index([priceConfirmedBy], map: "ix_tour_revisions_11")
+  @@map("tour_revisions")
+}
+
+/// Mỗi ngày thuộc một tour revision.
+model TourItineraryDay {
+  /// Khoá chính do máy chủ sinh.
+  id String @default(dbgenerated("gen_random_uuid()")) @id(map: "pk_tour_itinerary_days") @db.Uuid
+  /// Revision sở hữu nội dung con.
+  revisionId String @db.Uuid @map("revision_id")
+  /// Số thứ tự ngày, bắt đầu từ 1.
+  dayNo Int @db.SmallInt @map("day_no")
+  /// Tiêu đề hiển thị.
+  title String? @db.VarChar(240)
+  /// Mô tả tóm tắt.
+  summary String? @db.Text
+  /// Các bữa ăn của ngày tour.
+  meals String[] @default([])
+  /// Gợi ý lưu trú của ngày tour.
+  accommodation String? @db.Text
+  revision TourRevision @relation("TourItineraryDayRel1", fields: [revisionId], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_tour_itinerary_days_revision_id")
+  fromTourActivityDay TourActivity[] @relation("TourActivityRel1")
+  @@unique([revisionId, dayNo], map: "uq_tour_itinerary_days_1")
+  @@map("tour_itinerary_days")
+}
+
+/// Hoạt động theo ngày; thời gian tương đối.
+model TourActivity {
+  /// Khoá chính do máy chủ sinh.
+  id String @default(dbgenerated("gen_random_uuid()")) @id(map: "pk_tour_activities") @db.Uuid
+  /// Ngày lịch trình sở hữu hoạt động.
+  dayId String @db.Uuid @map("day_id")
+  /// Thứ tự trong danh sách, từ 1.
+  position Int
+  /// Phút từ 00:00; 0..1439.
+  startMinute Int? @db.SmallInt @map("start_minute")
+  /// Mốc kết thúc 1..1440; không qua ngày.
+  endMinute Int? @db.SmallInt @map("end_minute")
+  /// Nội dung mô tả.
+  description String @db.Text
+  /// Điểm tham quan đã nhập/gợi ý.
+  locationText String? @db.Text @map("location_text")
+  /// Hoạt động còn cần xác minh.
+  requiresVerification Boolean @default(true) @map("requires_verification")
+  day TourItineraryDay @relation("TourActivityRel1", fields: [dayId], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_tour_activities_day_id")
+  @@unique([dayId, position], map: "uq_tour_activities_1")
+  @@map("tour_activities")
+}
+
+/// N-N revision tour và điểm đến.
+model TourDestination {
+  /// Revision sở hữu nội dung con.
+  revisionId String @db.Uuid @map("revision_id")
+  /// Điểm đến được liên kết.
+  destinationId String @db.Uuid @map("destination_id")
+  /// Thứ tự trong danh sách, từ 1.
+  position Int
+  revision TourRevision @relation("TourDestinationRel1", fields: [revisionId], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_tour_destinations_revision_id")
+  destination Destination @relation("TourDestinationRel2", fields: [destinationId], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_tour_destinations_destination_id")
+  @@id([revisionId, destinationId], map: "pk_tour_destinations")
+  @@unique([revisionId, position], map: "uq_tour_destinations_1")
+  @@index([destinationId], map: "ix_tour_destinations_1")
+  @@map("tour_destinations")
+}
+
+/// Album theo revision; alt/caption là snapshot.
+model TourMedia {
+  /// Khoá chính do máy chủ sinh.
+  id String @default(dbgenerated("gen_random_uuid()")) @id(map: "pk_tour_media") @db.Uuid
+  /// Revision sở hữu nội dung con.
+  revisionId String @db.Uuid @map("revision_id")
+  /// Ảnh dùng lại từ thư viện.
+  mediaId String @db.Uuid @map("media_id")
+  /// Thứ tự trong danh sách, từ 1.
+  position Int
+  /// Alt snapshot của liên kết ảnh.
+  altText String @db.Text @map("alt_text")
+  /// Chú thích ảnh theo revision.
+  caption String? @db.Text
+  revision TourRevision @relation("TourMediaRel1", fields: [revisionId], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_tour_media_revision_id")
+  media Media @relation("TourMediaRel2", fields: [mediaId], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_tour_media_media_id")
+  @@unique([revisionId, mediaId], map: "uq_tour_media_1")
+  @@unique([revisionId, position], map: "uq_tour_media_2")
+  @@index([mediaId], map: "ix_tour_media_1")
+  @@map("tour_media")
+}
+
+/// Snapshot hành trình thực tế và quyền công bố.
+model JourneyRevision {
+  /// Khoá chính do máy chủ sinh.
+  id String @default(dbgenerated("gen_random_uuid()")) @id(map: "pk_journey_revisions") @db.Uuid
+  /// Thực thể gốc sở hữu revision.
+  journeyId String @db.Uuid @map("journey_id")
+  /// Số phiên bản tăng dần trong một thực thể.
+  revisionNo Int @map("revision_no")
+  /// Tăng mỗi lần ghi dữ liệu/nội dung con.
+  editVersion Int @default(1) @map("edit_version")
+  /// Trạng thái theo SRS; không thêm SUPERSEDED.
+  status ContentStatus @default(DRAFT)
+  /// Slug đã giữ cho đúng thực thể.
+  slugId String? @db.Uuid @map("slug_id")
+  /// Tiêu đề; bắt buộc khi gửi duyệt.
+  title String? @db.VarChar(240)
+  /// Mô tả ngắn/tổng quan.
+  summary String? @db.Text
+  /// Nội dung rich text đã sanitize ở backend.
+  bodyHtml String? @db.Text @map("body_html")
+  /// Meta title theo revision.
+  seoTitle String? @db.VarChar(200) @map("seo_title")
+  /// Meta description theo revision.
+  seoDescription String? @db.VarChar(500) @map("seo_description")
+  /// Từ khóa nội bộ.
+  seoKeywords String[] @default([]) @map("seo_keywords")
+  /// Ảnh đại diện.
+  coverMediaId String? @db.Uuid @map("cover_media_id")
+  /// Alt snapshot; không phụ thuộc alt thư viện.
+  coverAlt String? @db.Text @map("cover_alt")
+  /// Ảnh chia sẻ.
+  socialMediaId String? @db.Uuid @map("social_media_id")
+  /// Generation liên quan, không phải nội dung đã duyệt.
+  sourceGenerationId String? @db.Uuid @map("source_generation_id")
+  /// Người xác minh dữ kiện.
+  factsVerifiedBy String? @db.Uuid @map("facts_verified_by")
+  /// Lần xác minh; cần reset khi nội dung thay đổi.
+  factsVerifiedAt DateTime? @db.Timestamptz(3) @map("facts_verified_at")
+  /// Cảnh báo, cách xử lý, lý do; schema ở API.
+  warningResolutions Json @default("[]") @db.JsonB @map("warning_resolutions")
+  /// Người gửi duyệt.
+  submittedBy String? @db.Uuid @map("submitted_by")
+  /// Thời điểm gửi duyệt.
+  submittedAt DateTime? @db.Timestamptz(3) @map("submitted_at")
+  /// Admin ra quyết định.
+  reviewedBy String? @db.Uuid @map("reviewed_by")
+  /// Thời điểm duyệt/từ chối.
+  reviewedAt DateTime? @db.Timestamptz(3) @map("reviewed_at")
+  /// Lý do từ chối / ghi chú duyệt.
+  reviewComment String? @db.Text @map("review_comment")
+  /// Dấu mốc đã public; bất biến nội dung từ đây.
+  publishedAt DateTime? @db.Timestamptz(3) @map("published_at")
+  /// Tác giả revision.
+  createdBy String @db.Uuid @map("created_by")
+  /// Tour mẫu nguồn, tùy chọn.
+  sourceTourId String? @db.Uuid @map("source_tour_id")
+  /// Revision tour được dùng làm nguồn.
+  sourceTourRevisionId String? @db.Uuid @map("source_tour_revision_id")
+  /// Ngày bắt đầu hành trình thực tế.
+  startDate DateTime? @db.Date @map("start_date")
+  /// Ngày kết thúc hành trình thực tế.
+  endDate DateTime? @db.Date @map("end_date")
+  /// Ten đoàn nội bộ; public chỉ khi được phép.
+  groupName String? @db.Text @map("group_name")
+  /// Cho phép public tên đoàn khi có consent.
+  showGroupName Boolean @default(false) @map("show_group_name")
+  /// Consent công bố tên đoàn.
+  groupConsentId String? @db.Uuid @map("group_consent_id")
+  /// Số khách thực tế của journey.
+  guestCount Int? @map("guest_count")
+  /// Dữ kiện thực tế đã xác minh, không phải AI bịa.
+  activityFacts Json @default("[]") @db.JsonB @map("activity_facts")
+  /// Thời điểm tạo (UTC).
+  createdAt DateTime @default(now()) @db.Timestamptz(3) @map("created_at")
+  /// Thời điểm cập nhật (UTC).
+  updatedAt DateTime @default(now()) @db.Timestamptz(3) @updatedAt @map("updated_at")
+  fromJourneyPublishedRevision Journey[] @relation("JourneyRel3")
+  journey Journey @relation("JourneyRevisionRel1", fields: [journeyId], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_journey_revisions_journey_id")
+  slug SlugRegistry? @relation("JourneyRevisionRel2", fields: [slugId, journeyId], references: [id, journeyId], onDelete: Restrict, onUpdate: Restrict, map: "fk_journey_revisions_slug_id_journey_id")
+  createdByRef User @relation("JourneyRevisionRel3", fields: [createdBy], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_journey_revisions_created_by")
+  submittedByRef User? @relation("JourneyRevisionRel4", fields: [submittedBy], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_journey_revisions_submitted_by")
+  reviewedByRef User? @relation("JourneyRevisionRel5", fields: [reviewedBy], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_journey_revisions_reviewed_by")
+  factsVerifiedByRef User? @relation("JourneyRevisionRel6", fields: [factsVerifiedBy], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_journey_revisions_facts_verified_by")
+  coverMedia Media? @relation("JourneyRevisionRel7", fields: [coverMediaId], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_journey_revisions_cover_media_id")
+  socialMedia Media? @relation("JourneyRevisionRel8", fields: [socialMediaId], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_journey_revisions_social_media_id")
+  sourceGeneration AiGeneration? @relation("JourneyRevisionRel9", fields: [sourceGenerationId], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_journey_revisions_source_generation_id")
+  sourceTour Tour? @relation("JourneyRevisionRel10", fields: [sourceTourId], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_journey_revisions_source_tour_id")
+  sourceTourRevision TourRevision? @relation("JourneyRevisionRel11", fields: [sourceTourRevisionId, sourceTourId], references: [id, tourId], onDelete: Restrict, onUpdate: Restrict, map: "fk_journey_revisions_source_tour_revision_id_source_tour_id")
+  groupConsent ConsentRecord? @relation("JourneyRevisionRel12", fields: [groupConsentId], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_journey_revisions_group_consent_id")
+  fromJourneyDestinationRevision JourneyDestination[] @relation("JourneyDestinationRel1")
+  fromJourneyMediaRevision JourneyMedia[] @relation("JourneyMediaRel1")
+  fromJourneyTestimonialRevision JourneyTestimonial[] @relation("JourneyTestimonialRel1")
+  fromAiGenerationSourceJourneyRevision AiGeneration[] @relation("AiGenerationRel5")
+  fromAiApplicationJourneyRevision AiApplication[] @relation("AiApplicationRel4")
+  @@unique([journeyId, revisionNo], map: "uq_journey_revisions_1")
+  @@unique([id, journeyId], map: "uq_journey_revisions_2")
+  @@index([status, submittedAt], map: "ix_journey_revisions_1")
+  @@index([sourceTourId], map: "ix_journey_revisions_2")
+  @@index([groupConsentId], map: "ix_journey_revisions_3")
+  @@index([slugId, journeyId], map: "ix_journey_revisions_4")
+  @@index([createdBy], map: "ix_journey_revisions_5")
+  @@index([submittedBy], map: "ix_journey_revisions_6")
+  @@index([reviewedBy], map: "ix_journey_revisions_7")
+  @@index([factsVerifiedBy], map: "ix_journey_revisions_8")
+  @@index([coverMediaId], map: "ix_journey_revisions_9")
+  @@index([socialMediaId], map: "ix_journey_revisions_10")
+  @@index([sourceGenerationId], map: "ix_journey_revisions_11")
+  @@index([sourceTourRevisionId, sourceTourId], map: "ix_journey_revisions_12")
+  @@map("journey_revisions")
+}
+
+/// Điểm đến của revision hành trình.
+model JourneyDestination {
+  /// Revision sở hữu nội dung con.
+  revisionId String @db.Uuid @map("revision_id")
+  /// Điểm đến được liên kết.
+  destinationId String @db.Uuid @map("destination_id")
+  /// Thứ tự trong danh sách, từ 1.
+  position Int
+  revision JourneyRevision @relation("JourneyDestinationRel1", fields: [revisionId], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_journey_destinations_revision_id")
+  destination Destination @relation("JourneyDestinationRel2", fields: [destinationId], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_journey_destinations_destination_id")
+  @@id([revisionId, destinationId], map: "pk_journey_destinations")
+  @@unique([revisionId, position], map: "uq_journey_destinations_1")
+  @@index([destinationId], map: "ix_journey_destinations_1")
+  @@map("journey_destinations")
+}
+
+/// Album theo revision; alt/caption là snapshot.
+model JourneyMedia {
+  /// Khoá chính do máy chủ sinh.
+  id String @default(dbgenerated("gen_random_uuid()")) @id(map: "pk_journey_media") @db.Uuid
+  /// Revision sở hữu nội dung con.
+  revisionId String @db.Uuid @map("revision_id")
+  /// Ảnh dùng lại từ thư viện.
+  mediaId String @db.Uuid @map("media_id")
+  /// Thứ tự trong danh sách, từ 1.
+  position Int
+  /// Alt snapshot của liên kết ảnh.
+  altText String @db.Text @map("alt_text")
+  /// Chú thích ảnh theo revision.
+  caption String? @db.Text
+  revision JourneyRevision @relation("JourneyMediaRel1", fields: [revisionId], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_journey_media_revision_id")
+  media Media @relation("JourneyMediaRel2", fields: [mediaId], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_journey_media_media_id")
+  @@unique([revisionId, mediaId], map: "uq_journey_media_1")
+  @@unique([revisionId, position], map: "uq_journey_media_2")
+  @@index([mediaId], map: "ix_journey_media_1")
+  @@map("journey_media")
+}
+
+/// Phản hồi có nguồn; cong bố theo consent.
+model JourneyTestimonial {
+  /// Khoá chính do máy chủ sinh.
+  id String @default(dbgenerated("gen_random_uuid()")) @id(map: "pk_journey_testimonials") @db.Uuid
+  /// Revision sở hữu nội dung con.
+  revisionId String @db.Uuid @map("revision_id")
+  /// Lời nhận xét có nguồn thật.
+  quoteText String @db.Text @map("quote_text")
+  /// Tên hiển thị người phản hồi.
+  authorLabel String? @db.VarChar(200) @map("author_label")
+  /// Bằng chứng về phản hồi thật.
+  sourceEvidenceRef String @db.Text @map("source_evidence_ref")
+  /// Bằng chứng đồng ý công bố.
+  consentId String? @db.Uuid @map("consent_id")
+  /// Cho phép public phản hồi có consent.
+  showPublic Boolean @default(false) @map("show_public")
+  /// Thứ tự trong danh sách, từ 1.
+  position Int
+  revision JourneyRevision @relation("JourneyTestimonialRel1", fields: [revisionId], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_journey_testimonials_revision_id")
+  consent ConsentRecord? @relation("JourneyTestimonialRel2", fields: [consentId], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_journey_testimonials_consent_id")
+  @@unique([revisionId, position], map: "uq_journey_testimonials_1")
+  @@index([consentId], map: "ix_journey_testimonials_1")
+  @@map("journey_testimonials")
+}
+
+/// Snapshot bài viết; nguồn marketing tùy chọn.
+model PostRevision {
+  /// Khoá chính do máy chủ sinh.
+  id String @default(dbgenerated("gen_random_uuid()")) @id(map: "pk_post_revisions") @db.Uuid
+  /// Thực thể gốc sở hữu revision.
+  postId String @db.Uuid @map("post_id")
+  /// Số phiên bản tăng dần trong một thực thể.
+  revisionNo Int @map("revision_no")
+  /// Tăng mỗi lần ghi dữ liệu/nội dung con.
+  editVersion Int @default(1) @map("edit_version")
+  /// Trạng thái theo SRS; không thêm SUPERSEDED.
+  status ContentStatus @default(DRAFT)
+  /// Slug đã giữ cho đúng thực thể.
+  slugId String? @db.Uuid @map("slug_id")
+  /// Tiêu đề; bắt buộc khi gửi duyệt.
+  title String? @db.VarChar(240)
+  /// Mô tả ngắn/tổng quan.
+  summary String? @db.Text
+  /// Nội dung rich text đã sanitize ở backend.
+  bodyHtml String? @db.Text @map("body_html")
+  /// Meta title theo revision.
+  seoTitle String? @db.VarChar(200) @map("seo_title")
+  /// Meta description theo revision.
+  seoDescription String? @db.VarChar(500) @map("seo_description")
+  /// Từ khóa nội bộ.
+  seoKeywords String[] @default([]) @map("seo_keywords")
+  /// Ảnh đại diện.
+  coverMediaId String? @db.Uuid @map("cover_media_id")
+  /// Alt snapshot; không phụ thuộc alt thư viện.
+  coverAlt String? @db.Text @map("cover_alt")
+  /// Ảnh chia sẻ.
+  socialMediaId String? @db.Uuid @map("social_media_id")
+  /// Generation liên quan, không phải nội dung đã duyệt.
+  sourceGenerationId String? @db.Uuid @map("source_generation_id")
+  /// Người xác minh dữ kiện.
+  factsVerifiedBy String? @db.Uuid @map("facts_verified_by")
+  /// Lần xác minh; cần reset khi nội dung thay đổi.
+  factsVerifiedAt DateTime? @db.Timestamptz(3) @map("facts_verified_at")
+  /// Cảnh báo, cách xử lý, lý do; schema ở API.
+  warningResolutions Json @default("[]") @db.JsonB @map("warning_resolutions")
+  /// Người gửi duyệt.
+  submittedBy String? @db.Uuid @map("submitted_by")
+  /// Thời điểm gửi duyệt.
+  submittedAt DateTime? @db.Timestamptz(3) @map("submitted_at")
+  /// Admin ra quyết định.
+  reviewedBy String? @db.Uuid @map("reviewed_by")
+  /// Thời điểm duyệt/từ chối.
+  reviewedAt DateTime? @db.Timestamptz(3) @map("reviewed_at")
+  /// Lý do từ chối / ghi chú duyệt.
+  reviewComment String? @db.Text @map("review_comment")
+  /// Dấu mốc đã public; bất biến nội dung từ đây.
+  publishedAt DateTime? @db.Timestamptz(3) @map("published_at")
+  /// Tác giả revision.
+  createdBy String @db.Uuid @map("created_by")
+  /// Danh mục nội dung.
+  categoryId String? @db.Uuid @map("category_id")
+  /// Marketing asset dùng làm nguồn bài.
+  sourceMarketingAssetId String? @db.Uuid @map("source_marketing_asset_id")
+  /// Thời điểm tạo (UTC).
+  createdAt DateTime @default(now()) @db.Timestamptz(3) @map("created_at")
+  /// Thời điểm cập nhật (UTC).
+  updatedAt DateTime @default(now()) @db.Timestamptz(3) @updatedAt @map("updated_at")
+  fromPostPublishedRevision Post[] @relation("PostRel3")
+  post Post @relation("PostRevisionRel1", fields: [postId], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_post_revisions_post_id")
+  slug SlugRegistry? @relation("PostRevisionRel2", fields: [slugId, postId], references: [id, postId], onDelete: Restrict, onUpdate: Restrict, map: "fk_post_revisions_slug_id_post_id")
+  createdByRef User @relation("PostRevisionRel3", fields: [createdBy], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_post_revisions_created_by")
+  submittedByRef User? @relation("PostRevisionRel4", fields: [submittedBy], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_post_revisions_submitted_by")
+  reviewedByRef User? @relation("PostRevisionRel5", fields: [reviewedBy], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_post_revisions_reviewed_by")
+  factsVerifiedByRef User? @relation("PostRevisionRel6", fields: [factsVerifiedBy], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_post_revisions_facts_verified_by")
+  coverMedia Media? @relation("PostRevisionRel7", fields: [coverMediaId], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_post_revisions_cover_media_id")
+  socialMedia Media? @relation("PostRevisionRel8", fields: [socialMediaId], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_post_revisions_social_media_id")
+  sourceGeneration AiGeneration? @relation("PostRevisionRel9", fields: [sourceGenerationId], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_post_revisions_source_generation_id")
+  category PostCategory? @relation("PostRevisionRel10", fields: [categoryId], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_post_revisions_category_id")
+  sourceMarketingAsset MarketingAsset? @relation("PostRevisionRel11", fields: [sourceMarketingAssetId], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_post_revisions_source_marketing_asset_id")
+  fromPostMediaRevision PostMedia[] @relation("PostMediaRel1")
+  fromAiGenerationSourcePostRevision AiGeneration[] @relation("AiGenerationRel6")
+  fromAiApplicationPostRevision AiApplication[] @relation("AiApplicationRel5")
+  @@unique([postId, revisionNo], map: "uq_post_revisions_1")
+  @@unique([id, postId], map: "uq_post_revisions_2")
+  @@index([status, submittedAt], map: "ix_post_revisions_1")
+  @@index([categoryId], map: "ix_post_revisions_2")
+  @@index([slugId, postId], map: "ix_post_revisions_3")
+  @@index([createdBy], map: "ix_post_revisions_4")
+  @@index([submittedBy], map: "ix_post_revisions_5")
+  @@index([reviewedBy], map: "ix_post_revisions_6")
+  @@index([factsVerifiedBy], map: "ix_post_revisions_7")
+  @@index([coverMediaId], map: "ix_post_revisions_8")
+  @@index([socialMediaId], map: "ix_post_revisions_9")
+  @@index([sourceGenerationId], map: "ix_post_revisions_10")
+  @@index([sourceMarketingAssetId], map: "ix_post_revisions_11")
+  @@map("post_revisions")
+}
+
+/// Album theo revision; alt/caption là snapshot.
+model PostMedia {
+  /// Khoá chính do máy chủ sinh.
+  id String @default(dbgenerated("gen_random_uuid()")) @id(map: "pk_post_media") @db.Uuid
+  /// Revision sở hữu nội dung con.
+  revisionId String @db.Uuid @map("revision_id")
+  /// Ảnh dùng lại từ thư viện.
+  mediaId String @db.Uuid @map("media_id")
+  /// Thứ tự trong danh sách, từ 1.
+  position Int
+  /// Alt snapshot của liên kết ảnh.
+  altText String @db.Text @map("alt_text")
+  /// Chú thích ảnh theo revision.
+  caption String? @db.Text
+  revision PostRevision @relation("PostMediaRel1", fields: [revisionId], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_post_media_revision_id")
+  media Media @relation("PostMediaRel2", fields: [mediaId], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_post_media_media_id")
+  @@unique([revisionId, mediaId], map: "uq_post_media_1")
+  @@unique([revisionId, position], map: "uq_post_media_2")
+  @@index([mediaId], map: "ix_post_media_1")
+  @@map("post_media")
+}
+
+/// Giữ slug duy nhất theo loại, kể cả revision lịch sử.
+model SlugRegistry {
+  /// Khoá chính do máy chủ sinh.
+  id String @default(dbgenerated("gen_random_uuid()")) @id(map: "pk_slug_registry") @db.Uuid
+  /// Loại nghiệp vụ theo enum tương ứng.
+  kind ContentKind
+  /// Định danh URL, unique theo quy tắc loại.
+  slug String @db.VarChar(180)
+  /// Chương trình tour gốc.
+  tourId String? @db.Uuid @map("tour_id")
+  /// Hồ sơ hành trình gốc.
+  journeyId String? @db.Uuid @map("journey_id")
+  /// Bài viết gốc.
+  postId String? @db.Uuid @map("post_id")
+  /// Thời điểm tạo (UTC).
+  createdAt DateTime @default(now()) @db.Timestamptz(3) @map("created_at")
+  fromTourRevisionSlug TourRevision[] @relation("TourRevisionRel2")
+  fromJourneyRevisionSlug JourneyRevision[] @relation("JourneyRevisionRel2")
+  fromPostRevisionSlug PostRevision[] @relation("PostRevisionRel2")
+  tour Tour? @relation("SlugRegistryRel1", fields: [tourId], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_slug_registry_tour_id")
+  journey Journey? @relation("SlugRegistryRel2", fields: [journeyId], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_slug_registry_journey_id")
+  post Post? @relation("SlugRegistryRel3", fields: [postId], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_slug_registry_post_id")
+  @@unique([kind, slug], map: "uq_slug_registry_1")
+  @@unique([id, tourId], map: "uq_slug_registry_2")
+  @@unique([id, journeyId], map: "uq_slug_registry_3")
+  @@unique([id, postId], map: "uq_slug_registry_4")
+  @@index([tourId], map: "ix_slug_registry_1")
+  @@index([journeyId], map: "ix_slug_registry_2")
+  @@index([postId], map: "ix_slug_registry_3")
+  @@map("slug_registry")
+}
+
+/// Mỗi dòng là một phiên bản prompt bất biến.
+model AiPromptTemplate {
+  /// Khoá chính do máy chủ sinh.
+  id String @default(dbgenerated("gen_random_uuid()")) @id(map: "pk_ai_prompt_templates") @db.Uuid
+  /// Loại nghiệp vụ theo enum tương ứng.
+  kind AiKind
+  /// Phiên bản tăng dần theo loại.
+  version Int
+  /// Nội dung prompt phiên bản bất biến.
+  templateText String @db.Text @map("template_text")
+  /// Phiên bản contract JSON của AI.
+  schemaVersion String @db.VarChar(40) @map("schema_version")
+  /// Hash schema JSON mà prompt sử dụng.
+  schemaHash String @db.Char(64) @map("schema_hash")
+  /// Trạng thái được phép sử dụng.
+  isActive Boolean @default(false) @map("is_active")
+  /// Người tạo bản ghi.
+  createdBy String @db.Uuid @map("created_by")
+  /// Thời điểm tạo (UTC).
+  createdAt DateTime @default(now()) @db.Timestamptz(3) @map("created_at")
+  createdByRef User @relation("AiPromptTemplateRel1", fields: [createdBy], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_ai_prompt_templates_created_by")
+  fromAiGenerationPromptTemplate AiGeneration[] @relation("AiGenerationRel2")
+  @@unique([kind, version], map: "uq_ai_prompt_templates_1")
+  @@index([createdBy], map: "ix_ai_prompt_templates_1")
+  @@map("ai_prompt_templates")
+}
+
+/// Cấu hình không bí mật; mặc định tắt AI live.
+model AiSettings {
+  /// Khoá chính singleton, giá trị 1.
+  id Int @default(1) @id(map: "pk_ai_settings")
+  /// Bật/tat dịch vụ AI live.
+  enabled Boolean @default(false)
+  /// Nhà cung cấp AI; không phải API key.
+  provider String? @db.VarChar(40)
+  /// Model được chọn; chưa chốt.
+  modelId String? @db.VarChar(160) @map("model_id")
+  /// Chỉ cho phép cấu hình free đã xác minh.
+  freeOnly Boolean @default(true) @map("free_only")
+  /// Tối đa số lần gọi cho generation.
+  maxAttempts Int @default(2) @db.SmallInt @map("max_attempts")
+  /// Deadline đề xuất cho request AI.
+  timeoutSeconds Int @default(90) @map("timeout_seconds")
+  /// Hạn mức nội bộ; 0 = chưa cấu hình.
+  requestLimitPerWindow Int @default(0) @map("request_limit_per_window")
+  /// Optimistic lock; tăng khi cập nhật.
+  rowVersion Int @default(1) @map("row_version")
+  /// Người cập nhật cấu hình.
+  updatedBy String? @db.Uuid @map("updated_by")
+  /// Thời điểm tạo (UTC).
+  createdAt DateTime @default(now()) @db.Timestamptz(3) @map("created_at")
+  /// Thời điểm cập nhật (UTC).
+  updatedAt DateTime @default(now()) @db.Timestamptz(3) @updatedAt @map("updated_at")
+  updatedByRef User? @relation("AiSettingsRel1", fields: [updatedBy], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_ai_settings_updated_by")
+  @@index([updatedBy], map: "ix_ai_settings_1")
+  @@map("ai_settings")
+}
+
+/// Một yêu cầu AI logic; output được giữ riêng với nội dung đã sửa.
+model AiGeneration {
+  /// Khoá chính do máy chủ sinh.
+  id String @default(dbgenerated("gen_random_uuid()")) @id(map: "pk_ai_generations") @db.Uuid
+  /// Nhân viên gửi yêu cầu AI.
+  requestedBy String @db.Uuid @map("requested_by")
+  /// Loại nghiệp vụ theo enum tương ứng.
+  kind AiKind
+  /// Trạng thái theo enum của bảng.
+  status AiStatus @default(RUNNING)
+  /// Nhà cung cấp AI; không phải API key.
+  provider String @db.VarChar(40)
+  /// Model được chọn; chưa chốt.
+  modelId String @db.VarChar(160) @map("model_id")
+  /// Generation từ mock, không AI live.
+  isMock Boolean @default(true) @map("is_mock")
+  /// Prompt version được sử dụng.
+  promptTemplateId String @db.Uuid @map("prompt_template_id")
+  /// Phiên bản contract JSON của AI.
+  schemaVersion String @db.VarChar(40) @map("schema_version")
+  /// Input đã lọc, chốt lúc gọi AI.
+  inputSnapshot Json @db.JsonB @map("input_snapshot")
+  /// Snapshot nguồn, tách nội dung đang sửa.
+  sourceSnapshot Json? @db.JsonB @map("source_snapshot")
+  /// Hash nội dung nguồn đã lọc.
+  sourceHash String? @db.Char(64) @map("source_hash")
+  /// edit_version nguồn tại lúc chụp snapshot.
+  sourceEditVersion Int? @map("source_edit_version")
+  /// Revision tour được dùng làm nguồn.
+  sourceTourRevisionId String? @db.Uuid @map("source_tour_revision_id")
+  /// Revision journey làm nguồn AI.
+  sourceJourneyRevisionId String? @db.Uuid @map("source_journey_revision_id")
+  /// Revision post làm nguồn AI.
+  sourcePostRevisionId String? @db.Uuid @map("source_post_revision_id")
+  /// Generation gốc khi tạo lại một phần.
+  parentGenerationId String? @db.Uuid @map("parent_generation_id")
+  /// Phần nội dung được tạo lại/apply.
+  sectionKey String? @db.VarChar(160) @map("section_key")
+  /// JSON gốc AI trả về sau validation.
+  outputSnapshot Json? @db.JsonB @map("output_snapshot")
+  /// Cảnh báo AI dạng JSON theo schema.
+  warnings Json @default("[]") @db.JsonB
+  /// Mã lỗi an toàn; không raw response.
+  errorCode String? @db.VarChar(80) @map("error_code")
+  /// Thời điểm kết thúc xử lý AI.
+  finishedAt DateTime? @db.Timestamptz(3) @map("finished_at")
+  /// Hạn lưu theo policy; chưa chốt = NULL.
+  retentionUntil DateTime? @db.Timestamptz(3) @map("retention_until")
+  /// Thời điểm tạo (UTC).
+  createdAt DateTime @default(now()) @db.Timestamptz(3) @map("created_at")
+  fromTourOriginGeneration Tour? @relation("TourRel4")
+  fromTourRevisionSourceGeneration TourRevision[] @relation("TourRevisionRel9")
+  fromJourneyRevisionSourceGeneration JourneyRevision[] @relation("JourneyRevisionRel9")
+  fromPostRevisionSourceGeneration PostRevision[] @relation("PostRevisionRel9")
+  requestedByRef User @relation("AiGenerationRel1", fields: [requestedBy], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_ai_generations_requested_by")
+  promptTemplate AiPromptTemplate @relation("AiGenerationRel2", fields: [promptTemplateId], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_ai_generations_prompt_template_id")
+  parentGeneration AiGeneration? @relation("AiGenerationRel3", fields: [parentGenerationId], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_ai_generations_parent_generation_id")
+  fromAiGenerationParentGeneration AiGeneration[] @relation("AiGenerationRel3")
+  sourceTourRevision TourRevision? @relation("AiGenerationRel4", fields: [sourceTourRevisionId], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_ai_generations_source_tour_revision_id")
+  sourceJourneyRevision JourneyRevision? @relation("AiGenerationRel5", fields: [sourceJourneyRevisionId], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_ai_generations_source_journey_revision_id")
+  sourcePostRevision PostRevision? @relation("AiGenerationRel6", fields: [sourcePostRevisionId], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_ai_generations_source_post_revision_id")
+  fromAiAttemptGeneration AiAttempt[] @relation("AiAttemptRel1")
+  fromAiApplicationGeneration AiApplication[] @relation("AiApplicationRel1")
+  fromMarketingAssetGeneration MarketingAsset[] @relation("MarketingAssetRel2")
+  @@index([requestedBy, createdAt], map: "ix_ai_generations_1")
+  @@index([kind, status, createdAt], map: "ix_ai_generations_2")
+  @@index([sourceTourRevisionId], map: "ix_ai_generations_3")
+  @@index([sourceJourneyRevisionId], map: "ix_ai_generations_4")
+  @@index([sourcePostRevisionId], map: "ix_ai_generations_5")
+  @@index([promptTemplateId], map: "ix_ai_generations_6")
+  @@index([parentGenerationId], map: "ix_ai_generations_7")
+  @@map("ai_generations")
+}
+
+/// Quota noi bộ theo provider/model và cửa sổ thời gian.
+model AiQuotaBucket {
+  /// Khoá chính do máy chủ sinh.
+  id String @default(dbgenerated("gen_random_uuid()")) @id(map: "pk_ai_quota_buckets") @db.Uuid
+  /// Provider/model/policy của quota.
+  scopeKey String @db.VarChar(240) @map("scope_key")
+  /// Mốc bắt đầu cửa sổ quota.
+  windowStart DateTime @db.Timestamptz(3) @map("window_start")
+  /// Mốc kết thúc cửa sổ quota.
+  windowEnd DateTime @db.Timestamptz(3) @map("window_end")
+  /// Hạn mức attempt nội bộ trong window.
+  limitCount Int @map("limit_count")
+  /// Số attempt đã reserve trong window.
+  usedCount Int @default(0) @map("used_count")
+  /// Thời điểm tạo (UTC).
+  createdAt DateTime @default(now()) @db.Timestamptz(3) @map("created_at")
+  /// Thời điểm cập nhật (UTC).
+  updatedAt DateTime @default(now()) @db.Timestamptz(3) @updatedAt @map("updated_at")
+  fromAiAttemptQuotaBucket AiAttempt[] @relation("AiAttemptRel2")
+  @@unique([scopeKey, windowStart], map: "uq_ai_quota_buckets_1")
+  @@map("ai_quota_buckets")
+}
+
+/// Mỗi lần gọi provider, bao gồm retry; thiếu usage thì NULL.
+model AiAttempt {
+  /// Khoá chính do máy chủ sinh.
+  id String @default(dbgenerated("gen_random_uuid()")) @id(map: "pk_ai_attempts") @db.Uuid
+  /// Yêu cầu AI liên quan.
+  generationId String @db.Uuid @map("generation_id")
+  /// Số lần gọi trong generation: 1..2.
+  attemptNo Int @db.SmallInt @map("attempt_no")
+  /// Window quota dã reserve cho attempt.
+  quotaBucketId String? @db.Uuid @map("quota_bucket_id")
+  /// Trạng thái theo enum của bảng.
+  status AiAttemptStatus @default(STARTED)
+  /// Mã request provider nếu được trả.
+  providerRequestId String? @db.VarChar(240) @map("provider_request_id")
+  /// Input token provider báo; thiếu = NULL.
+  inputTokens BigInt? @map("input_tokens")
+  /// Output token provider báo; thiếu = NULL.
+  outputTokens BigInt? @map("output_tokens")
+  /// Chi phí provider báo; chưa biết = NULL.
+  reportedCost Decimal? @db.Decimal(18, 8) @map("reported_cost")
+  /// Mã tiền tệ cho chi phí provider.
+  costCurrency String? @db.Char(3) @map("cost_currency")
+  /// Mã lỗi an toàn; không raw response.
+  errorCode String? @db.VarChar(80) @map("error_code")
+  /// Thời điểm kết thúc xử lý AI.
+  finishedAt DateTime? @db.Timestamptz(3) @map("finished_at")
+  /// Thời điểm tạo (UTC).
+  createdAt DateTime @default(now()) @db.Timestamptz(3) @map("created_at")
+  generation AiGeneration @relation("AiAttemptRel1", fields: [generationId], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_ai_attempts_generation_id")
+  quotaBucket AiQuotaBucket? @relation("AiAttemptRel2", fields: [quotaBucketId], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_ai_attempts_quota_bucket_id")
+  @@unique([generationId, attemptNo], map: "uq_ai_attempts_1")
+  @@index([quotaBucketId], map: "ix_ai_attempts_1")
+  @@map("ai_attempts")
+}
+
+/// Ghi nhận một lần accept và áp dụng generation vào nháp.
+model AiApplication {
+  /// Khoá chính do máy chủ sinh.
+  id String @default(dbgenerated("gen_random_uuid()")) @id(map: "pk_ai_applications") @db.Uuid
+  /// Yêu cầu AI liên quan.
+  generationId String @db.Uuid @map("generation_id")
+  /// Người chấp nhận gợi ý AI.
+  acceptedBy String @db.Uuid @map("accepted_by")
+  /// Revision tour nhận patch AI.
+  tourRevisionId String? @db.Uuid @map("tour_revision_id")
+  /// Revision journey nhận patch AI.
+  journeyRevisionId String? @db.Uuid @map("journey_revision_id")
+  /// Revision post nhận patch AI.
+  postRevisionId String? @db.Uuid @map("post_revision_id")
+  /// Phần nội dung được tạo lại/apply.
+  sectionKey String @db.VarChar(160) @map("section_key")
+  /// Version client đã đọc trước ghi.
+  expectedVersion Int @map("expected_version")
+  /// edit_version sau khi apply patch.
+  appliedVersion Int @map("applied_version")
+  /// Hash của patch được chấp nhận.
+  patchHash String @db.Char(64) @map("patch_hash")
+  /// Correlation ID do server sinh.
+  requestId String @db.Uuid @map("request_id")
+  /// Thời điểm tạo (UTC).
+  createdAt DateTime @default(now()) @db.Timestamptz(3) @map("created_at")
+  generation AiGeneration @relation("AiApplicationRel1", fields: [generationId], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_ai_applications_generation_id")
+  acceptedByRef User @relation("AiApplicationRel2", fields: [acceptedBy], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_ai_applications_accepted_by")
+  tourRevision TourRevision? @relation("AiApplicationRel3", fields: [tourRevisionId], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_ai_applications_tour_revision_id")
+  journeyRevision JourneyRevision? @relation("AiApplicationRel4", fields: [journeyRevisionId], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_ai_applications_journey_revision_id")
+  postRevision PostRevision? @relation("AiApplicationRel5", fields: [postRevisionId], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_ai_applications_post_revision_id")
+  @@unique([requestId], map: "uq_ai_applications_1")
+  @@index([generationId], map: "ix_ai_applications_1")
+  @@index([tourRevisionId], map: "ix_ai_applications_2")
+  @@index([journeyRevisionId], map: "ix_ai_applications_3")
+  @@index([postRevisionId], map: "ix_ai_applications_4")
+  @@index([acceptedBy], map: "ix_ai_applications_5")
+  @@map("ai_applications")
+}
+
+/// Nội dung marketing đã sửa/lưu; không tự đăng.
+model MarketingAsset {
+  /// Khoá chính do máy chủ sinh.
+  id String @default(dbgenerated("gen_random_uuid()")) @id(map: "pk_marketing_assets") @db.Uuid
+  /// Revision tour được dùng làm nguồn.
+  sourceTourRevisionId String @db.Uuid @map("source_tour_revision_id")
+  /// edit_version nguồn tại lúc chụp snapshot.
+  sourceEditVersion Int @map("source_edit_version")
+  /// Snapshot nguồn, tách nội dung đang sửa.
+  sourceSnapshot Json @db.JsonB @map("source_snapshot")
+  /// Yêu cầu AI liên quan.
+  generationId String? @db.Uuid @map("generation_id")
+  /// Kênh nội dung marketing.
+  channel MarketingChannel
+  /// Giọng văn marketing.
+  tone String @db.VarChar(80)
+  /// Dộ dài SHORT/MEDIUM/LONG.
+  lengthCode String @db.VarChar(20) @map("length_code")
+  /// Tiêu đề hiển thị.
+  title String? @db.Text
+  /// Nội dung marketing theo schema kênh.
+  content Json @db.JsonB
+  /// Optimistic lock; tăng khi cập nhật.
+  rowVersion Int @default(1) @map("row_version")
+  /// Người tạo bản ghi.
+  createdBy String @db.Uuid @map("created_by")
+  /// Thời điểm xóa mềm.
+  deletedAt DateTime? @db.Timestamptz(3) @map("deleted_at")
+  /// Admin thực hiện xóa mềm.
+  deletedBy String? @db.Uuid @map("deleted_by")
+  /// Thời điểm tạo (UTC).
+  createdAt DateTime @default(now()) @db.Timestamptz(3) @map("created_at")
+  /// Thời điểm cập nhật (UTC).
+  updatedAt DateTime @default(now()) @db.Timestamptz(3) @updatedAt @map("updated_at")
+  fromPostRevisionSourceMarketingAsset PostRevision[] @relation("PostRevisionRel11")
+  sourceTourRevision TourRevision @relation("MarketingAssetRel1", fields: [sourceTourRevisionId], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_marketing_assets_source_tour_revision_id")
+  generation AiGeneration? @relation("MarketingAssetRel2", fields: [generationId], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_marketing_assets_generation_id")
+  createdByRef User @relation("MarketingAssetRel3", fields: [createdBy], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_marketing_assets_created_by")
+  deletedByRef User? @relation("MarketingAssetRel4", fields: [deletedBy], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_marketing_assets_deleted_by")
+  @@index([createdBy, createdAt], map: "ix_marketing_assets_1")
+  @@index([sourceTourRevisionId], map: "ix_marketing_assets_2")
+  @@index([generationId], map: "ix_marketing_assets_3")
+  @@index([deletedBy], map: "ix_marketing_assets_4")
+  @@map("marketing_assets")
+}
+
+/// Phiên bản thông báo xử lý dữ liệu đã duyệt.
+model PrivacyNotice {
+  /// Khoá chính do máy chủ sinh.
+  id String @default(dbgenerated("gen_random_uuid()")) @id(map: "pk_privacy_notices") @db.Uuid
+  /// Phiên bản tăng dần theo loại.
+  version String @db.VarChar(40)
+  /// Nội dung HTML đã sanitize.
+  bodyHtml String @db.Text @map("body_html")
+  /// Hash của nội dung policy được duyệt.
+  contentHash String @db.Char(64) @map("content_hash")
+  /// Người phê duyệt.
+  approvedBy String? @db.Uuid @map("approved_by")
+  /// Thời điểm phê duyệt.
+  approvedAt DateTime? @db.Timestamptz(3) @map("approved_at")
+  /// Trạng thái được phép sử dụng.
+  isActive Boolean @default(false) @map("is_active")
+  /// Dữ liệu giả lập; không public thật.
+  isDemo Boolean @default(true) @map("is_demo")
+  /// Thời điểm tạo (UTC).
+  createdAt DateTime @default(now()) @db.Timestamptz(3) @map("created_at")
+  approvedByRef User? @relation("PrivacyNoticeRel1", fields: [approvedBy], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_privacy_notices_approved_by")
+  fromLeadPrivacyNotice Lead[] @relation("LeadRel1")
+  @@unique([version], map: "uq_privacy_notices_1")
+  @@index([approvedBy], map: "ix_privacy_notices_1")
+  @@map("privacy_notices")
+}
+
+/// Yêu cầu tư vấn; không phải booking hay customer account.
+model Lead {
+  /// Khoá chính do máy chủ sinh.
+  id String @default(dbgenerated("gen_random_uuid()")) @id(map: "pk_leads") @db.Uuid
+  /// Loại nghiệp vụ theo enum tương ứng.
+  kind LeadKind
+  /// Tên người liên hệ; không public.
+  fullName String? @db.VarChar(160) @map("full_name")
+  /// Số điện thoại liên hệ hạn chế.
+  phone String? @db.VarChar(32)
+  /// Email liên hệ; dữ liệu hạn chế.
+  email String? @db.VarChar(254)
+  /// Nội dung yêu cầu tư vấn.
+  message String? @db.Text
+  /// Điểm khởi hành.
+  departure String? @db.VarChar(240)
+  /// Các điểm đến khách mong muốn.
+  requestedDestinations String[] @default([]) @map("requested_destinations")
+  /// Số ngày tour / yêu cầu.
+  days Int? @db.SmallInt
+  /// Số đêm, không vượt số ngày.
+  nights Int? @db.SmallInt
+  /// Quy mô khách yêu cầu.
+  groupSize Int? @map("group_size")
+  /// Ngân sách mục tiêu VND, không giá bán.
+  targetBudgetVnd BigInt? @map("target_budget_vnd")
+  /// Tour mẫu nguồn, tùy chọn.
+  sourceTourId String? @db.Uuid @map("source_tour_id")
+  /// Revision tour được dùng làm nguồn.
+  sourceTourRevisionId String? @db.Uuid @map("source_tour_revision_id")
+  /// URL path nguồn, không query có PII.
+  sourcePath String? @db.VarChar(500) @map("source_path")
+  /// UTM/campaign đã lọc theo allowlist.
+  campaign Json @default("{}") @db.JsonB
+  /// Phiên bản policy khách đã đồng ý.
+  privacyNoticeId String @db.Uuid @map("privacy_notice_id")
+  /// Thời điểm khách đồng ý policy.
+  consentedAt DateTime @db.Timestamptz(3) @map("consented_at")
+  /// Thời điểm rút đồng ý liên hệ.
+  consentWithdrawnAt DateTime? @db.Timestamptz(3) @map("consent_withdrawn_at")
+  /// Trạng thái theo enum của bảng.
+  status LeadStatus @default(NEW)
+  /// Nhân viên được phân công lead.
+  assignedTo String? @db.Uuid @map("assigned_to")
+  /// Optimistic lock; tăng khi cập nhật.
+  rowVersion Int @default(1) @map("row_version")
+  /// Dữ liệu giả lập; không public thật.
+  isDemo Boolean @default(true) @map("is_demo")
+  /// Thời điểm ẩn danh hóa lead.
+  anonymizedAt DateTime? @db.Timestamptz(3) @map("anonymized_at")
+  /// Thời điểm tạo (UTC).
+  createdAt DateTime @default(now()) @db.Timestamptz(3) @map("created_at")
+  /// Thời điểm cập nhật (UTC).
+  updatedAt DateTime @default(now()) @db.Timestamptz(3) @updatedAt @map("updated_at")
+  privacyNotice PrivacyNotice @relation("LeadRel1", fields: [privacyNoticeId], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_leads_privacy_notice_id")
+  sourceTour Tour? @relation("LeadRel2", fields: [sourceTourId], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_leads_source_tour_id")
+  sourceTourRevision TourRevision? @relation("LeadRel3", fields: [sourceTourRevisionId, sourceTourId], references: [id, tourId], onDelete: Restrict, onUpdate: Restrict, map: "fk_leads_source_tour_revision_id_source_tour_id")
+  assignedToRef User? @relation("LeadRel4", fields: [assignedTo], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_leads_assigned_to")
+  fromLeadNoteLead LeadNote[] @relation("LeadNoteRel1")
+  fromLeadEventLead LeadEvent[] @relation("LeadEventRel1")
+  @@index([status, createdAt], map: "ix_leads_1")
+  @@index([assignedTo, createdAt], map: "ix_leads_2")
+  @@index([sourceTourId], map: "ix_leads_3")
+  @@index([sourceTourRevisionId], map: "ix_leads_4")
+  @@index([privacyNoticeId], map: "ix_leads_5")
+  @@index([sourceTourRevisionId, sourceTourId], map: "ix_leads_6")
+  @@map("leads")
+}
+
+/// Ghi chú tư vấn nội bộ; có thể chứa PII.
+model LeadNote {
+  /// Khoá chính do máy chủ sinh.
+  id String @default(dbgenerated("gen_random_uuid()")) @id(map: "pk_lead_notes") @db.Uuid
+  /// Yêu cầu tư vấn sở hữu bản ghi.
+  leadId String @db.Uuid @map("lead_id")
+  /// Tác giả ghi chú nội bộ.
+  authorId String @db.Uuid @map("author_id")
+  /// Ghi chú nội bộ; có thể chứa PII.
+  body String? @db.Text
+  /// Thời điểm che nội dung nhạy cảm.
+  redactedAt DateTime? @db.Timestamptz(3) @map("redacted_at")
+  /// Thời điểm tạo (UTC).
+  createdAt DateTime @default(now()) @db.Timestamptz(3) @map("created_at")
+  lead Lead @relation("LeadNoteRel1", fields: [leadId], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_lead_notes_lead_id")
+  author User @relation("LeadNoteRel2", fields: [authorId], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_lead_notes_author_id")
+  @@index([leadId, createdAt], map: "ix_lead_notes_1")
+  @@index([authorId], map: "ix_lead_notes_2")
+  @@map("lead_notes")
+}
+
+/// Lịch sử chuyển trạng thái, append-only.
+model LeadEvent {
+  /// Khoá chính do máy chủ sinh.
+  id String @default(dbgenerated("gen_random_uuid()")) @id(map: "pk_lead_events") @db.Uuid
+  /// Yêu cầu tư vấn sở hữu bản ghi.
+  leadId String @db.Uuid @map("lead_id")
+  /// Trạng thái lead trước thay đổi.
+  fromStatus LeadStatus? @map("from_status")
+  /// Trạng thái lead sau thay đổi.
+  toStatus LeadStatus @map("to_status")
+  /// Người thực hiện, lấy từ session.
+  actorId String? @db.Uuid @map("actor_id")
+  /// Lý do thay đổi; lọc PII nếu có.
+  reason String? @db.Text
+  /// row_version lead sau sự kiện.
+  resultVersion Int @map("result_version")
+  /// Thời điểm tạo (UTC).
+  createdAt DateTime @default(now()) @db.Timestamptz(3) @map("created_at")
+  lead Lead @relation("LeadEventRel1", fields: [leadId], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_lead_events_lead_id")
+  actor User? @relation("LeadEventRel2", fields: [actorId], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_lead_events_actor_id")
+  @@index([leadId, createdAt], map: "ix_lead_events_1")
+  @@index([actorId], map: "ix_lead_events_2")
+  @@unique([leadId, resultVersion], map: "uq_lead_event_version")
+  @@map("lead_events")
+}
+
+/// Cấu hình thương hiệu và cổng thu lead thật.
+model SiteSettings {
+  /// Khoá chính singleton, giá trị 1.
+  id Int @default(1) @id(map: "pk_site_settings")
+  /// Tên thương hiệu hiển thị.
+  brandName String @db.VarChar(160) @map("brand_name")
+  /// Khẩu hiệu thương hiệu.
+  tagline String? @db.VarChar(240)
+  /// Logo được chọn từ thư viện.
+  logoMediaId String? @db.Uuid @map("logo_media_id")
+  /// Whitelist contact/about/SEO; không chứa secret.
+  publicProfile Json @default("{}") @db.JsonB @map("public_profile")
+  /// Cổng thu lead thật sau phê duyệt.
+  realLeadsEnabled Boolean @default(false) @map("real_leads_enabled")
+  /// Mốc duyệt chính sách dữ liệu.
+  dataPolicyApprovedAt DateTime? @db.Timestamptz(3) @map("data_policy_approved_at")
+  /// Mốc phê duyệt môi trường thật.
+  productionApprovedAt DateTime? @db.Timestamptz(3) @map("production_approved_at")
+  /// Người phê duyệt.
+  approvedBy String? @db.Uuid @map("approved_by")
+  /// Optimistic lock; tăng khi cập nhật.
+  rowVersion Int @default(1) @map("row_version")
+  /// Người cập nhật cấu hình.
+  updatedBy String? @db.Uuid @map("updated_by")
+  /// Thời điểm tạo (UTC).
+  createdAt DateTime @default(now()) @db.Timestamptz(3) @map("created_at")
+  /// Thời điểm cập nhật (UTC).
+  updatedAt DateTime @default(now()) @db.Timestamptz(3) @updatedAt @map("updated_at")
+  logoMedia Media? @relation("SiteSettingsRel1", fields: [logoMediaId], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_site_settings_logo_media_id")
+  approvedByRef User? @relation("SiteSettingsRel2", fields: [approvedBy], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_site_settings_approved_by")
+  updatedByRef User? @relation("SiteSettingsRel3", fields: [updatedBy], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_site_settings_updated_by")
+  @@index([logoMediaId], map: "ix_site_settings_1")
+  @@index([approvedBy], map: "ix_site_settings_2")
+  @@index([updatedBy], map: "ix_site_settings_3")
+  @@map("site_settings")
+}
+
+/// Nhat ký bất biến cho role ứng dụng; không sao chép PII.
+model AuditLog {
+  /// Khoá chính do máy chủ sinh.
+  id String @default(dbgenerated("gen_random_uuid()")) @id(map: "pk_audit_logs") @db.Uuid
+  /// Phân biệt USER, GUEST và SYSTEM.
+  actorKind ActorKind @map("actor_kind")
+  /// Người thực hiện, lấy từ session.
+  actorId String? @db.Uuid @map("actor_id")
+  /// Mã hành động nghiệp vụ/quản trị.
+  action String @db.VarChar(120)
+  /// Loại đối tượng trong audit.
+  entityType String @db.VarChar(80) @map("entity_type")
+  /// ID đối tượng trong audit.
+  entityId String? @db.Uuid @map("entity_id")
+  /// Correlation ID do server sinh.
+  requestId String @db.Uuid @map("request_id")
+  /// Kết quả hành động audit.
+  result String @db.VarChar(40)
+  /// Diff theo allowlist; không lưu PII.
+  changesRedacted Json @default("{}") @db.JsonB @map("changes_redacted")
+  /// Thời điểm tạo (UTC).
+  createdAt DateTime @default(now()) @db.Timestamptz(3) @map("created_at")
+  actor User? @relation("AuditLogRel1", fields: [actorId], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_audit_logs_actor_id")
+  @@index([entityType, entityId, createdAt], map: "ix_audit_logs_1")
+  @@index([actorId, createdAt], map: "ix_audit_logs_2")
+  @@index([requestId], map: "ix_audit_logs_3")
+  @@map("audit_logs")
+}
+
+/// Chống gui lặp trong cửa sổ hiệu lực.
+model IdempotencyRecord {
+  /// Khoá chính do máy chủ sinh.
+  id String @default(dbgenerated("gen_random_uuid()")) @id(map: "pk_idempotency_records") @db.Uuid
+  /// Loại thao tác được idempotent.
+  scope String @db.VarChar(120)
+  /// Phạm vi idempotency do server cấp.
+  actorScope String @db.VarChar(200) @map("actor_scope")
+  /// Hash/HMAC của idempotency key.
+  keyHash String @db.Char(64) @map("key_hash")
+  /// HMAC payload chuẩn hóa; key ở secret backend.
+  requestHash String @db.Char(64) @map("request_hash")
+  /// Trạng thái theo enum của bảng.
+  status IdempotencyStatus @default(PROCESSING)
+  /// Loại kết quả nghiệp vụ cho replay.
+  resourceType String? @db.VarChar(80) @map("resource_type")
+  /// ID kết quả nghiệp vụ cho replay.
+  resourceId String? @db.Uuid @map("resource_id")
+  /// Kết quả replay tối thiểu, không PII.
+  responseMinimal Json? @db.JsonB @map("response_minimal")
+  /// Hạn giữ quyền xử lý tạm thời.
+  leaseUntil DateTime? @db.Timestamptz(3) @map("lease_until")
+  /// Thời điểm hết hạn.
+  expiresAt DateTime @db.Timestamptz(3) @map("expires_at")
+  /// Thời điểm tạo (UTC).
+  createdAt DateTime @default(now()) @db.Timestamptz(3) @map("created_at")
+  /// Thời điểm cập nhật (UTC).
+  updatedAt DateTime @default(now()) @db.Timestamptz(3) @updatedAt @map("updated_at")
+  @@unique([scope, actorScope, keyHash], map: "uq_idempotency_records_1")
+  @@index([expiresAt], map: "ix_idempotency_records_1")
+  @@map("idempotency_records")
+}
+
+/// Tac vụ sau commit: cache/sitemap; không chưa PII.
+model OutboxEvent {
+  /// Khoá chính do máy chủ sinh.
+  id String @default(dbgenerated("gen_random_uuid()")) @id(map: "pk_outbox_events") @db.Uuid
+  /// Khóa duy nhất để dedup side effect.
+  eventKey String @db.VarChar(240) @map("event_key")
+  /// Loại sự kiện outbox.
+  eventType String @db.VarChar(80) @map("event_type")
+  /// Loại đối tượng của sự kiện.
+  aggregateType String @db.VarChar(80) @map("aggregate_type")
+  /// ID đối tượng trong sự kiện.
+  aggregateId String @db.Uuid @map("aggregate_id")
+  /// Payload sự kiện, không chứa PII.
+  payload Json @default("{}") @db.JsonB
+  /// Trạng thái theo enum của bảng.
+  status OutboxStatus @default(PENDING)
+  /// Số lần xử lý outbox đã thử.
+  attempts Int @default(0)
+  /// Thời điểm sự kiện được chạy.
+  availableAt DateTime @default(now()) @db.Timestamptz(3) @map("available_at")
+  /// Hạn giữ quyền xử lý tạm thời.
+  leaseUntil DateTime? @db.Timestamptz(3) @map("lease_until")
+  /// Mốc side effect được xác nhận.
+  deliveredAt DateTime? @db.Timestamptz(3) @map("delivered_at")
+  /// Mã lỗi gần nhất của consumer.
+  lastErrorCode String? @db.VarChar(80) @map("last_error_code")
+  /// Thời điểm tạo (UTC).
+  createdAt DateTime @default(now()) @db.Timestamptz(3) @map("created_at")
+  @@unique([eventKey], map: "uq_outbox_events_1")
+  @@index([status, availableAt], map: "ix_outbox_events_1")
+  @@map("outbox_events")
+}
