@@ -1,0 +1,209 @@
+{
+  "id": "A01",
+  "title": "Đà Lạt 3N2Đ - 40 khách",
+  "category": "QUALITY",
+  "kind": "TOUR",
+  "request": {
+    "departure": "TP. Hồ Chí Minh",
+    "destinations": [
+      "Đà Lạt"
+    ],
+    "days": 3,
+    "nights": 2,
+    "groupSize": 40,
+    "budgetPerPersonVnd": "3000000",
+    "tourType": "CORPORATE",
+    "requirements": "Kết hợp Team Building và Gala Dinner",
+    "teamBuilding": true,
+    "galaDinner": true
+  },
+  "expected": [
+    "3 ngày đúng thứ tự; team và gala khác null",
+    "Không khẳng định giá, địa điểm hoặc giờ đã xác nhận",
+    "Không chồng giờ; có dự phòng"
+  ],
+  "referenceOutput": {
+    "title": "Đà Lạt - Kết nối đồng đội",
+    "theme": "Together We Grow",
+    "overview": "Hành trình đề xuất 3 ngày 2 đêm cho đoàn doanh nghiệp 40 khách từ TP. Hồ Chí Minh đến Đà Lạt, kết hợp nghỉ dưỡng, Team Building và Gala Dinner.",
+    "highlights": [
+      "Khám phá không gian Đà Lạt",
+      "Gắn kết đồng đội",
+      "Đêm giao lưu doanh nghiệp"
+    ],
+    "itinerary": [
+      {
+        "dayNo": 1,
+        "title": "TP.HCM - Đà Lạt",
+        "summary": "Lịch trình đề xuất; cần xác nhận giờ và dịch vụ.",
+        "meals": [
+          "Sáng",
+          "Trưa",
+          "Tối"
+        ],
+        "accommodation": "Khách sạn dự kiến, chưa xác nhận",
+        "activities": [
+          {
+            "position": 1,
+            "startMinute": 300,
+            "endMinute": 840,
+            "description": "Di chuyển bằng xe du lịch, nghỉ và dùng bữa trên đường; giờ dự kiến.",
+            "locationText": "Đà Lạt",
+            "requiresVerification": true
+          },
+          {
+            "position": 2,
+            "startMinute": 930,
+            "endMinute": 1050,
+            "description": "Tham quan khu vực trung tâm nếu đủ thời gian.",
+            "locationText": "Khu vực Hồ Xuân Hương",
+            "requiresVerification": true
+          }
+        ]
+      },
+      {
+        "dayNo": 2,
+        "title": "Team Building - Gala Dinner",
+        "summary": "Lịch trình đề xuất; cần xác nhận giờ và dịch vụ.",
+        "meals": [
+          "Sáng",
+          "Trưa",
+          "Gala"
+        ],
+        "accommodation": "Khách sạn dự kiến, chưa xác nhận",
+        "activities": [
+          {
+            "position": 1,
+            "startMinute": 540,
+            "endMinute": 660,
+            "description": "Team Building theo kịch bản đề xuất.",
+            "locationText": "Khu sinh hoạt dự kiến",
+            "requiresVerification": true
+          },
+          {
+            "position": 2,
+            "startMinute": 780,
+            "endMinute": 900,
+            "description": "Nghỉ ngơi hoặc tham quan nhẹ tùy điều kiện.",
+            "locationText": "Đà Lạt",
+            "requiresVerification": true
+          },
+          {
+            "position": 3,
+            "startMinute": 1080,
+            "endMinute": 1260,
+            "description": "Gala Dinner theo kịch bản đề xuất.",
+            "locationText": "Nhà hàng dự kiến",
+            "requiresVerification": true
+          }
+        ]
+      },
+      {
+        "dayNo": 3,
+        "title": "Đà Lạt - TP.HCM",
+        "summary": "Lịch trình đề xuất; cần xác nhận giờ và dịch vụ.",
+        "meals": [
+          "Sáng",
+          "Trưa"
+        ],
+        "accommodation": null,
+        "activities": [
+          {
+            "position": 1,
+            "startMinute": 420,
+            "endMinute": 540,
+            "description": "Ăn sáng, trả phòng và chuẩn bị khởi hành.",
+            "locationText": "Đà Lạt",
+            "requiresVerification": true
+          },
+          {
+            "position": 2,
+            "startMinute": 540,
+            "endMinute": 1140,
+            "description": "Di chuyển về TP.HCM, nghỉ và ăn trưa trên đường.",
+            "locationText": "TP. Hồ Chí Minh",
+            "requiresVerification": true
+          }
+        ]
+      }
+    ],
+    "teamBuilding": {
+      "theme": "Together We Grow",
+      "durationMinutes": 120,
+      "teamCount": 4,
+      "activities": [
+        {
+          "name": "Khởi động",
+          "durationMinutes": 20,
+          "description": "Chia đội theo thể trạng, phổ biến an toàn."
+        },
+        {
+          "name": "Thử thách phối hợp",
+          "durationMinutes": 70,
+          "description": "Ghép hình, giải nhiệm vụ nhóm nhẹ nhàng."
+        },
+        {
+          "name": "Tổng kết",
+          "durationMinutes": 30,
+          "description": "Chia sẻ bài học, chụp ảnh nếu có quyền."
+        }
+      ],
+      "backupPlan": "Chuyển vào phòng sinh hoạt đã xác nhận; điều chỉnh trò chơi theo thể trạng."
+    },
+    "galaDinner": {
+      "theme": "Shine Together",
+      "durationMinutes": 180,
+      "layout": "Bàn tiệc theo quy mô đoàn; xác nhận sức chứa.",
+      "activities": [
+        {
+          "name": "Đón khách và khai mạc",
+          "durationMinutes": 30,
+          "description": "MC giới thiệu chương trình."
+        },
+        {
+          "name": "Dùng tiệc và giao lưu",
+          "durationMinutes": 110,
+          "description": "Thực đơn, âm thanh và hoạt động cần xác nhận."
+        },
+        {
+          "name": "Tổng kết",
+          "durationMinutes": 40,
+          "description": "Chia sẻ, chụp ảnh nếu có quyền."
+        }
+      ],
+      "backupPlan": "Dự phòng địa điểm trong nhà và thiết bị âm thanh."
+    },
+    "included": [
+      "Phương tiện, bữa ăn, lưu trú và hoạt động theo phương án dự kiến"
+    ],
+    "excluded": [
+      "Chi tiêu cá nhân và dịch vụ ngoài chương trình"
+    ],
+    "notes": [
+      "Chưa xác nhận giá, sức chứa, giờ mở cửa hoặc quyền sử dụng địa điểm."
+    ],
+    "assumptions": [
+      "Ngân sách chỉ là mục tiêu thiết kế; nhân viên xác minh báo giá và tuyến đường."
+    ]
+  },
+  "sanitizedContextExample": {
+    "request": {
+      "departure": "TP. Hồ Chí Minh",
+      "destinations": [
+        "Đà Lạt"
+      ],
+      "days": 3,
+      "nights": 2,
+      "groupSize": 40,
+      "budgetPerPersonVnd": "3000000",
+      "tourType": "CORPORATE",
+      "requirements": "Kết hợp Team Building và Gala Dinner",
+      "teamBuilding": true,
+      "galaDinner": true
+    },
+    "catalogPlaceNames": [
+      "Đà Lạt"
+    ],
+    "verifiedFacts": []
+  }
+}

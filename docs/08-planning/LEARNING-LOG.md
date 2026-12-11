@@ -1,6 +1,6 @@
 # LEARNING-LOG — Nhật ký hiểu và tự thực hiện
 
-**Cập nhật ngày 10/12/2026.** Chủ dự án đã hoàn thành Learning Checkpoint EN-01 và xác nhận đã hiểu luồng gửi yêu cầu tư vấn.
+**Cập nhật ngày 10/12/2026.** Chủ dự án đã xác nhận Learning Checkpoint EN-01 và EN-02.
 
 ## Cách sử dụng
 
@@ -40,3 +40,22 @@ Mở task tương ứng trong [LEARNING-ROADMAP](LEARNING-ROADMAP.md), dùng ba 
 Chủ dự án viết hàm `isLeadCreated(l, e)` dùng `&&` để kiểm tra hai trạng thái `NEW` và so `e.leadId` với `l.id`. Ba lời gọi thử dùng dữ liệu hợp lệ, lead có trạng thái `CLOSED` và sự kiện thuộc lead khác. Agent chạy lại đoạn mã người học gửi bằng Node.js trên fixture giả, thu được `[true, false, false]`, đúng kỳ vọng của cả ba ca. Agent góp ý dùng tên tham số `lead` và `firstEvent` để thể hiện ý nghĩa. Đây là kết quả kiểm tra bài tập JavaScript.
 
 [Hồ sơ EN-01](EN-01-BASELINE.md) · [Đề bài checkpoint](LEARNING-ROADMAP.md#en-01)
+
+<a id="en-02"></a>
+
+## EN-02 · Learning Checkpoint đã xác nhận
+
+- **Ngày và người học** · 11/12/2026, chủ dự án. Sprint 1, EN-02.
+- **Xác nhận của chủ dự án** · “Tôi xác nhận đã hiểu cách phân biệt kiểm tra schema và nghiệp vụ, cách đo thời gian toàn luồng và điều kiện bật LIVE trên staging.”
+
+### Hỏi đáp
+
+1. Schema kiểm cấu trúc và kiểu dữ liệu. Một tour đúng schema vẫn có thể thiếu ngày so với A01 hoặc có hai hoạt động trùng giờ. NestJS đối chiếu số ngày với đầu vào và kiểm các khoảng giờ trong từng ngày.
+2. Đo từ lúc trình duyệt gửi request đến khi nhận đủ phản hồi. Số đo 10,76 giây chỉ bao phủ cuộc gọi Gemini từ local. Khi kiểm trên staging, đo cả lượt nguội và lượt ấm cùng thời gian từng chặng Next.js, NestJS, Gemini và PostgreSQL.
+3. Trước khi bật LIVE trên staging, cần nhiều đầu ra hợp lệ theo schema và nghiệp vụ, kết quả đo toàn luồng trong ngưỡng 90 giây, quota còn đủ và bằng chứng xử lý 429/timeout. Nếu chưa rõ provider đã xử lý sau timeout, ghi UNKNOWN và tránh tự động gửi lại.
+
+### Bài JavaScript tự làm
+
+Chủ dự án viết `getMissingFields(output, schema)` với `schema.required.filter(field => !Object.hasOwn(output, field))`. Agent chạy lại hai lời gọi bằng Node.js, kết quả lần lượt là `[]` và `['title']`, đúng cả hai kỳ vọng. Review xác nhận hàm kiểm sự hiện diện của trường. Giá trị `null` hoặc sai kiểu cần được kiểm thêm bằng schema đầy đủ.
+
+Chủ dự án chọn Gemini 3.1 Flash-Lite và giữ LIVE tắt trên staging. Bằng chứng hiện có là một kết quả LIVE hợp lệ trong ba lượt và phép đo PostgreSQL trên hosting. Số đo tích hợp Gemini qua staging thuộc bước kiểm chứng trước khi bật LIVE. [Hồ sơ EN-02](EN-02-SPIKE-PLAN.md) · [Quyết định adapter và staging](DECISIONS.md#en-02-adapter-staging)

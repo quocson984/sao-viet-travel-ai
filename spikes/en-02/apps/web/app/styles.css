@@ -1,0 +1,28 @@
+:root {
+  font-family: Inter, system-ui, sans-serif;
+  color: #182e2a;
+  background: #f3f7f3;
+}
+
+body { margin: 0; }
+main { max-width: 52rem; padding: 3rem 1.25rem; margin: auto; }
+h1 { margin: 0 0 .5rem; }
+p { color: #415c53; margin: 0 0 1.5rem; }
+form { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+select, button, input {
+  padding: .65rem .85rem;
+  font: inherit;
+  border: 1px solid #718a7d;
+  border-radius: .4rem;
+}
+select { color: inherit; max-width: 100%; background: #fff; }
+button { background: #175646; color: #fff; cursor: pointer; }
+button:disabled { opacity: .65; cursor: wait; }
+pre {
+  overflow: auto;
+  max-height: 28rem;
+  padding: 1rem;
+  border: 1px solid #c6d6cd;
+  border-radius: .4rem;
+  background: #fff;
+}
