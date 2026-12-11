@@ -59,3 +59,7 @@ Chủ dự án viết hàm `isLeadCreated(l, e)` dùng `&&` để kiểm tra hai
 Chủ dự án viết `getMissingFields(output, schema)` với `schema.required.filter(field => !Object.hasOwn(output, field))`. Agent chạy lại hai lời gọi bằng Node.js, kết quả lần lượt là `[]` và `['title']`, đúng cả hai kỳ vọng. Review xác nhận hàm kiểm sự hiện diện của trường. Giá trị `null` hoặc sai kiểu cần được kiểm thêm bằng schema đầy đủ.
 
 Chủ dự án chọn Gemini 3.1 Flash-Lite và giữ LIVE tắt trên staging. Bằng chứng hiện có là một kết quả LIVE hợp lệ trong ba lượt và phép đo PostgreSQL trên hosting. Số đo tích hợp Gemini qua staging thuộc bước kiểm chứng trước khi bật LIVE. [Hồ sơ EN-02](EN-02-SPIKE-PLAN.md) · [Quyết định adapter và staging](DECISIONS.md#en-02-adapter-staging)
+
+## EN-03.2 · Learning Checkpoint đã xác nhận
+
+Ngày 11/12/2026, chủ dự án xác nhận hiểu cách bố trí thẻ tour cạnh sidebar, giữ nguồn tour qua CTA và hiển thị tên chương trình trên form mobile. Trả lời đúng 3/3 câu. Bài JavaScript `getConsultationContext` đạt 3/3 ca. [Hỏi đáp và kết quả bài tập](EN-03-BASELINE.md#checkpoint-en-03-2)

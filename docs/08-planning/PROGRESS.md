@@ -4,7 +4,7 @@
 
 ## Trạng thái sản phẩm và căn cứ hiện có
 
-- Backlog có 32 item, gồm **2 Done, 1 In progress và 29 To do**, 111 SP dự kiến trong 6 Sprint. EN-03 đang thực hiện riêng bước EN-03.1 theo phê duyệt ngày 11/12/2026. Các tài liệu thiết kế có sẵn có thể dùng làm đầu vào của EN-01/03. Việc có tệp chưa đủ để đánh dấu xong enabler.
+- Backlog có 32 item, gồm **2 Done, 1 In progress và 29 To do**, 111 SP dự kiến trong 6 Sprint. Chủ dự án đã xác nhận hiểu Learning Checkpoint EN-03.2. Các tài liệu thiết kế có sẵn có thể dùng làm đầu vào của EN-01/03. Việc có tệp chưa đủ để đánh dấu xong enabler.
 - Workbook **Execution** có 285/285 dòng NOT_RUN. Theo Test Plan, 271 MUST và 14 QUALITY. Workbook **Release** có 8/8 cổng PENDING. Chưa có kết quả kiểm thử phần mềm hoặc quyết định phát hành để ghi vào đây. [TP v1.0](../07-testing/Sao_Viet_Travel_AI_Test_Plan_Test_Cases_v1.0.docx) · [Workbook kiểm thử](../07-testing/Sao_Viet_Travel_AI_Test_Case_Management_v1.0.xlsx)
 - Đã đối chiếu tĩnh tập 128 operationId của YAML với CSV và bản bung DB với ZIP nguồn. Các kết quả này chỉ xác nhận tính nhất quán của tệp ở phạm vi đã đối chiếu.
 - Đã ghi nhận phê duyệt kế hoạch tổng thể trong sổ quyết định. Quy trình mentor tám bước đã có hiệu lực theo AGENTS.md. Chủ dự án đã chọn bắt đầu EN-01. Việc tiếp nhận lead thật, LIVE AI, chọn dịch vụ có phí, commit/push và triển khai production có điều kiện duyệt riêng.
@@ -44,7 +44,11 @@ Chủ dự án đã cung cấp `logo/logo sao viet.pdf`, PNG nhận kèm và duy
 
 Đã kiểm kê tĩnh seed có 3 tour, 2 journey, 2 post, đủ 7 cờ demo và điều kiện môi trường. Seed có 0 INSERT media, consent_records và leads. Bộ nguồn AI đọc được 20 fixture A01–A20 có ID duy nhất, A01 khớp Đà Lạt 3N2Đ/40 khách/3 triệu. Đã ghi nguồn, căn cứ sử dụng và phần ảnh/nội dung còn cần chuẩn bị. Đã chạy 19/19 assertion đạt ở phạm vi kiểm tài sản/kiểm kê tĩnh, 113 liên kết local hợp lệ và `git diff --check` đạt. RD-EN-03 tại Execution dòng 288 hiện NOT_RUN, phần đối chiếu đầy đủ còn chờ EN-03.2/03.3. [Hồ sơ EN-03.1](EN-03-BASELINE.md)
 
-EN-03 đang In progress. Chủ dự án trả lời đúng ba câu, hoàn thành bài tập JavaScript kiểm SHA-256 và xác nhận hiểu Learning Checkpoint EN-03.1 ngày 11/12/2026. Kết quả được ghi tại hồ sơ EN-03.1 theo yêu cầu bỏ qua Learning Log riêng. Điểm dừng hiện tại là cuối EN-03.1. [Kết quả checkpoint](EN-03-BASELINE.md#kết-quả-learning-checkpoint--11122026)
+EN-03 đang In progress. Chủ dự án trả lời đúng ba câu, hoàn thành bài tập JavaScript kiểm SHA-256 và xác nhận hiểu Learning Checkpoint EN-03.1 ngày 11/12/2026. Kết quả được ghi tại hồ sơ EN-03.1 theo yêu cầu bỏ qua Learning Log riêng. Chủ dự án đã xác nhận hiểu EN-03.1. [Kết quả checkpoint](EN-03-BASELINE.md#kết-quả-learning-checkpoint--11122026)
+
+## EN-03.2 · Đã duyệt P02–P04 và xác nhận hiểu Learning Checkpoint · 11/12/2026
+
+Đã đối chiếu nhận diện, sáu màn hình public và UI-M01 với ba mốc 360, 768, 1440 px. Kết quả ghi rõ quan sát trên hình, hành vi theo đặc tả và điểm cần kiểm khi có build. RD-EN-03 vẫn NOT_RUN. [Hồ sơ EN-03.2](EN-03-BASELINE.md#en-03-2)
 
 ## Mốc cần theo dõi
 

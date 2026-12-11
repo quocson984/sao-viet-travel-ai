@@ -4,7 +4,7 @@ Ngày 11/12/2026, chủ dự án cung cấp PDF logo gốc và duyệt triển k
 
 ## Phạm vi và nguồn đối chiếu
 
-EN-03.1 tiếp nhận logo, kiểm tra PDF, xuất PNG phục vụ bàn giao, lập danh mục dữ liệu và ghi căn cứ sử dụng tài sản. EN-03.2 phụ trách chốt cách áp dụng nhận diện, wireframe và CTA. EN-03.3 phụ trách hoàn thiện fixture, ma trận AI/UAT và phép kiểm dữ liệu demo. Phạm vi được duyệt trong lượt này là EN-03.1.
+EN-03.1 tiếp nhận logo, kiểm tra PDF, xuất PNG phục vụ bàn giao, lập danh mục dữ liệu và ghi căn cứ sử dụng tài sản. EN-03.2 phụ trách chốt cách áp dụng nhận diện, wireframe và CTA. EN-03.3 phụ trách hoàn thiện fixture, ma trận AI/UAT và phép kiểm dữ liệu demo. Phần kiểm kê dưới đây thuộc EN-03.1. Kết quả đối chiếu EN-03.2 nằm cuối hồ sơ.
 
 | Nguồn | Vai trò trong EN-03.1 |
 | --- | --- |
@@ -127,6 +127,59 @@ Chủ dự án xác nhận “Tôi xác nhận đã hiểu Learning Checkpoint E
 
 Bài tập `isAssetCopyValid` đạt sau khi bổ sung kiểm tra kiểu chuỗi trước regex và so sánh hoa thường. Đã chạy lại bằng Node.js. Bốn ca lần lượt trả về `true`, `false`, `false`, `false` cho cùng hash khác cách viết hoa, hai hash khác nhau, hash thiếu ký tự và đầu vào là mảng.
 
-Ghi kết quả tại hồ sơ này theo yêu cầu của chủ dự án về việc bỏ qua Learning Log riêng cho EN-03.1. Chủ dự án đã duyệt commit và push cho phần triển khai EN-03.1 trước đó. Điểm dừng hiện tại là cuối EN-03.1 theo phạm vi đã duyệt.
+Ghi kết quả tại hồ sơ này theo yêu cầu của chủ dự án về việc bỏ qua Learning Log riêng cho EN-03.1. Chủ dự án đã duyệt commit và push cho phần triển khai EN-03.1 trước đó. Bước EN-03.1 kết thúc sau xác nhận này.
 
 Commit message đề xuất cho bước này là `docs: inventory EN-03 brand assets and demo sources`.
+
+<a id="en-03-2"></a>
+
+## EN-03.2 · Đối chiếu nhận diện, wireframe và CTA · 11/12/2026
+
+Chủ dự án duyệt phương án đối chiếu. Đã đọc phần Design System, từng hình và bảng đặc tả UI-P01–P06 cùng UI-M01. Các kích thước dưới đây là mốc kiểm trên trình duyệt khi có build. Hình trong Word minh họa bố cục. [SVTA-UX-001 v1.0](../09-ui-ux/Sao_Viet_Travel_AI_UI_UX_Design_Specification_v1.0.docx)
+
+### Nhận diện
+
+- P01–P06 và M01 đặt logo Sao Việt trên nền sáng. Dùng tài sản từ EN-03.1, giữ tỷ lệ và nội dung chữ. Đề xuất khoảng thở tối thiểu 16 CSS px ở kích thước hiển thị. Lề trắng 16 pixel trong PNG sẽ co theo ảnh. Cần đo khoảng thở và kiểm khả năng đọc khi header thu nhỏ.
+- P01 dùng nút tư vấn xanh chữ trắng ở header, nút khám phá vàng chữ tối và nút thiết kế riêng nền trắng ở hero. Với token Primary `#12612D`, chữ trắng có tỷ lệ tương phản **7,57:1**. Với Accent `#D9A323`, chữ trắng chỉ đạt **2,28:1**, dưới ngưỡng chữ thường 4,5:1. Dùng chữ tối cho nút vàng và đo lại với màu chữ CSS thực tế.
+- UX đề xuất Noto Sans, dự phòng Arial, sans-serif. Khi có build, kiểm dấu tiếng Việt, chiều cao nút/input ít nhất 44 CSS px theo đề xuất UX, vòng focus 2 px có offset và lỗi có nội dung chữ.
+
+### Đối chiếu theo màn hình
+
+| Mã và luồng | Quan sát trên hình | Hành vi theo đặc tả và điểm cần kiểm |
+| --- | --- | --- |
+| P01 · Trang chủ | Header có logo và “Nhận tư vấn”. Hero có “Khám phá tour” và “Thiết kế tour riêng”. | Logo về `/`, ba CTA lần lượt dẫn đến `/contact`, `/tours`, `/custom-tour` theo nhãn tương ứng. M01 chỉ minh họa menu đóng ở trang con. Kiểm khả năng tìm CTA tư vấn từ trang chủ 360 px khi menu đóng/mở. |
+| P02 · Tìm tour | Sidebar lọc, nút “Xóa bộ lọc”, phân trang, hai thẻ có nút “Xem tour”. | “Xem tour” mở `/tours/[slug]`. Quay lại giữ query. Khi rỗng cho xóa lọc, khi lỗi cho tải lại. UX mô tả drawer mobile, hình P02 chỉ vẽ sidebar desktop. |
+| P03 · Chi tiết tour | Khối “Liên hệ” bên phải có “Yêu cầu tư vấn”. M01 vẽ “Nhận tư vấn” ở đáy màn hình tour. | Cả hai CTA của tour mở form với nguồn tour đang xem. API kiểm revision còn công khai. Khi HIDDEN, ẩn vùng giá và giữ CTA. Hotline/Zalo chỉ hiện khi cấu hình hợp lệ. Kiểm CTA đáy khi cuộn đến cuối lịch trình. |
+| P04 · Form | Desktop minh họa form thiết kế riêng, ghi chú nguồn tour và consent bỏ trống. M01 vẽ form ngắn, consent bỏ trống và nút gửi màu xám. | Phân biệt liên hệ chung, custom và nguồn tour. Họ tên, nhu cầu, ít nhất điện thoại hoặc email và consent là điều kiện gửi. Cần link thông báo dữ liệu. Kiểm đang gửi, lỗi cạnh trường, focus lỗi đầu, giữ input và thử lại cùng key/body nếu kết quả chưa rõ. Sau commit hiện mã tiếp nhận. Các trạng thái này nằm trong đặc tả chữ, hình chỉ thể hiện trước gửi. Dùng fixture staging theo phạm vi demo. |
+| P05 · Danh sách nội dung | Ba thẻ “Khám phá” cho hành trình, cẩm nang, điểm đến. Header có CTA tư vấn chung. | Vào danh sách tương ứng, sau đó chọn nội dung. Khi staging hiển thị journey giả lập, đặt “DEMO – Nội dung mô phỏng” cạnh tiêu đề thẻ. Hình minh họa nhóm nội dung, còn thiếu ví dụ thẻ journey demo. |
+| P06 · Chi tiết nội dung | Hình journey có nút “Xem chương trình” trong khối tour liên quan. | Mở tour liên quan đang công khai. Trên bài viết có thể đặt CTA liên hệ khi phù hợp. Hiện nhãn DEMO cạnh H1 của journey giả lập kể cả khi vào bằng link trực tiếp. Hình hiện có minh họa mẫu hồ sơ thực tế. |
+
+### Ba mốc kiểm giao diện
+
+| Mốc | Đối chiếu với M01 | Tiêu chí kiểm trên build |
+| --- | --- | --- |
+| 360 px | P03/P04 có hình điện thoại. M01 đặt hai trường liên hệ cạnh nhau và CTA tour ở đáy. | Menu và bộ lọc mở bằng drawer. Kiểm trường email/điện thoại đủ rộng, focus theo thứ tự, toàn trang không tràn ngang, bàn phím ảo và CTA không che trường lỗi hay nội dung cuối. |
+| 768 px | Đặc tả quy định lưới thẻ hai cột, form một hoặc hai cột. M01 không có hình tablet riêng. | Đổi chiều rộng trong lúc điền form, giữ dữ liệu, nhãn và thứ tự đọc. Kiểm vùng bấm CTA trong lưới hai cột. |
+| 1440 px | P01 và P05 minh họa ba thẻ. P02 minh họa hai thẻ bên cạnh sidebar. M01 mô tả lưới public ba cột và khung nội dung tối đa 1280 px. | Áp dụng quyết định P02 bên dưới. Kiểm tên tour và nút “Xem tour” ở chiều rộng thực tế còn lại cạnh sidebar. |
+
+### Quyết định đã duyệt · 11/12/2026
+
+Chủ dự án xác nhận “Tôi duyệt cả ba đề xuất cho P02, P03 và P04”.
+
+- **P02.** Cho phép hai cột kết quả trên desktop khi có sidebar để tên tour và nút “Xem tour” đủ chỗ.
+- **P03.** Giữ nhãn “Yêu cầu tư vấn” trên desktop và “Nhận tư vấn” trên mobile. Cả hai CTA của tour mở form với nguồn là tour đang xem.
+- **P04.** Khi Guest mở form mobile từ trang chi tiết tour, hiển thị tên tour gần tiêu đề form để Guest kiểm tra trước khi gửi.
+
+AC1 đã có tài sản thương hiệu và căn cứ đối chiếu tĩnh cho bố cục, CTA. Chưa chạy giao diện, kiểm bàn phím, retry hay UAT. RD-EN-03 vẫn NOT_RUN. EN-03 đang In progress, đã ghi nhận xác nhận hiểu tại checkpoint EN-03.2.
+
+<a id="checkpoint-en-03-2"></a>
+
+### Kết quả Learning Checkpoint EN-03.2 · 11/12/2026
+
+Chủ dự án xác nhận “Tôi xác nhận đã hiểu Learning Checkpoint EN-03.2” sau khi trả lời đúng cả ba câu và hoàn thành bài tập.
+
+1. **P02.** Sidebar lọc thu hẹp vùng kết quả. Bố trí hai cột giúp tên tour dễ đọc và nút “Xem tour” đủ chỗ.
+2. **P03.** CTA desktop và mobile cùng mang nguồn là tour Guest đang xem, giúp Operator xác định đúng chương trình khi mở lead.
+3. **P04.** Đặt tên tour ngay dưới tiêu đề form mobile để Guest kiểm tra trước khi gửi. Khi nhiều chương trình cùng điểm đến, dùng tên đầy đủ của chương trình.
+
+**Bài tập JavaScript.** Chủ dự án viết `getConsultationContext(t)` với `t?.title?.trim()`. Khi chạy bằng Node.js, tên có khoảng trắng ở hai đầu cho kết quả “Tour đang yêu cầu tư vấn: Đà Lạt – Kết nối đồng đội”. Đầu vào `null` và tên toàn khoảng trắng đều trả chuỗi rỗng. Kết quả đạt 3/3 ca trong phạm vi tour đã xác minh hoặc `null`. Điểm dừng là cuối EN-03.2.

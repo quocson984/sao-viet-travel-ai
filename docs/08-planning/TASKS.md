@@ -87,7 +87,7 @@ Mỗi task có ba câu hỏi và một bài tập viết mã trong [LEARNING-ROA
 **Subtask**
 
 1. **EN-03.1** · Kiểm kê logo, dữ liệu và quyền sử dụng. Đã thực hiện phạm vi được duyệt và ghi nhận xác nhận hiểu trong hồ sơ EN-03.1.
-2. **EN-03.2** · Đối chiếu wireframe desktop/mobile và CTA theo UX được xác nhận. [SVTA-UX-001 v1.0](../09-ui-ux/Sao_Viet_Travel_AI_UI_UX_Design_Specification_v1.0.docx)
+2. **EN-03.2** · Đã đối chiếu tĩnh nhận diện, UI-P01–P06, UI-M01 và CTA. Chủ dự án đã duyệt cả ba đề xuất P02–P04. Chủ dự án xác nhận hiểu Learning Checkpoint ngày 11/12/2026. [Kết quả EN-03.2](EN-03-BASELINE.md#en-03-2). [SVTA-UX-001 v1.0](../09-ui-ux/Sao_Viet_Travel_AI_UI_UX_Design_Specification_v1.0.docx)
 3. **EN-03.3** · Lập bộ dữ liệu mẫu, 20 tình huống AI và kiểm tra nhãn demo.
 
 **Acceptance Criteria**
