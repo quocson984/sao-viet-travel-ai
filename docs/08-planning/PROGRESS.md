@@ -4,7 +4,7 @@
 
 ## Trạng thái sản phẩm và căn cứ hiện có
 
-- Backlog có 32 item, gồm **1 Done và 31 To do**, 111 SP dự kiến trong 6 Sprint. Các tài liệu thiết kế có sẵn có thể dùng làm đầu vào của EN-01/03. Việc có tệp chưa đủ để đánh dấu xong enabler.
+- Backlog có 32 item, gồm **1 Done, 1 In progress và 30 To do**, 111 SP dự kiến trong 6 Sprint. EN-03 đang thực hiện riêng bước EN-03.1 theo phê duyệt ngày 11/12/2026. Các tài liệu thiết kế có sẵn có thể dùng làm đầu vào của EN-01/03. Việc có tệp chưa đủ để đánh dấu xong enabler.
 - Workbook **Execution** có 285/285 dòng NOT_RUN. Theo Test Plan, 271 MUST và 14 QUALITY. Workbook **Release** có 8/8 cổng PENDING. Chưa có kết quả kiểm thử phần mềm hoặc quyết định phát hành để ghi vào đây. [TP v1.0](../07-testing/Sao_Viet_Travel_AI_Test_Plan_Test_Cases_v1.0.docx) · [Workbook kiểm thử](../07-testing/Sao_Viet_Travel_AI_Test_Case_Management_v1.0.xlsx)
 - Đã đối chiếu tĩnh tập 128 operationId của YAML với CSV và bản bung DB với ZIP nguồn. Các kết quả này chỉ xác nhận tính nhất quán của tệp ở phạm vi đã đối chiếu.
 - Đã ghi nhận phê duyệt kế hoạch tổng thể trong sổ quyết định. Quy trình mentor tám bước đã có hiệu lực theo AGENTS.md. Chủ dự án đã chọn bắt đầu EN-01. Việc tiếp nhận lead thật, LIVE AI, chọn dịch vụ có phí, commit/push và triển khai production có điều kiện duyệt riêng.
@@ -33,6 +33,14 @@ EN-01 · Done. Đã tập hợp nguồn, phác thảo ba luồng, kiểm tra mã
 - Quyết định của chủ dự án về bước hoặc task tiếp theo · EN-02 ở trạng thái To do, chờ chỉ định bắt đầu.
 
 Task có kết quả kỹ thuật đạt vẫn cần checkpoint, hồ sơ và phê duyệt hoàn thành. Nếu đang chờ hiểu bài hoặc quyết định, ghi rõ điểm chờ, phần cần giải thích lại và phạm vi có thể tiếp tục trong task hiện tại. Giữ trạng thái công việc theo PB và ghi riêng bước của quy trình mentor.
+
+## EN-03.1 · Chờ review và Learning Checkpoint · 11/12/2026
+
+Chủ dự án đã cung cấp `logo/logo sao viet.pdf`, PNG nhận kèm và duyệt triển khai riêng EN-03.1 theo đề xuất trong cuộc trò chuyện. Đã lưu PDF vào `docs/09-ui-ux/brand/` với SHA-256 trùng nguồn, render trang A3 bằng Poppler, xuất PNG nền trắng 1.500 × 973 px và xem lại ảnh. Đã đối chiếu biểu tượng, tên và khẩu hiệu với logo trong UX. PDF có nhiều sắc xanh/vàng và gradient, token UI đề xuất được ghi riêng để review tại EN-03.2. [Tài sản và kết quả kiểm tra](EN-03-BASELINE.md)
+
+Đã kiểm kê tĩnh seed có 3 tour, 2 journey, 2 post, đủ 7 cờ demo và điều kiện môi trường. Seed có 0 INSERT media, consent_records và leads. Bộ nguồn AI đọc được 20 fixture A01–A20 có ID duy nhất, A01 khớp Đà Lạt 3N2Đ/40 khách/3 triệu. Đã ghi nguồn, căn cứ sử dụng và phần ảnh/nội dung còn cần chuẩn bị. Đã chạy 19/19 assertion đạt ở phạm vi kiểm tài sản/kiểm kê tĩnh, 113 liên kết local hợp lệ và `git diff --check` đạt. RD-EN-03 tại Execution dòng 288 hiện NOT_RUN, phần đối chiếu đầy đủ còn chờ EN-03.2/03.3. [Hồ sơ EN-03.1](EN-03-BASELINE.md)
+
+EN-03 đang In progress. EN-03.1 đã thực hiện phạm vi được duyệt và dừng để chủ dự án review. Ba câu hỏi và bài tập JavaScript kiểm SHA-256 đã chuẩn bị trong hồ sơ. Chủ dự án yêu cầu bỏ qua Learning Log cho EN-03.1. Commit message đề xuất là `docs: inventory EN-03 brand assets and demo sources`.
 
 ## Mốc cần theo dõi
 

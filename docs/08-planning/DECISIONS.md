@@ -22,7 +22,7 @@ Ngày 10/12/2026, chủ dự án xác nhận duyệt kế hoạch trong cuộc t
 ## Điểm cần quyết định và tác động
 
 1. **Bằng chứng baseline · EN-01.** Bìa SRS ghi chờ nghiệm thu, PB và SAD ghi SRS đã duyệt. Các bìa PB, UC, AD, DB, SAD, API, AI, TP ghi đề xuất/chờ xác nhận ở những mức khác nhau. Đề nghị gắn bản xác nhận cho từng phiên bản. Tiếp tục dùng SRS làm baseline nghiệp vụ theo tài liệu hạ nguồn. Không bắt buộc ký lại quyết định đã có bằng chứng.
-2. **Nguồn UX và tài sản thương hiệu · EN-01/03, US-03/24.** Đã tìm thấy đặc tả mà API, AI và Test Plan viện dẫn. Tệp có 24 wireframe và ma trận truy vết màn hình. Chủ dự án xác nhận dùng SVTA-UX-001 v1.0 cho Phase 1 ngày 10/12/2026. Project Development Plan được SRS viện dẫn và tệp logo PDF gốc vẫn chưa có trong docs. Ảnh tour, giá, Hotline/Zalo và nội dung thật cần xác nhận nguồn và quyền sử dụng. [SVTA-UX-001 v1.0](../09-ui-ux/Sao_Viet_Travel_AI_UI_UX_Design_Specification_v1.0.docx)
+2. **Nguồn UX và tài sản thương hiệu · EN-01/03, US-03/24.** Đã tìm thấy đặc tả mà API, AI và Test Plan viện dẫn. Tệp có 24 wireframe và ma trận truy vết màn hình. Chủ dự án xác nhận dùng SVTA-UX-001 v1.0 cho Phase 1 ngày 10/12/2026. Ngày 11/12/2026, chủ dự án cung cấp PDF logo gốc và duyệt riêng EN-03.1. Đã lưu PDF vào nhóm thương hiệu, xuất PNG và ghi nguồn/quyền trong hồ sơ. Project Development Plan được SRS viện dẫn còn chờ bổ sung. Ảnh tour, giá, Hotline/Zalo và nội dung thật cần xác nhận nguồn và quyền sử dụng. [SVTA-UX-001 v1.0](../09-ui-ux/Sao_Viet_Travel_AI_UI_UX_Design_Specification_v1.0.docx) · [Hồ sơ EN-03.1](EN-03-BASELINE.md)
 3. **Bố cục package · EN-04.** PB AC1 dùng packages/shared, SAD §6 tách packages/contracts và packages/config. Chọn cách đặt package và đồng bộ PB/SAD sau duyệt. Giữ hợp đồng thuần, Prisma/secret ở backend trong cả hai cách.
 4. **CR-01 / DB-14 · US-13, US-28.** Gửi cùng key/cùng payload phải replay receipt. Nếu dùng key mới cho một generation đã tạo tour, DB plan yêu cầu giữ đúng một tour và trả ID cũ, Test Plan mô tả phương án API 409 kèm ID cũ khi có quyền. Cần duyệt mã HTTP, mã lỗi, quyền xem ID và schema receipt/error. Đề xuất theo API là 409 có tham chiếu được phép. Trước quyết định, có thể kiểm tính duy nhất của origin. Phần giao thức DB-14 còn chờ. Sau duyệt cập nhật YAML, CSV/test và DB plan nhất quán.
 5. **DB-07 / DD-04 · US-08, US-17/18.** Khi archive rồi restore, DB-07 mô tả clone lịch sử thành DRAFT, API xét dùng/reopen working revision đang tồn tại. Nếu không có bản làm việc thì clone là luồng rõ. Nếu có, đề nghị duyệt cách giữ nội dung đang sửa, xử lý từng trạng thái và mã lỗi. Luôn tối đa một working revision, giữ snapshot cũ và chỉ trở về nháp. Kiểm riêng hai fixture có/không có working revision.
@@ -33,6 +33,12 @@ Ngày 10/12/2026, chủ dự án xác nhận duyệt kế hoạch trong cuộc t
 10. **Mã TBD theo tài liệu · EN-01.** Ví dụ SRS/TBD-01 là nguồn lực/chi phí, TP/TBD-01 là quyền Operator và ownership. Dùng định danh có tiền tố tài liệu (SVTA-SRS-001/TBD-01, SVTA-TP-001/TBD-01) trong biên bản để tránh duyệt nhầm nội dung.
 11. **Enum giá · US-06.** Phụ lục enum của Word DB hiển thị “HIĐEN”. Schema Prisma ghi HIDDEN bên cạnh CONTACT và REFERENCE. Đề nghị xác nhận lỗi chính tả hiển thị và thống nhất nhãn tài liệu với contract, không đổi nghĩa “ẩn giá”.
 12. **Quan hệ giữa DoD và quyền Git · mọi task.** PB mô tả commit/merge trong DoD, AGENTS.md §5 yêu cầu phép riêng khi commit/push và cần chủ dự án xác nhận đã hiểu. Ghi riêng “đã review/verify”, “đã hiểu”, “chờ quyền Git” và “đã duyệt Done” khi chúng xảy ra ở thời điểm khác nhau.
+
+## Phê duyệt phạm vi EN-03.1 · 11/12/2026
+
+Chủ dự án xác nhận đã đính kèm PDF logo gốc và duyệt triển khai riêng EN-03.1 theo phạm vi đã đề xuất. Bằng chứng là xác nhận trong cuộc trò chuyện ngày 11/12/2026 và hai tệp nhận trong `logo/`. Phạm vi bao gồm tiếp nhận/lưu PDF, kiểm tra trực quan, xuất PNG và kiểm kê nguồn dữ liệu/quyền sử dụng. [Hồ sơ EN-03.1](EN-03-BASELINE.md)
+
+PDF nguồn được lưu với tên gốc và kiểm SHA-256. PNG dẫn xuất dùng nền trắng, cắt lề trang, có profile sRGB. Đây là lựa chọn xuất ảnh trong phạm vi được duyệt. Logo có các sắc màu và gradient được ghi nhận để EN-03.2 chốt cách áp dụng với token Primary `#12612D` và Accent `#D9A323` của UX. EN-03.1 dừng ở bước review và Learning Checkpoint. RD-EN-03 còn chờ các bước của task cha.
 
 ## Căn cứ cập nhật kế hoạch ngày 10/12/2026
 

@@ -60,6 +60,7 @@ Chủ dự án đã duyệt kế hoạch ngày 10/12/2026.
 
 - [DECISIONS.md](08-planning/DECISIONS.md)
 - [EN-01-BASELINE.md](08-planning/EN-01-BASELINE.md)
+- [EN-03-BASELINE.md](08-planning/EN-03-BASELINE.md)
 - [LEARNING-LOG.md](08-planning/LEARNING-LOG.md)
 - [LEARNING-ROADMAP.md](08-planning/LEARNING-ROADMAP.md)
 - [PROGRESS.md](08-planning/PROGRESS.md)
@@ -69,6 +70,8 @@ Chủ dự án đã duyệt kế hoạch ngày 10/12/2026.
 ## Thiết kế UI/UX
 
 Đặc tả kiến trúc thông tin, hệ thống thiết kế, 24 wireframe, trạng thái tương tác và truy vết màn hình theo nghiệp vụ. Bìa ghi đề xuất thiết kế, chờ phê duyệt. [SVTA-UX-001 v1.0](09-ui-ux/Sao_Viet_Travel_AI_UI_UX_Design_Specification_v1.0.docx)
+
+Ngày 11/12/2026, chủ dự án cung cấp logo và duyệt triển khai riêng EN-03.1. Bản lưu PDF và PNG dẫn xuất được đặt trong nhóm tài sản thương hiệu. [Logo PDF gốc](09-ui-ux/brand/logo%20sao%20viet.pdf) · [PNG dẫn xuất](09-ui-ux/brand/sao-viet-logo.png) · [Kiểm kê và bằng chứng EN-03.1](08-planning/EN-03-BASELINE.md)
 
 ## Lịch sử tổ chức thư mục
 
