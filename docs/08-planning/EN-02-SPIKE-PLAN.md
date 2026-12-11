@@ -90,4 +90,29 @@ Phương án đã duyệt dùng **hai Render Free Web Services cho Next.js và N
 - Lượt local 2 · 17 ms end-to-end, 10 ms Next.js → NestJS, 2 ms PostgreSQL.
 - Lượt local 3 · 30 ms end-to-end, 17 ms Next.js → NestJS, 1 ms PostgreSQL.
 
-Các số đo này là kiểm chứng trước triển khai ở local. Render và Neon đang yêu cầu xác thực. Cần quyền vào workspace/project miễn phí và phê duyệt Git cho nguồn build trên nhánh riêng. Kết quả lượt nguội và ba lượt ấm trên hosting vẫn chờ đo. [Cấu hình hai dịch vụ và cách đo](../../spikes/en-02/README.md)
+Các số đo này là kiểm chứng trước triển khai ở local. Render và Neon đang yêu cầu xác thực. Cần quyền vào workspace/project miễn phí và phê duyệt Git cho nguồn build trên nhánh riêng. Phần kết quả triển khai và số đo hosting được ghi ở mục kế tiếp. [Cấu hình hai dịch vụ và cách đo](../../spikes/en-02/README.md)
+
+### Kết quả triển khai Render Free + Neon Free · 10/12/2026
+
+Next.js và NestJS chạy trên hai Render Web Services với compute Free tại Singapore, commit `99f626b` trên nhánh `spike/en-02-hosting`, auto-deploy tắt. Neon xác nhận tổ chức gói Free. PostgreSQL 17 ở Singapore có một dòng demo A01, với role runtime kiểm chứng có quyền SELECT và thiếu quyền INSERT/CREATE ở schema thử. PostgreSQL được nạp qua SQL HTTPS của Neon sau khi kết nối trực tiếp từ máy kiểm thử không xác minh được chuỗi chứng chỉ. NestJS triển khai dùng pooled PostgreSQL qua TLS với xác minh chứng chỉ. Hai endpoint trả 401 khi thiếu khóa. Lượt smoke có khóa trả 200 trong 330 ms và đọc đúng A01. [Màn hình thử](https://sao-viet-en02-web.onrender.com/db)
+
+- **Nguội · HTTP 200.** Sau 16 phút không gửi request thử, thời gian toàn luồng **32.500 ms**, Next.js → NestJS **18.632 ms**, kết nối và truy vấn PostgreSQL **1.152 ms**. Cả Next.js và NestJS ghi log khởi động mới trong cửa sổ của lượt này.
+- **Ấm 1 · HTTP 200.** Toàn luồng **257 ms**, Next.js → NestJS **99 ms**, PostgreSQL **3 ms**.
+- **Ấm 2 · HTTP 200.** Toàn luồng **200 ms**, Next.js → NestJS **98 ms**, PostgreSQL **4 ms**.
+- **Ấm 3 · HTTP 200.** Toàn luồng **111 ms**, Next.js → NestJS **43 ms**, PostgreSQL **2 ms**.
+
+Cả bốn lượt đọc đúng A01, 3 ngày, 40 khách. Mỗi request ID xuất hiện ở cả hai dịch vụ trong Render logs. Đây là số đo HTTP từ máy kiểm thử. Không có thao tác bật billing hoặc thêm phương thức thanh toán. Phép thử kết nối hosting đạt các điều kiện đã duyệt, gồm lượt nguội dưới 90 giây. Độ trễ Gemini LIVE 10,76 giây là số đo local trực tiếp riêng. Phép đo Gemini tích hợp trên staging là điều kiện trước khi bật LIVE.
+
+## Đối chiếu RD-EN-02 · 11/12/2026
+
+Chủ dự án đã duyệt kết quả hosting ngày 11/12/2026. Đối chiếu các bước và kết quả kỳ vọng tại Test_Cases, dòng 287. [Workbook kiểm thử](../07-testing/Sao_Viet_Travel_AI_Test_Case_Management_v1.0.xlsx)
+
+- **AC1 · Có bằng chứng thử.** A01 dùng dữ liệu giả. Project Gemini Free được xác nhận trước thử với 20 RPM, 300.000 TPM, 600 RPD, 0 lượt đã dùng. Một phản hồi LIVE tiếng Việt đạt kiểm schema đầy đủ và quy tắc lịch trình, hai lượt còn lại trả 400 và 503. MOCK 429 và timeout đạt. Kết quả 1/3 chưa đáp ứng mục tiêu ba phản hồi hoàn chỉnh.
+- **AC2 · Có bằng chứng triển khai và hai phép đo riêng.** Commit `99f626b` chạy Next.js → NestJS → Neon PostgreSQL 17 trên Render Free tại Singapore. Bốn lượt đọc A01 đúng, lượt nguội 32,50 giây và ba lượt ấm 257, 200, 111 ms. Số đo AI 10,76 giây là từ máy local tới Gemini. Luồng tích hợp Gemini trên hosting còn chờ phép đo trước khi bật LIVE trên staging. Host Free dùng cho môi trường thử nội bộ. Quyền sử dụng và chi phí vận hành production là quyết định riêng. [Render Free](https://render.com/docs/free) · [Vercel Hobby](https://vercel.com/docs/plans/hobby)
+- **AC3 · Quyết định đã duyệt.** Ngày 11/12/2026, chủ dự án chọn Gemini 3.1 Flash-Lite và staging Render Free + Neon Free, giữ LIVE tắt. Hồ sơ quyết định ghi fallback, quản lý secret và giới hạn chi phí. Giữ mặc định MOCK cho thử nghiệm và LIVE OFF trên staging trong lúc chưa đủ điều kiện. Các phép thử dùng gói Free, không có thao tác bật billing hoặc thêm thẻ. Mọi khoản có phí cần duyệt riêng trong trần 500.000 VND của EN-01. [Quyết định trong DECISIONS](DECISIONS.md#en-02-adapter-staging)
+
+**Kết luận.** RD-EN-02 đạt ở phạm vi cổng chuẩn bị. Hồ sơ có bằng chứng AI và kết nối hosting, quyết định adapter/staging đã duyệt và LIVE trên staging vẫn tắt. Mục tiêu ba phản hồi LIVE hoàn chỉnh và phép đo AI tích hợp trên staging còn chờ trước khi bật LIVE. Learning Checkpoint đã đạt và chủ dự án xác nhận hiểu ngày 11/12/2026. [Learning Log EN-02](LEARNING-LOG.md#en-02)
+
+## Phê duyệt hoàn thành · 11/12/2026
+
+Chủ dự án xác nhận “Tôi duyệt hoàn thành EN-02”. Trạng thái EN-02 là **Done** sau khi RD-EN-02 đạt ở phạm vi cổng chuẩn bị và chủ dự án xác nhận Learning Checkpoint. Quyết định staging giữ **LIVE OFF**. [TASKS](TASKS.md#en-02) · [PROGRESS](PROGRESS.md)

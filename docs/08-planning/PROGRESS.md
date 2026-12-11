@@ -4,7 +4,7 @@
 
 ## Trạng thái sản phẩm và căn cứ hiện có
 
-- Backlog có 32 item, gồm **1 Done, 1 In progress và 30 To do**, 111 SP dự kiến trong 6 Sprint. Các tài liệu thiết kế có sẵn có thể dùng làm đầu vào của EN-01/03. Việc có tệp chưa đủ để đánh dấu xong enabler.
+- Backlog có 32 item, gồm **2 Done và 30 To do**, 111 SP dự kiến trong 6 Sprint. Các tài liệu thiết kế có sẵn có thể dùng làm đầu vào của EN-01/03. Việc có tệp chưa đủ để đánh dấu xong enabler.
 - Workbook **Execution** có 285/285 dòng NOT_RUN. Theo Test Plan, 271 MUST và 14 QUALITY. Workbook **Release** có 8/8 cổng PENDING. Chưa có kết quả kiểm thử phần mềm hoặc quyết định phát hành để ghi vào đây. [TP v1.0](../07-testing/Sao_Viet_Travel_AI_Test_Plan_Test_Cases_v1.0.docx) · [Workbook kiểm thử](../07-testing/Sao_Viet_Travel_AI_Test_Case_Management_v1.0.xlsx)
 - Đã đối chiếu tĩnh tập 128 operationId của YAML với CSV và bản bung DB với ZIP nguồn. Các kết quả này chỉ xác nhận tính nhất quán của tệp ở phạm vi đã đối chiếu.
 - Đã ghi nhận phê duyệt kế hoạch tổng thể trong sổ quyết định. Quy trình mentor tám bước đã có hiệu lực theo AGENTS.md. Chủ dự án đã chọn bắt đầu EN-01. Việc tiếp nhận lead thật, LIVE AI, chọn dịch vụ có phí, commit/push và triển khai production có điều kiện duyệt riêng.
@@ -34,13 +34,17 @@ EN-01 · Done. Đã tập hợp nguồn, phác thảo ba luồng, kiểm tra mã
 
 Task có kết quả kỹ thuật đạt vẫn cần checkpoint, hồ sơ và phê duyệt hoàn thành. Nếu đang chờ hiểu bài hoặc quyết định, ghi rõ điểm chờ, phần cần giải thích lại và phạm vi có thể tiếp tục trong task hiện tại. Giữ trạng thái công việc theo PB và ghi riêng bước của quy trình mentor.
 
-## Task hiện tại · EN-02
+## EN-02 · Done
 
-Chủ dự án đã duyệt và mẫu thử local/mock đã chạy 9/9 ca qua Next.js → NestJS. Build và typecheck đạt. Chủ dự án đã duyệt phần local/mock và cho phép thử Gemini LIVE sau khi xác minh Free Tier và quota. EN-02 đang In progress. Chủ dự án xác nhận project Free Tier và quota. Thử LIVE A01 trả HTTP 400 với schema gốc, HTTP 503 tại lượt dùng projection đã lược giới hạn và HTTP 200 khi thử lại. Kết quả lượt thành công đạt kiểm schema cùng các kiểm tra lịch trình. Chủ dự án đã duyệt kết quả thử Gemini LIVE. Chủ dự án đã duyệt phép thử Render Free và Neon Free. Mã phép đo đã build và kiểm chứng với PostgreSQL thật ở local. Chờ quyền Render/Neon và phê duyệt Git để đưa mã lên nhánh thử, sau đó mới đo lượt nguội và ba lượt ấm trên hosting. RD-EN-02 còn chờ bằng chứng hosting. [Phương án EN-02](EN-02-SPIKE-PLAN.md)
+Chủ dự án đã duyệt và mẫu thử local/mock đã chạy 9/9 ca qua Next.js → NestJS. Build và typecheck đạt. Chủ dự án đã duyệt phần local/mock và cho phép thử Gemini LIVE sau khi xác minh Free Tier và quota. Chủ dự án xác nhận project Free Tier và quota. Thử LIVE A01 trả HTTP 400 với schema gốc, HTTP 503 tại lượt dùng projection đã lược giới hạn và HTTP 200 khi thử lại. Kết quả lượt thành công đạt kiểm schema cùng các kiểm tra lịch trình. Chủ dự án đã duyệt kết quả thử Gemini LIVE. Chủ dự án đã duyệt phép thử Render Free và Neon Free. Mã phép đo đã build và kiểm chứng với PostgreSQL thật ở local. Đã triển khai hai dịch vụ Render Free và PostgreSQL Neon Free trên nguồn build nhánh thử. Hosting đọc đúng A01 trong một lượt nguội 32.500 ms và ba lượt ấm 257, 200, 111 ms. Request ID khớp log cả hai dịch vụ. Chủ dự án duyệt kết quả hosting ngày 11/12/2026. Đã đối chiếu RD-EN-02. Chủ dự án đã duyệt adapter Gemini 3.1 Flash-Lite và staging Render Free + Neon Free, giữ LIVE tắt. RD-EN-02 đạt ở phạm vi cổng chuẩn bị. Learning Checkpoint đã đạt. Chủ dự án xác nhận hiểu ngày 11/12/2026. Chủ dự án đã duyệt hoàn thành EN-02 ngày 11/12/2026. [Learning Log EN-02](LEARNING-LOG.md#en-02) [Phương án EN-02](EN-02-SPIKE-PLAN.md)
+
+## Chuẩn bị bàn giao sang EN-03
+
+Chủ dự án chọn EN-03 là task kế tiếp. Đã kiểm tra nguồn dùng khi bắt đầu. `SVTA-UX-001 v1.0` có bảng màu xanh `#12612D`, vàng `#D9A323`, wireframe desktop/mobile và CTA tư vấn. Seed thiết kế có 3 tour, 2 journey và 2 bài viết theo số lệnh INSERT. AI Source ZIP có đủ 20 fixture A01–A20. Cần đối chiếu nhãn DEMO, nguồn và quyền ảnh, liên kết UAT và xin tệp logo PDF gốc khi vào EN-03. EN-02 đã được phê duyệt hoàn thành. EN-03 là task kế tiếp và sẽ bắt đầu ở bước Analyze. [Task EN-03](TASKS.md#en-03)
 
 ## Mốc cần theo dõi
 
-1. **S1 | 1/3 item Done.** Chốt baseline/UX, giờ/tuần, ngân sách, spike và fixture. Bằng chứng đầu tiên RD-EN-01…03.
+1. **S1 | 2/3 item Done.** Chốt baseline/UX, giờ/tuần, ngân sách, spike và fixture. Bằng chứng đầu tiên RD-EN-01…03.
 2. **S2 | 0/5 item Done.** Checkout sạch chạy lại được, phiên bị thu hồi đúng lúc, quyền/ngăn mất Admin cuối, upload xác minh được. Đánh giá lại năng lực.
 3. **S3 | 0/6 item Done.** Demo xuyên luồng tour thủ công → duyệt → public → lead giả. Kiểm tra rollback và gửi lặp.
 4. **S4 | 0/6 item Done.** Đà Lạt → sửa ngày 2 → một nháp có nguồn gốc → kiểm duyệt. Chạy A01–A16 và đánh giá lại năng lực.

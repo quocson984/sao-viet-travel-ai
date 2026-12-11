@@ -34,6 +34,17 @@ Ngày 10/12/2026, chủ dự án xác nhận duyệt kế hoạch trong cuộc t
 11. **Enum giá · US-06.** Phụ lục enum của Word DB hiển thị “HIĐEN”. Schema Prisma ghi HIDDEN bên cạnh CONTACT và REFERENCE. Đề nghị xác nhận lỗi chính tả hiển thị và thống nhất nhãn tài liệu với contract, không đổi nghĩa “ẩn giá”.
 12. **Quan hệ giữa DoD và quyền Git · mọi task.** PB mô tả commit/merge trong DoD, AGENTS.md §5 yêu cầu phép riêng khi commit/push và cần chủ dự án xác nhận đã hiểu. Ghi riêng “đã review/verify”, “đã hiểu”, “chờ quyền Git” và “đã duyệt Done” khi chúng xảy ra ở thời điểm khác nhau.
 
+
+<a id="en-02-adapter-staging"></a>
+
+## Quyết định adapter AI và staging · EN-02 · 11/12/2026
+
+- **Adapter đã duyệt.** Dùng Gemini Developer API với `gemini-3.1-flash-lite` qua adapter phía server NestJS. Gửi schema đã lược giới hạn min/max cho provider. Kiểm lại bằng schema đầy đủ và quy tắc nghiệp vụ trong NestJS trước bước lưu nháp. Profile MOCK dùng fixture giả để phát triển và test. Khi LIVE lỗi, giữ input và cho người dùng quay lại editor thủ công. Timeout với kết quả chưa rõ dùng `UNKNOWN`, giữ quota và dừng retry. [Model Gemini](https://aistudio.google.com/docs/models/gemini-3.1-flash-lite) · [Hồ sơ EN-02](EN-02-SPIKE-PLAN.md)
+- **Điều kiện bật LIVE trên staging.** Mặc định tắt LIVE. Trước khi bật, xác minh lại project, quota và điều khoản, review kết quả chất lượng với thêm đầu ra hợp lệ, đo AI tích hợp qua staging theo deadline end-to-end tối đa 90 giây và kiểm xử lý 429/timeout. Phép thử chỉ dùng fixture giả. Mức thử nội bộ tối đa 10 attempt/ngày, một request đang chạy và thấp hơn quota còn lại. [Giới hạn Gemini](https://aistudio.google.com/docs/rate-limits)
+- **Staging đã duyệt.** Dùng hai Render Free Web Services và Neon Free PostgreSQL 17 tại Singapore cho staging nội bộ dùng dữ liệu demo. Phép thử qua nhánh riêng đã kiểm chứng kết nối, quyền đọc và cold start. Giữ URL nội bộ có kiểm quyền ở route thử. Đánh giá lại host khi nhu cầu staging vượt quota, cold start hoặc điều kiện Free. Production cần đánh giá và phê duyệt riêng. [Render Free](https://render.com/docs/free) · [Neon plans](https://neon.com/docs/introduction/plans)
+- **Secret và chi phí.** Tách credential theo môi trường. Gemini key và URL DB chỉ ở backend, role PostgreSQL thử chỉ đọc, log lưu request ID, trạng thái, thời gian và dùng token nếu có. Gói thử Free, mọi khoản có phí cần duyệt riêng theo trần 500.000 VND.
+- **Trạng thái** · Chủ dự án đã duyệt Gemini 3.1 Flash-Lite và Render Free + Neon Free ngày 11/12/2026, đồng thời xác nhận giữ LIVE tắt trên staging.
+
 ## Căn cứ cập nhật kế hoạch ngày 10/12/2026
 
 Chủ dự án yêu cầu rà lại AGENTS.md và viết lại kế hoạch liên quan. Bản hiện hành yêu cầu mentor tám bước, cổng phê duyệt trước sửa code, dừng theo bước và DoD bao gồm việc hiểu, bài tập cùng phê duyệt hoàn thành. ROADMAP, TASKS, PROGRESS, LEARNING-ROADMAP và LEARNING-LOG được đồng bộ theo quy định này. Các mô tả cũ cho rằng quy trình mentor chỉ là đề xuất đã được sửa. Bản cập nhật này ghi nhận quy định làm việc hiện hành. Trạng thái duyệt từng thiết kế và CR nghiệp vụ cần bằng chứng tương ứng.
