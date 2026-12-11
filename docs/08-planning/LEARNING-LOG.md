@@ -67,3 +67,7 @@ Ngày 11/12/2026, chủ dự án xác nhận hiểu cách bố trí thẻ tour c
 ## EN-03.3 · Ghi chú của Agent · 11/12/2026
 
 Miễn checkpoint cho bước chuẩn bị dữ liệu theo quy trình task thường. Đã xác minh cấu trúc, nhãn demo, số lượng và truy vết tình huống. Chạy UAT trên build là lượt kiểm riêng. [Kết quả](EN-03-BASELINE.md#en-03-3)
+
+## EN-04 · Ghi chú của Agent · 11/12/2026
+
+Miễn checkpoint cho task dựng workspace, môi trường và kiểm chứng các migration đã duyệt. Liveness xác nhận tiến trình API đang chạy. Readiness kiểm DB và phiên bản schema để hạ tầng biết khi nào có thể chuyển lưu lượng đến API. Checkout sạch, CI và HTTPS staging đã được kiểm độc lập. [Bằng chứng EN-04](PROGRESS.md#en-04)

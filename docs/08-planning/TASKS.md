@@ -107,7 +107,7 @@ Mỗi task có ba câu hỏi và một bài tập viết mã trong [LEARNING-ROA
 
 ### EN-04 · Khởi tạo Monorepo và môi trường
 
-**EP02 · Nền tảng dự án**. Feature “Workspace và staging”. P0 · 5 SP · To do.
+**EP02 · Nền tảng dự án**. Feature “Workspace và staging”. P0 · 5 SP · Done. Checkout sạch, CI PostgreSQL 17 và HTTPS staging đã được kiểm chứng. [Bằng chứng EN-04](PROGRESS.md#en-04)
 
 **Phụ thuộc đầu vào** · EN-01, EN-02. **Người thực hiện đề xuất** · Agent viết cấu hình, bạn tái lập. [Bài tập và checkpoint](LEARNING-ROADMAP.md#en-04).
 
